@@ -31,7 +31,10 @@ leagues  [EuroLeague, G League], each:
           ages ("22-234"), pos, nat, natg (grouped countries), flag, gp, w,
           n3, t: [min, pts, reb, oreb, ast, stl, blk, tov, pf, fgm, fga,
           ftm, fta, fg3m, fg3a] (totals), gr (Global Rating), rv (Real Value,
-          dollars), rvd (what the Real Value is made of)}
+          dollars), rvd (what the Real Value is made of), iv (International
+          Real Value: what a FIBA club would pay, gross, dollars), ivd
+          ([NBA Real Value, international gross, minutes per game, minutes a
+          EuroLeague team would give him, EuroLeague star premium]))}
   teams   {team: {flag, players: [same shape as rank, for that team]}}
 ```
 
