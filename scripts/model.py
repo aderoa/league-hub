@@ -183,16 +183,12 @@ class Game:
             g[s]["p"] = [[r[0]] + [(v or 0) for v in r[1:16]] + list(r[16:]) for r in g[s]["p"]]
         self.a, self.h = g["a"], g["h"]
         mins = max(sum((p[MIN] or 0) for p in g[s]["p"]) for s in "ah")
-        # Alberto's flag; team minutes only as a sanity check (one OT adds 25 team minutes)
-        self.ot = bool(g.get("ot"))
-        # an OT flag on a game whose team minutes show no extra period is a feed error
-        # (Dec 2026: every G League game arrived flagged OT); one OT adds 25 team minutes
-        if self.ot and mins <= REG_MIN[league] + 12:
-            self.ot = False
-        self.ot_periods = max(0, round((mins - REG_MIN[league]) / 25)) if self.ot else 0
-        # Minutes that don't add up (0 or more than 4 extra periods) get a plain "OT"
-        if self.ot and not 1 <= self.ot_periods <= 4:
-            self.ot_periods = 1
+        # Overtime from team minutes played, not the feed's flag (Dec 2026: the flag arrived set on
+        # every G League game). One OT adds 25 team minutes; more than 12 extra minutes counts as OT.
+        # More than four periods' worth of extra minutes is a feed error, never OT.
+        extra = mins - REG_MIN[league]
+        self.ot = 12 < extra <= 4 * 25 + 12
+        self.ot_periods = min(4, max(1, round(extra / 25))) if self.ot else 0
         self.winner = "a" if g["a"]["s"] > g["h"]["s"] else "h"
         # Team minutes that can't be right (feed error): kept for the box score only,
         # never used for the "Last night" lead, its notes or season highs.
