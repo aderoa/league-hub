@@ -1326,7 +1326,6 @@ ABBR = {"ATL": "Atlanta Hawks", "BKN": "Brooklyn Nets", "BOS": "Boston Celtics",
         "ORL": "Orlando Magic", "PHI": "Philadelphia 76ers", "PHX": "Phoenix Suns", "POR": "Portland Trail Blazers",
         "SAC": "Sacramento Kings", "SAS": "San Antonio Spurs", "TOR": "Toronto Raptors", "UTA": "Utah Jazz", "WAS": "Washington Wizards"}
 CUR_SEASON = "2026-27"
-CAREER_SHOW = 8
 _resolve_stats = {"linked": 0, "plain": 0, "plain_names": set()}
 
 
@@ -1422,10 +1421,11 @@ def _date_season(d):
     return y if m >= 7 else y - 1
 
 
-# first game of each league's season, by the year it starts in. NBA 2026-27 opening night:
-# Oct 20, 2026 (schedule_2026-27.csv in nba-editorial-bots). The G League date comes from the
-# first game in hub-data.json at build time. Seasons not listed fall back to October 15.
-SEASON_OPENERS = {2026: {"nba": "2026-10-20"}}
+# first game of each league's season, by the year it starts in: {2026: {"nba": "2026-10-20", "gl": ...}}.
+# NBA: the first regular-season game in nba-editorial-bots' schedule file, saved daily as
+# data/sources/nbaschedule.json. G League: the first game in hub-data.json. Filled at build time;
+# a season with no date falls back to October 15.
+SEASON_OPENERS = {}
 _KIND = {}  # club name -> "nba" | "gl"
 
 
@@ -1636,6 +1636,8 @@ def career_module(ctx, site, p):
     global _AFF
     _AFF = site.src.careermap.get("affiliates") or {}
     if not _KIND:
+        for season, d in (site.src.nbaschedule.get("openers") or {}).items():
+            SEASON_OPENERS.setdefault(int(season[:4]), {})["nba"] = d
         for n in site.src.careermap.get("nba_names") or []:
             _KIND[n] = "nba"
         gl = site.leagues.get("gl")
@@ -1652,10 +1654,9 @@ def career_module(ctx, site, p):
             site.flags_used.add(code)
             flag = ctx.flag(code)
         yrs = f'<span class="cy">{esc(years)}</span>'
-        rows.append(f'<li{" hidden" if len(rows) >= CAREER_SHOW else ""}>{yrs}<span class="cc">{flag}{club_link(ctx, site, team)}</span></li>')
-    more = f'<div class="tbtns">{R.show_all("career", len(rows), "stops")}</div>' if len(rows) > CAREER_SHOW else ""
+        rows.append(f'<li>{yrs}<span class="cc">{flag}{club_link(ctx, site, team)}</span></li>')
     link = f'<p class="mod-l"><a href="{esc(R.HM)}/nba-career-map/player/{esc(cm_slug(cm["n"]))}.html">Full career map</a></p>'
-    return R.block("Career", f'<div class="mod" id="career"><ol class="tl">{"".join(rows)}</ol>{more}{link}</div>')
+    return R.block("Career", f'<div class="mod" id="career"><ol class="tl">{"".join(rows)}</ol>{link}</div>')
 
 
 DEAL_LINE = {"TWO-WAY": "Two-way", "GUARANTEED": "Standard contract", "PARTIAL G": "Partially guaranteed contract",
