@@ -539,3 +539,13 @@ table.st.saltab td.sal{position:relative;min-width:5.6rem}
 table.st.saltab tr.fut td,table.st.saltab tr.fut th{color:var(--text-secondary)}
 table.st.saltab tr.fut .sbar i{opacity:.3}
 @media(max-width:480px){.tl li{grid-template-columns:minmax(0,1fr);gap:0}}
+.cs2{align-items:start}
+.cs2r{display:flex;flex-direction:column;min-width:0}
+.cs2r>*+*{margin-top:0}
+.tl{padding:.2rem 0}
+.tl li{padding-top:.2rem;padding-bottom:.2rem}
+.mod-l a{min-height:34px}
+.sal-top{padding:.45rem .8rem .1rem}
+.sal-top b{font-size:1.45rem}
+.cs2r .block{margin-bottom:.7rem}
+.cs2r .else li{padding-top:.42rem;padding-bottom:.42rem}
