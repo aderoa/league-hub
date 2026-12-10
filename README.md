@@ -19,7 +19,8 @@ leagues  [EuroLeague, G League], each:
                    a / h: {n team, s score, p: [player rows]}}
           player row: [0 name, 1 min, 2 pts, 3 reb, 4 oreb, 5 ast, 6 stl,
                        7 blk, 8 tov, 9 pf, 10 fgm, 11 fga, 12 fg3m, 13 fg3a,
-                       14 ftm, 15 fta, 16 flag code, 17 nationality]
+                       14 ftm, 15 fta, 16 flag code, 17 nationality,
+                       18 Global Rating in this game (null until rated)]
   next    to come: {id, d, a (away), h (home)}
   stand   {groups: [{title, phase, rows: [{team, gp, w, l, pct, pf, pa,
                       home, away, form, q}], zones: [[up to rank, label, key]]}],
