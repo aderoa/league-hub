@@ -190,6 +190,10 @@ class Game:
         if self.ot and not 1 <= self.ot_periods <= 4:
             self.ot_periods = 1
         self.winner = "a" if g["a"]["s"] > g["h"]["s"] else "h"
+        # Team minutes that can't be right (feed error): kept for the box score only,
+        # never used for the "Last night" lead, its notes or season highs.
+        tm = [sum((p[MIN] or 0) for p in g[s]["p"]) for s in "ah"]
+        self.broken = any(m > 300 or m < 200 for m in tm)
 
     def side(self, s):
         return self.a if s == "a" else self.h

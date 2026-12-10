@@ -88,10 +88,11 @@ def gr_rank(L):
 
 def last_night(L):
     """The latest date with games: its games and the best individual game."""
-    if not L.games:
+    ok = [g for g in L.games if not g.broken]
+    if not ok:
         return None, [], None
-    d = L.games[-1].d
-    games = [g for g in L.games if g.d == d]
+    d = ok[-1].d
+    games = [g for g in ok if g.d == d]
     best = None
     for g in games:
         for s in "ah":
@@ -155,7 +156,7 @@ def notes_for_night(L, d, games, best):
                 p = L.players.get(k)
                 if not p or k in used:
                     continue
-                prev = [x for (gg, ss, x) in p.games if gg.d < g.d]
+                prev = [x for (gg, ss, x) in p.games if gg.d < g.d and not gg.broken]
                 if len(prev) >= 3:
                     for stat, idx, floor in (("points", PTS, 20), ("rebounds", REB, 12), ("assists", AST, 9)):
                         hi = max(x[idx] for x in prev)
@@ -441,8 +442,11 @@ def page_dashboard(site, L):
     parts.append(two)
     lists = nba_watch_lists(L, site)
     t = lists[0]
+    # never repeat a name already in the Global Rating leaders list above
+    shown = {p.key for p in rank_list(L, "gr")[:10]}
+    pick = [p for p in t[2] if p.key not in shown][:5]
     teaser = "".join(f'<li><span class="ln-n">{ctx.player(L.key, p.key, flag=True)}<small>{ctx.team(L.key, p.team, flag=False)}</small></span>'
-                     f'<b>{p.gr:.2f}</b></li>' for p in t[2][:5])
+                     f'<b>{p.gr:.2f}</b></li>' for p in pick)
     parts.append(R.block(f"NBA watch: {esc(t[0][0].lower() + t[0][1:])}", f'<ol class="ldr">{teaser}</ol><p class="more-links"><a href="{esc(ctx.url(L.path + "/nba-watch/"))}">NBA watch</a></p>'))
     dates = sorted({g.d for g in L.games})[-2:]
     res = "".join(R.result_line(ctx, g) for g in reversed(L.games) if g.d in dates)
@@ -984,7 +988,7 @@ def page_player(site, L, p, grk):
             f"in {gp} game{'s' if gp != 1 else ''}{gr_txt}{rv_txt}. Game log and box scores.")
     attrs = f' data-pid="{esc(p.nba_id)}"' if p.nba_id and p.ext.get("tradehim") else ""
     html = R.page(ctx, title=f"{p.name} {season} {L.name} stats, Global Rating and Real Value | HoopsMatic", desc=desc,
-                  h1=None, body=nb + body, league=L.key, nav_key="players/", index=index, body_attrs=attrs)
+                  h1=None, body=nb + "<!--srch-->" + body, league=L.key, nav_key="players/", index=index, body_attrs=attrs)
     site.add(p.url, html, index)
 
 
@@ -1048,6 +1052,7 @@ if(b==='/league-hub/'&&!m){{var li=document.createElement('li'),x=document.creat
 def content_hash(html):
     m = re.search(r"<!--content-->(.*)<!--/content-->", html, re.S)
     core = m.group(1) if m else html
+    core = re.sub(r"<!--chrome-->.*?<!--/chrome-->", "", core, flags=re.S)  # search box is page chrome
     t = re.search(r"<title>(.*?)</title>", html, re.S)
     dsc = re.search(r'<meta name="description" content="(.*?)">', html, re.S)
     core = (t.group(1) if t else "") + (dsc.group(1) if dsc else "") + core
