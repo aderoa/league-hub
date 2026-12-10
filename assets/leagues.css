@@ -355,3 +355,6 @@ table.st.wt thead th{white-space:normal}
 .tbtns:empty{display:none}
 table.st.wt tbody th.l{white-space:nowrap}
 table.st.wt tbody th.l>img.fl{float:none;margin:0 .4rem 0 0;vertical-align:-.12em}
+.ln-notes li{padding:.32rem .8rem;line-height:1.35}
+.ln-notes a{padding-block:.72rem}
+.lines li{min-height:34px;padding:.1rem .8rem}
