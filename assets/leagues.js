@@ -108,7 +108,7 @@
       if (age) { lo = +age.split('-')[0]; hi = +age.split('-')[1]; }
       Array.prototype.forEach.call(tb.rows, function (r) {
         var a = parseFloat(r.getAttribute('data-age')) || 0;
-        var ok = (!q || r.cells[0].textContent.toLowerCase().indexOf(q) >= 0) &&
+        var ok = (!q || r.querySelector('th').textContent.toLowerCase().indexOf(q) >= 0) &&
           (!age || (Math.floor(a) >= lo && Math.floor(a) <= hi)) &&
           (!pos || r.getAttribute('data-pos') === pos) && (!nat || r.getAttribute('data-nat') === nat);
         r.hidden = !ok;
@@ -139,22 +139,33 @@
           perVals[r.getAttribute('data-k')] = Array.prototype.map.call(r.cells, function (c) { return [c.textContent, c.getAttribute('data-value')]; });
         });
       }
+      // data-off: columns before Player (the # rank column)
+      var off = +(table.getAttribute('data-off') || 0);
       Array.prototype.forEach.call(tb.rows, function (r) {
         var k = +r.getAttribute('data-k');
         var keep = perVals[r.getAttribute('data-k')];
-        for (var j = 3; j < 11; j++) {
+        for (var j = 3 + off; j < 11 + off; j++) {
           var c = r.cells[j];
-          if (mode === 'tot') { var v = totals[k][j - 3]; c.textContent = Math.round(v).toLocaleString('en-US'); c.setAttribute('data-value', v); }
+          if (mode === 'tot') { var v = totals[k][j - 3 - off]; c.textContent = Math.round(v).toLocaleString('en-US'); c.setAttribute('data-value', v); }
           else { c.textContent = keep[j][0]; setDV(c, keep[j][1]); }
         }
-        var c3 = r.cells[13];
+        var c3 = r.cells[13 + off];
         if (mode === 'tot') { c3.textContent = totals[k][12]; c3.setAttribute('data-value', totals[k][12]); }
-        else { c3.textContent = keep[13][0]; setDV(c3, keep[13][1]); }
+        else { c3.textContent = keep[13 + off][0]; setDV(c3, keep[13 + off][1]); }
       });
       shade();
     }
     apply();
   }
+
+  /* "Show all": rows past the first few are in the page, hidden; one click shows them (no reload) */
+  document.querySelectorAll('[data-showall]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var box = document.getElementById(b.getAttribute('data-showall'));
+      if (box) box.querySelectorAll('tr[hidden]').forEach(function (r) { r.hidden = false; });
+      b.remove();
+    });
+  });
 
   /* search: inline results under the box (no overlay) */
   var indexes = {};

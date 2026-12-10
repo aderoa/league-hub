@@ -180,25 +180,23 @@ def lead_block(ctx, L, short=False):
     win = g.winner == s
     face = ""
     if p and p.ext.get("headshot"):
-        face = (f'<img class="lead-face" src="{esc(R.HEADSHOT + p.ext["headshot"])}.webp" alt="" width="72" height="72" '
+        face = (f'<img class="lead-face" src="{esc(R.HEADSHOT + p.ext["headshot"])}.webp" alt="" width="56" height="56" '
                 f'onerror="this.onerror=null;this.remove()">')
     elif p:
         face = ctx.flag(p.flag, "flb")
-    opp_s = "h" if s == "a" else "a"
     a, h = g.a, g.h
     sent = T.lead_sentence(g, s, r, win)
-    label = night_label(d, ctx.site.hub["today"])
     notes = notes_for_night(L, d, games, best)
     notes_html = "".join(f"<li>{ctx.segs(L.key, n)}</li>" for n in notes)
+    ot = f' ({"OT" if g.ot_periods <= 1 else str(g.ot_periods) + "OT"})' if g.ot else ""
     inner = (
-        f'<div class="lead">'
-        f'<div class="lead-who">{face}<div><h3 class="lead-name">{ctx.player(L.key, key, r[NAME])}</h3>'
-        f'<p class="lead-meta">{ctx.team(L.key, a["n"])} {a["s"]} <span class="at">at</span> {ctx.team(L.key, h["n"])} {h["s"]}'
-        f'{" (OT)" if g.ot else ""}</p></div></div>'
-        f'<p class="lead-stat"><strong>{gs:.1f}</strong> Game Score, the best game of the night</p>'
-        f'<p class="lead-text">{ctx.segs(L.key, sent)}</p>'
-        f'<p class="lead-act"><a class="btn" href="{esc(ctx.url(f"{L.path}/game/{g.id}/"))}">Box score</a></p>'
-        f'</div>'
+        f'<div class="lead">{face}<div class="lead-main">'
+        f'<h3 class="lead-name">{ctx.player(L.key, key, r[NAME])} <span class="tag">Best game</span>'
+        f'<span class="gs"><abbr title="Game Score">GS</abbr> {gs:.1f}</span></h3>'
+        f'<p class="lead-meta">{ctx.team(L.key, a["n"], flag=False, dual=True)} {a["s"]} <span class="at">at</span> '
+        f'{ctx.team(L.key, h["n"], flag=False, dual=True)} {h["s"]}{ot}</p>'
+        f'<p class="lead-text">{ctx.segs(L.key, sent)} <a href="{esc(ctx.url(f"{L.path}/game/{g.id}/"))}">Box score</a></p>'
+        f'</div></div>'
         + (f'<ul class="ln-notes">{notes_html}</ul>' if notes_html and not short else "")
     )
     return inner
@@ -222,9 +220,8 @@ def tonight_block(ctx, L):
     items = []
     for n in games:
         tag = ' <span class="tag">Game of the night</span>' if gotn and n["id"] == gotn[1] else ""
-        items.append(R.upcoming_line(ctx, L.key, n, show_date=False, tag=tag))
-    return R.block(f"{esc(label)}: {len(games)} game{'s' if len(games) != 1 else ''}", f'<ul class="results">{"".join(items)}</ul>'
-                   + f'<p class="note">Records and last-five form in the current standings. No tip times in the data.</p>')
+        items.append(R.fixture_row(ctx, L.key, n, tag=tag))
+    return R.block(f"{esc(label)}: {len(games)} game{'s' if len(games) != 1 else ''}", f'<ul class="lines">{"".join(items)}</ul>')
 
 
 def snapshots(site):
@@ -279,7 +276,7 @@ def movers_block(ctx, L):
     return R.block(f"{label} movers", '<div class="box">' + "".join(out) + "</div>")
 
 
-def standings_table(ctx, L, group, limit=None, tid="st"):
+def standings_table(ctx, L, group, limit=None, tid="st", compact=False):
     rows = group["rows"][:limit] if limit else group["rows"]
     zones = group.get("zones") or []
 
@@ -294,9 +291,13 @@ def standings_table(ctx, L, group, limit=None, tid="st"):
             return "pi", "Wild card"
         return "", ""
     body = []
+    seen = {}  # compact: zone labels move to one legend line under the table
     best_pct = max((r["pct"] for r in rows), default=0)
     for i, r in enumerate(rows, 1):
         zk, zl = zone(i, r)
+        if compact and zl and zk != "out":
+            seen.setdefault(zk, zl)
+            zl = ""
         diff = r["pf"] - r["pa"]
         t = L.teams.get(r["team"])
         frm = R.form_html(L.form(t)) if t else ""
@@ -308,11 +309,14 @@ def standings_table(ctx, L, group, limit=None, tid="st"):
             f'<td class="cb" data-value="{r["pf"]}">{r["pf"]}</td><td class="cb" data-value="{r["pa"]}">{r["pa"]}</td>'
             f'<td class="cb {"up" if diff > 0 else "down" if diff < 0 else ""}" data-value="{diff}">{"+" if diff > 0 else ""}{diff}</td>'
             f'<td class="cb">{esc(r["home"])}</td><td class="cb">{esc(r["away"])}</td><td class="cb">{frm}</td></tr>')
-    return (f'<div class="tw" data-set="a" id="{tid}"><table class="st std"><caption class="sr">{esc(group["title"])}</caption><thead><tr>'
+    html = (f'<div class="tw" data-set="a" id="{tid}"><table class="st std"><caption class="sr">{esc(group["title"])}</caption><thead><tr>'
             '<th scope="col" class="n">#</th><th scope="col" class="l">Team</th><th scope="col">W</th><th scope="col">L</th><th scope="col">PCT</th>'
             '<th scope="col" class="cb">PF</th><th scope="col" class="cb">PA</th><th scope="col" class="cb">+/-</th>'
             '<th scope="col" class="cb">Home</th><th scope="col" class="cb">Away</th><th scope="col" class="cb">Last 5</th>'
             f'</tr></thead><tbody>{"".join(body)}</tbody></table>{R.more_button(tid)}</div>')
+    if compact and seen:
+        html += '<p class="legend">' + " ".join(f'<span class="lg z-{k}">{esc(v)}</span>' for k, v in seen.items()) + "</p>"
+    return html
 
 
 def leaders_table(ctx, L, n=10):
@@ -424,9 +428,11 @@ def page_dashboard(site, L):
     ctx = R.Ctx(L.path + "/", site)
     d, games, best = last_night(L)
     parts = []
+    top = ""
     if best:
-        parts.append(R.block(esc(night_label(d, site.hub["today"])), lead_block(ctx, L), hid="lead"))
-    parts.append(tonight_block(ctx, L))
+        top += R.block(esc(night_label(d, site.hub["today"])), lead_block(ctx, L), hid="lead")
+    top += tonight_block(ctx, L)
+    parts.append(f'<div class="two">{top}</div>')
     mv = movers_block(ctx, L)
     parts.append(mv)
     g0 = L.cur_groups()
@@ -434,7 +440,7 @@ def page_dashboard(site, L):
     if g0:
         merged = {"title": "Standings", "rows": sorted([r for g in g0 for r in g["rows"]], key=lambda r: (-r["pct"], -(r["pf"] - r["pa"]))),
                   "zones": g0[0].get("zones") if len(g0) == 1 else []}
-        stand_html = standings_table(ctx, L, merged, limit=10, tid="st10")
+        stand_html = standings_table(ctx, L, merged, limit=10, tid="st10", compact=True)
     two = (f'<div class="two">'
            + R.block("Standings, top 10", stand_html + f'<p class="more-links"><a href="{esc(ctx.url(L.path + "/standings/"))}">Full standings</a></p>')
            + R.block("Global Rating leaders", leaders_table(ctx, L) + f'<p class="more-links"><a href="{esc(ctx.url(L.path + "/players/"))}">All players</a></p>')
@@ -445,12 +451,15 @@ def page_dashboard(site, L):
     # never repeat a name already in the Global Rating leaders list above
     shown = {p.key for p in rank_list(L, "gr")[:10]}
     pick = [p for p in t[2] if p.key not in shown][:5]
-    teaser = "".join(f'<li><span class="ln-n">{ctx.player(L.key, p.key, flag=True)}<small>{ctx.team(L.key, p.team, flag=False)}</small></span>'
-                     f'<b>{p.gr:.2f}</b></li>' for p in pick)
-    parts.append(R.block(f"NBA watch: {esc(t[0][0].lower() + t[0][1:])}", f'<ol class="ldr">{teaser}</ol><p class="more-links"><a href="{esc(ctx.url(L.path + "/nba-watch/"))}">NBA watch</a></p>'))
+    teaser = R.block(f"NBA watch: {esc(t[0][0].lower() + t[0][1:])}",
+                     watch_table(ctx, L, t[3], pick, "tw-" + t[3], limit=5)
+                     + f'<p class="more-links"><a href="{esc(ctx.url(L.path + "/nba-watch/"))}">NBA watch</a></p>')
     dates = sorted({g.d for g in L.games})[-2:]
-    res = "".join(R.result_line(ctx, g) for g in reversed(L.games) if g.d in dates)
-    parts.append(R.block("Latest results", f'<ul class="results grid">{res}</ul><p class="more-links"><a href="{esc(ctx.url(L.path + "/schedule/"))}">Schedule and all results</a></p>'))
+    days = ""
+    for dd in reversed(dates):
+        res = "".join(R.compact_result(ctx, g) for g in reversed(L.games) if g.d == dd)
+        days += f'<h3 class="day-h">{R.time_tag(dd, weekday=True)}</h3><ul class="lines">{res}</ul>'
+    parts.append('<div class="two">' + teaser + R.block("Latest results", days + f'<p class="more-links"><a href="{esc(ctx.url(L.path + "/schedule/"))}">Schedule and all results</a></p>') + "</div>")
     season = site.hub["season"]
     lead_name = best[3][NAME] if best else ""
     html = R.page(ctx, title=f"{L.name} today: best game, standings and leaders {season} | HoopsMatic",
@@ -582,11 +591,11 @@ def page_players(site, L):
     for i, lab in enumerate(labels[:6]):
         best[lab] = max((vals[p.key][0][i] for p in ps), default=0)
     best["GR"] = max((p.gr or 0 for p in ps), default=0)
-    for p in ps:
+    for rk, p in enumerate(ps, 1):
         per, tot, fg, ft, tp = vals[p.key]
         cells = []
         for i, lab in enumerate(labels):
-            st = "a" if lab in ("MIN", "PTS", "REB", "AST") else "b"
+            st = "a" if lab in ("PTS", "REB", "AST") else "b"
             lead = " top" if lab in best and abs(per[i] - best[lab]) < 1e-9 and per[i] > 0 else ""
             cells.append(f'<td class="c{st}{lead}">{per[i]:.1f}</td>')
         cells.append(f'<td class="cb">{fg[2]:.1f}</td>')
@@ -596,13 +605,13 @@ def page_players(site, L):
         grl = " top" if p.gr == best["GR"] else ""
         rows.append(
             f'<tr data-k="{len(data)}" data-age="{p.age or 0:.1f}" data-pos="{esc(p.pos or "")}" data-nat="{esc(p.nat or "")}">'
-            f'<th scope="row" class="l">{ctx.player(L.key, p.key, flag=True)}<small>{esc(p.team)}</small></th>'
+            f'<td class="rk">{rk}</td><th scope="row" class="l">{ctx.player(L.key, p.key, flag=True)}<small>{ctx.team(L.key, p.team, flag=False)}</small></th>'
             f'<td class="ca{grl}">{(p.gr or 0):.2f}</td><td class="cb">{p.gp}</td>{"".join(cells)}</tr>')
         data.append([round(x, 1) for x in tot] + [int(fg[0]), int(fg[1]), int(ft[0]), int(ft[1]), int(tp[0]), int(tp[1])])
     nats = sorted({p.nat for p in ps if p.nat})
     poss = [x for x in ("PG", "SG", "SF", "PF", "C") if any(p.pos == x for p in ps)]
-    heads = ('<th scope="col" class="l">Player</th><th scope="col" class="ca" data-type="number">GR</th><th scope="col" class="cb" data-type="number">GP</th>'
-             + "".join(f'<th scope="col" class="c{"a" if lab in ("MIN", "PTS", "REB", "AST") else "b"}" data-type="number">{lab}</th>' for lab in labels)
+    heads = ('<th scope="col" class="rk n" title="Global Rating rank">#</th><th scope="col" class="l">Player</th><th scope="col" class="ca" data-type="number">GR</th><th scope="col" class="cb" data-type="number">GP</th>'
+             + "".join(f'<th scope="col" class="c{"a" if lab in ("PTS", "REB", "AST") else "b"}" data-type="number">{lab}</th>' for lab in labels)
              + '<th scope="col" class="cb" data-type="number">FG%</th><th scope="col" class="cb" data-type="number">FT%</th>'
              '<th scope="col" class="cb" data-type="number">3PM</th><th scope="col" class="cb" data-type="number">3P%</th>')
     filters = (
@@ -618,7 +627,7 @@ def page_players(site, L):
         '<button type="button" data-mode="tot" aria-pressed="false">Totals</button></div></form>'
         '<p class="note" role="status" aria-live="polite" data-count></p>')
     tid = "players"
-    table = (f'<div class="tw" data-set="a" id="{tid}"><table class="st sortable" data-json="players.json"><caption class="sr">{esc(L.name)} players by Global Rating</caption>'
+    table = (f'<div class="tw" data-set="a" id="{tid}"><table class="st sortable" data-json="players.json" data-off="1">'
              f'<thead><tr>{heads}</tr></thead><tbody>{"".join(rows)}</tbody></table>{R.more_button(tid)}</div>')
     body = filters + table + f'<p class="note">Players with at least {site.min_games} games. GR is Global Rating. Tap a column to sort; leaders are shaded.</p>'
     write_side_json(site, L.path + "/players/players.json", data)
@@ -704,52 +713,70 @@ def prospect_link(pr):
     return f"{R.HM}/prospect-database?player={pr['slug']}" + (f"&season={pr['season']}" if pr.get("season") else "")
 
 
+DEAL_SHORT = {"GUARANTEED": "Standard", "TWO-WAY": "Two-way", "PARTIAL G": "Standard", "NOT G": "Standard", "10-DAY": "10-day"}
+
+
+def watch_table(ctx, L, kind, ps, tid, limit=15):
+    """NBA watch list as a table: # and Player first, the list's own columns after.
+    Rows past `limit` are rendered hidden behind a same-page "Show all"."""
+    # phones show the "a" columns; "b" columns sit behind "More stats"
+    heads = {"free": [("GR", "a"), ("NBA seasons", "a"), ("Last call-up", "b")],
+             "deal": [("GR", "b"), ("NBA team", "b"), ("Deal", "b"), ("Paid", "a"), ("Worth", "a")],
+             "young": [("Age", "a"), ("GR", "b"), ("Intl Value", "a"), ("Real Value", "b")],
+             "former": [("GR", "a"), ("NBA teams", "b"), ("NBA seasons", "a")]}[kind]
+    rows = []
+    for i, p in enumerate(ps, 1):
+        cells = []
+        gr = f"{(p.gr or 0):.2f}"
+        if kind == "free":
+            gl = p.ext.get("gleague") or {}
+            cu = gl.get("cu") or []
+            last = f"{R.ddate(cu[0][0], year=True)} · {R.short_team(cu[0][2])}" if cu else ""
+            vals = [gr, str(p.nba_exp or 0), esc(last)]
+        elif kind == "deal":
+            c = p.ext.get("contract") or {}
+            nt = nba_team_of(p)
+            sal = salary_now(p)
+            worth = p.rv
+            cls = ""
+            if sal and worth is not None:
+                cls = " up" if worth > sal else (" down" if worth < sal else "")
+            vals = [gr, esc(R.short_team(nt) if nt else ""), esc(DEAL_SHORT.get((c.get("st") or "").upper(), "")),
+                    R.money(sal) if sal else "", (R.money(worth) if worth is not None else "", cls)]
+        elif kind == "young":
+            vals = [str(int(p.age or 0)), gr, R.money(p.iv), R.money(p.rv)]
+        else:
+            stops = p.ext.get("nba_stops") or []
+            teams = []
+            for y, t in stops:
+                st = R.short_team(t)
+                if st not in teams:
+                    teams.append(st)
+            vals = [gr, esc(", ".join(teams)), str(p.nba_exp or 0)]
+        for (lab, st), v in zip(heads, vals):
+            v, cls = (v if isinstance(v, tuple) else (v, ""))
+            wrap = " w" if lab in ("NBA teams", "Last call-up") else ""
+            cells.append(f'<td class="c{st}{cls}{wrap}">{v}</td>')
+        hid = " hidden" if i > limit else ""
+        rows.append(f'<tr{hid}><td class="rk">{i}</td><th scope="row" class="l">{ctx.player(L.key, p.key, flag=True)}'
+                    f'<small>{ctx.team(L.key, p.team, flag=False)}</small></th>{"".join(cells)}</tr>')
+    if not rows:
+        return ""
+    hs = '<th scope="col" class="rk">#</th><th scope="col" class="l">Player</th>' + "".join(f'<th scope="col" class="c{st}">{esc(lab)}</th>' for lab, st in heads)
+    has_b = any(st == "b" for _, st in heads)
+    more = R.more_button(tid) if has_b else ""
+    extra = R.show_all(tid, len(ps)) if len(ps) > limit else ""
+    return (f'<div class="tw" data-set="a" id="{tid}"><table class="st wt"><thead><tr>{hs}</tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table><div class="tbtns">{extra}{more}</div></div>')
+
+
 def page_nba_watch(site, L):
     ctx = R.Ctx(L.path + "/nba-watch/", site)
     blocks = []
     for title, sub, ps, kind in nba_watch_lists(L, site):
-        items = []
-        for p in ps:
-            extra = []
-            if kind == "deal":
-                nt = nba_team_of(p)
-                c = p.ext.get("contract") or {}
-                deal = DEAL_WORDS.get((c.get("st") or "").upper())
-                if nt:
-                    extra.append(f"On a {deal} with the {esc(nt)}." if deal else f"Under contract with the {esc(nt)}.")
-                mv = moves_sentence(p)
-                if mv:
-                    extra.append(esc(mv))
-                sal = salary_now(p)
-                if sal and p.rv is not None:
-                    extra.append(f"Paid {R.money(sal)}, worth {R.money(p.rv)}.")
-            elif kind == "former":
-                stops = p.ext.get("nba_stops") or []
-                if stops:
-                    extra.append("NBA: " + esc(", ".join(f"{t} ({y})" for y, t in stops)) + ".")
-                else:
-                    extra.append(f"{p.nba_exp} NBA season{'s' if p.nba_exp != 1 else ''} on record.")
-            elif kind == "young":
-                extra.append(f"Age {int(p.age or 0)}, {esc(R.pos_name(p.pos or ''))}, NBA Real Value {R.money(p.rv)}.")
-            elif kind == "free":
-                gl = p.ext.get("gleague")
-                if p.nba_exp:
-                    extra.append(f"{p.nba_exp} NBA season{'s' if p.nba_exp != 1 else ''} on record.")
-                else:
-                    extra.append("Never played in the NBA.")
-                if gl and gl.get("cu"):
-                    c = gl["cu"][0]
-                    extra.append(esc(f"Last called up {R.ddate(c[0], year=True)} by the {c[2]}."))
-            pr = p.ext.get("prospect")
-            if pr and kind in ("young", "former", "free"):
-                cl = combine_line(pr)
-                if cl:
-                    extra.append(f'<a href="{esc(prospect_link(pr))}">{esc(pr["season"])} combine</a>: {esc(cl)}.')
-            items.append(f'<li><div class="wl-h"><span class="ln-n">{ctx.player(L.key, p.key, flag=True)}<small>{ctx.team(L.key, p.team, flag=False)}</small></span>'
-                         f'<b title="Global Rating">{(p.gr or 0):.2f}</b></div>'
-                         + (f'<p>{" ".join(extra)}</p>' if extra else "") + "</li>")
-        if items:
-            blocks.append(R.block(esc(title), f'<p class="note">{esc(sub)}</p><ol class="wl">{"".join(items)}</ol>'))
+        tbl = watch_table(ctx, L, kind, ps, "w-" + kind)
+        if tbl:
+            blocks.append(R.block(esc(title), tbl))
     season = site.hub["season"]
     if L.key == "gl":
         desc = f"G League {season} call-up watch: the best players not on an NBA deal, and every NBA player on assignment with his call-ups, salary and Real Value."
@@ -876,6 +903,37 @@ def iv_steps(p):
     return st
 
 
+def calc_details(p):
+    """Collapsed "How it's calculated": competitions table, then at most 3 short sentences."""
+    d = p.rvd
+    if not d and p.iv is None:
+        return ""
+    out = []
+    if d and d.get("comps"):
+        rows = "".join(f'<tr><th scope="row" class="l">{esc(c[0])}</th><td>{c[1]}</td><td>×{c[7]:.3f}</td></tr>' for c in d["comps"])
+        out.append(f'<table class="st mini"><thead><tr><th scope="col" class="l">Competition</th><th scope="col">GP</th>'
+                   f'<th scope="col">Factor</th></tr></thead><tbody>{rows}</tbody></table>')
+    sents = []
+    if d:
+        sents.append(f"Games from {R.ddate(d['window'][0], year=True)} to {R.ddate(d['window'][1], year=True)}, each scaled to the NBA "
+                     f"(NBA = 1.000), give {d['flat']:.2f} a game and a rating of {d['rating']:.2f}.")
+        am = d.get("age_mult") or 1
+        age = f"age ×{am:.2f}" if am != 1 else "no age adjustment"
+        if d.get("page") is not None:
+            sents.append(f"His NBA games are worth {R.money(d['page'])}; other games add {R.money(d['extra'])}, {age}: "
+                         f"NBA Real Value {R.money(d['value'])}.")
+        elif d.get("slot") is not None:
+            sents.append(f"Blended with projected pick #{d.get('pick')} to {d['used']:.2f}, {age}: NBA Real Value {R.money(d['value'])}.")
+        else:
+            sents.append(f"Priced at what NBA players with that rating earn, {age}: NBA Real Value {R.money(d['value'])}.")
+    if p.ivd and p.iv is not None:
+        nba, gross, mpg, elmin, prem = p.ivd
+        pr = f", star premium ×{1 + prem:.2f}" if prem and prem < 5 else ""
+        sents.append(f"Intl Value prices the same play for a FIBA club at about {elmin:.0f} EuroLeague minutes{pr}: {R.money(p.iv)} gross.")
+    out.append("".join(f"<p>{esc(x)}</p>" for x in sents[:3]))
+    return f'<details class="calc"><summary>How it\'s calculated</summary>{"".join(out)}</details>'
+
+
 def page_player(site, L, p, grk):
     ctx = R.Ctx(p.url, site)
     index = L.indexed(p, site.min_games)
@@ -883,103 +941,105 @@ def page_player(site, L, p, grk):
     gp = p.gp
     season = site.hub["season"]
     parts = []
-    # season line
-    if gp:
-        line = (f'<table class="st sl"><caption class="sr">{esc(p.name)} season averages</caption><thead><tr><th scope="col" class="l"></th>'
-                '<th scope="col">GP</th><th scope="col">MIN</th><th scope="col">PTS</th><th scope="col">REB</th><th scope="col">AST</th></tr></thead>'
-                f'<tbody><tr><th scope="row" class="l">Per game</th><td>{gp}</td><td>{per[0]:.1f}</td><td>{per[1]:.1f}</td><td>{per[2]:.1f}</td><td>{per[3]:.1f}</td></tr></tbody></table>'
-                f'<table class="st sl"><caption class="sr">{esc(p.name)} more averages</caption><thead><tr><th scope="col">STL</th><th scope="col">BLK</th><th scope="col">TOV</th>'
-                '<th scope="col">PF</th></tr></thead>'
-                f'<tbody><tr><td>{per[4]:.1f}</td><td>{per[5]:.1f}</td><td>{per[6]:.1f}</td><td>{per[7]:.1f}</td></tr></tbody></table>'
-                f'<table class="st sl"><caption class="sr">{esc(p.name)} shooting</caption><thead><tr><th scope="col">FG%</th><th scope="col">FT%</th>'
-                '<th scope="col">3PM</th><th scope="col">3P%</th></tr></thead>'
-                f'<tbody><tr><td>{fg[2]:.1f}</td><td>{ft[2]:.1f}</td><td>{tp[0] / gp:.1f}</td><td>{tp[2]:.1f}</td></tr></tbody></table>')
-        parts.append(R.block(f"{esc(season)} season", line))
-    # Global Rating and values
+    ext = p.ext
+    # ---- Season: values row, one stats row, best game line, "How it's calculated"
+    season_html = ""
     vals = []
     if p.gr is not None:
-        vals.append(f'<div class="kv"><span>Global Rating</span><b>{p.gr:.2f}</b><small>#{grk.get(p.key, "—")} of {len(grk)} in the {esc(L.name)}</small></div>')
+        vals.append(f'<div><b>{p.gr:.2f}</b><span>Global Rating · #{grk.get(p.key, "—")} of {len(grk)}</span></div>')
     if p.rv is not None:
-        vals.append(f'<div class="kv"><span>NBA Real Value</span><b>{R.money(p.rv)}</b><small>what an NBA team would pay</small></div>')
+        vals.append(f'<div><b>{R.money(p.rv)}</b><span>Real Value · NBA team would pay</span></div>')
     if p.iv is not None:
-        vals.append(f'<div class="kv"><span>International Real Value</span><b>{R.money(p.iv)}</b><small>what a FIBA club would pay, gross</small></div>')
+        vals.append(f'<div><b>{R.money(p.iv)}</b><span>Intl Value · FIBA club would pay</span></div>')
     if vals:
-        steps = rv_steps(p)
-        isteps = iv_steps(p)
-        br = ""
-        if steps:
-            br += '<h3>How the NBA Real Value is built</h3><ol class="steps">' + "".join(f"<li>{esc(s)}</li>" for s in steps) + "</ol>"
-        if isteps:
-            br += '<h3>How the International Real Value is built</h3><ol class="steps">' + "".join(f"<li>{esc(s)}</li>" for s in isteps) + "</ol>"
-        if p.rvd and p.rvd.get("page") is not None and (p.nba_id or p.ext.get("careermap")):
-            br += f'<p class="pad"><a href="{R.HM}/real-value">See where he\'d rank among NBA players</a> on NBA Real Value.</p>'
-        parts.append(R.block("Global Rating and Real Value", f'<div class="kvs">{"".join(vals)}</div>' + (f'<div class="box">{br}</div>' if br else "")))
-    # best game
+        season_html += f'<div class="vals">{"".join(vals)}</div>'
+    if gp:
+        heads = [("GP", "a"), ("MIN", "a"), ("PTS", "a"), ("REB", "a"), ("AST", "a"), ("STL", "b"), ("BLK", "b"), ("TOV", "b"),
+                 ("PF", "b"), ("FG%", "b"), ("FT%", "b"), ("3PM", "b"), ("3P%", "b")]
+        nums = [str(gp)] + [f"{x:.1f}" for x in per] + [f"{fg[2]:.1f}", f"{ft[2]:.1f}", f"{tp[0] / gp:.1f}", f"{tp[2]:.1f}"]
+        season_html += (f'<div class="tw" data-set="a" id="season"><table class="st sl"><caption class="sr">{esc(p.name)} per game, {esc(season)}</caption>'
+                        f'<thead><tr>{"".join(f"<th scope=col class=c{st}>{lab}</th>" for lab, st in heads)}</tr></thead>'
+                        f'<tbody><tr>{"".join(f"<td class=c{st}>{v}</td>" for (lab, st), v in zip(heads, nums))}</tr></tbody></table>'
+                        f'{R.more_button("season")}</div>')
     if p.games:
-        bg = max(p.games, key=lambda x: game_score(x[2]))
-        g, sd, r = bg
+        g, sd, r = max(p.games, key=lambda x: game_score(x[2]))
         opp = g.side("h" if sd == "a" else "a")["n"]
-        parts.append(R.block("Best game of the season",
-                             f'<p class="pad"><b>{game_score(r):.1f}</b> Game Score: {esc(T.stat_line(r))} ({esc(T.shooting(r))}) '
-                             f'{"vs" if sd == "h" else "at"} {ctx.team(L.key, opp, flag=False)} on {R.time_tag(g.d)}, '
-                             f'{ctx.game(L.key, g.id, "box score")}.</p>'))
-    # game log
+        season_html += (f'<p class="line">Best game: <b>{game_score(r):.1f}</b> Game Score, {esc(T.short_stats(r))} '
+                        f'{"vs" if sd == "h" else "at"} {ctx.team(L.key, opp, flag=False)}, {R.time_tag(g.d)} · '
+                        f'{ctx.game(L.key, g.id, "Box score")}</p>')
+    calc = calc_details(p)
+    if calc:
+        season_html += calc
+    if season_html:
+        parts.append(R.block(f"{esc(season)} season", f'<div class="card">{season_html}</div>'))
+    # ---- Game log: 10 rows, the rest behind "Show all"
     if p.games:
         rows = []
-        for g, sd, r in reversed(p.games):
-            opp = g.side("h" if sd == "a" else "a")["n"]
-            res = ("W" if g.winner == sd else "L") + f" {g.side(sd)['s']}-{g.side('h' if sd == 'a' else 'a')['s']}"
-            rows.append(f'<tr><th scope="row" class="l"><a href="{esc(ctx.url(f"{L.path}/game/{g.id}/"))}">{esc(R.ddate(g.d))}</a>'
-                        f'<small>{"vs" if sd == "h" else "at"} {esc(opp)} · {esc(res)}</small></th>{R.box_cells(r)}</tr>')
+        for n, (g, sd, r) in enumerate(reversed(p.games), 1):
+            oth = "h" if sd == "a" else "a"
+            opp = g.side(oth)["n"]
+            res = ("W" if g.winner == sd else "L") + f" {g.side(sd)['s']}-{g.side(oth)['s']}"
+            hid = " hidden" if n > 10 else ""
+            rows.append(f'<tr{hid}><th scope="row" class="l gl"><a href="{esc(ctx.url(f"{L.path}/game/{g.id}/"))}">{esc(R.ddate(g.d))}</a>'
+                        f' · {"vs" if sd == "h" else "at"} {ctx.team(L.key, opp, flag=False, short=True)} · {esc(res)}</th>{R.box_cells(r)}</tr>')
         tid = "log"
-        parts.append(R.block(f"Game log ({gp})", f'<div class="tw" data-set="a" id="{tid}"><table class="st"><caption class="sr">{esc(p.name)} game log</caption>'
-                             f'<thead><tr><th scope="col" class="l">Game</th>{R.stat_heads()}</tr></thead><tbody>{"".join(rows)}</tbody></table>{R.more_button(tid)}</div>'))
-    # outside sections, only when there is data
-    ext = p.ext
+        extra = R.show_all(tid, gp, "games") if gp > 10 else ""
+        parts.append(R.block(f"Game log ({gp})", f'<div class="tw" data-set="a" id="{tid}"><table class="st glog"><caption class="sr">{esc(p.name)} game log</caption>'
+                             f'<thead><tr><th scope="col" class="l">Game</th>{R.stat_heads()}</tr></thead><tbody>{"".join(rows)}</tbody></table>'
+                             f'<div class="tbtns">{extra}{R.more_button(tid)}</div></div>'))
+    # ---- Elsewhere on HoopsMatic: one line each, label first, link last; lines without data are skipped
+    lines = []
+
+    def line(label, text, links):
+        lk = " · ".join(links)
+        lines.append(f'<li><span class="k">{esc(label)}</span><span class="v">{text}{(" · " + lk) if text and lk else lk}</span></li>')
     cm = ext.get("careermap")
     if cm and len(cm.get("stops", [])) > 1:
         teams = []
         for y, tname, c in cm["stops"]:
-            if tname and (not teams or teams[-1] != tname):
-                teams.append(tname)
-        path_txt = ", then ".join(teams[:8]) + (" and more" if len(teams) > 8 else "")
-        cm_url = f"{R.HM}/nba-career-map/player/{cm_slug(cm['n'])}.html"
-        parts.append(R.block("Career path", f'<p class="pad">{esc(path_txt)}. <a href="{esc(cm_url)}">See his career map</a>.</p>'))
-    mv = moves_sentence(p)
-    if mv and ext.get("gleague"):
-        glu = ext["gleague"]["url"]
-        parts.append(R.block("Call-ups and assignments", f'<p class="pad">{esc(mv)} <a href="{esc(R.HM)}/g-league/{esc(glu)}">Every move</a>.</p>'))
+            nm = R.short_team(tname) if (tname in site.src.nba_names or tname in site.leagues["gl"].teams) else tname
+            if nm and (not teams or teams[-1] != nm):
+                teams.append(nm)
+        txt = " → ".join((["…"] + teams[-5:]) if len(teams) > 5 else teams)
+        line("Career", esc(txt), [f'<a href="{esc(R.HM)}/nba-career-map/player/{esc(cm_slug(cm["n"]))}.html">Map</a>'])
+    gl = ext.get("gleague")
+    if gl and (gl.get("cu") or gl.get("asg")):
+        allm = f'<a href="{esc(R.HM)}/g-league/{esc(gl["url"])}">All moves</a>'
+        if gl.get("cu"):
+            c = gl["cu"][0]
+            line("Call-ups", esc(f"{len(gl['cu'])} (latest {R.ddate(c[0], year=True)}, {R.short_team(c[2])}, {c[1].lower()})"), [allm])
+        else:
+            a = gl["asg"][0]
+            line("Assignments", esc(f"{len(gl['asg'])} (latest {R.ddate(a[0], year=True)}, {R.short_team(a[2])})"), [allm])
     sal = salary_now(p)
     c = ext.get("contract") or {}
-    if sal or ext.get("salary"):
-        bits = []
+    sl = []
+    s_ = ext.get("salary")
+    if s_ and s_.get("slug"):
+        sl.append(f'<a href="{esc(R.HM)}/salary-season-finder/player/{esc(s_["slug"])}/">History</a>')
+    if c:
+        sl.append(f'<a href="{esc(R.HM)}/contracts#{esc(quote_q(c["name"]))}">Contract</a>')
+    if sl or sal:
+        deal = DEAL_SHORT.get((c.get("st") or "").upper())
         nt = nba_team_of(p)
-        deal = DEAL_WORDS.get((c.get("st") or "").upper())
-        if sal:
-            bits.append(f"{R.money(sal)} in 2026-27" + (f" on a {deal}" if deal else "") + (f" with the {nt}" if nt else "") + ".")
-        if sal and p.rv is not None:
-            bits.append(f"Paid {R.money(sal)}, worth {R.money(p.rv)} on NBA Real Value.")
-        links = []
-        s = ext.get("salary")
-        if s and s.get("slug"):
-            links.append(f'<a href="{esc(R.HM)}/salary-season-finder/player/{esc(s["slug"])}/">Salary history</a>')
-        if c:
-            links.append(f'<a href="{esc(R.HM)}/contracts#{esc(quote_q(c["name"]))}">Contract details</a>')
-        parts.append(R.block("NBA salary", f'<p class="pad">{esc(" ".join(bits))} {" · ".join(links)}</p>'))
+        bits = [x for x in (deal.lower() if deal else "", R.short_team(nt) if nt else "") if x]
+        txt = f"{R.money(sal)} in 2026-27" + (f" ({', '.join(bits)})" if bits else "") if sal else ""
+        line("Salary", esc(txt), sl)
     pr = ext.get("prospect")
     if pr:
         cl = combine_line(pr)
         if cl:
-            parts.append(R.block("Draft combine", f'<p class="pad">{esc(pr.get("season"))} NBA Draft Combine: {esc(cl)}. '
-                                 f'<a href="{esc(prospect_link(pr))}">His Prospect Database profile</a>.</p>'))
+            line(f"Combine {pr.get('season')}", esc(cl.replace(", ", " · ")), [f'<a href="{esc(prospect_link(pr))}">Profile</a>'])
     cmpo = ext.get("compare")
-    former = p.nba_exp > 0 or ext.get("nba_stops")
-    if cmpo and former:
-        cmp_url = f"{R.HM}/compare?p1={quote_q(cmpo['p1'])}&p2={quote_q(cmpo['opp'])}"
-        li = [f'<li><a href="{esc(cmp_url)}">{esc(cmpo["p1"])} vs {esc(cmpo["opp"])}</a>: careers side by side, season by season.</li>']
+    if cmpo and (p.nba_exp > 0 or ext.get("nba_stops")):
+        cl_ = [f'<a href="{esc(R.HM)}/compare?p1={esc(quote_q(cmpo["p1"]))}&amp;p2={esc(quote_q(cmpo["opp"]))}">vs {esc(cmpo["opp"])}</a>']
         if cmpo.get("pair"):
-            li.append(f'<li><a href="{esc(R.HM)}/head-to-head/{esc(cmpo["pair"])}/">Head to Head</a>: every game they played against each other.</li>')
-        parts.append(R.block("Compare with…", f'<ul class="links">{"".join(li)}</ul>'))
+            cl_.append(f'<a href="{esc(R.HM)}/head-to-head/{esc(cmpo["pair"])}/">Head to Head</a>')
+        line("Compare", "", cl_)
+    if p.rvd and p.rvd.get("page") is not None and (p.nba_id or ext.get("careermap")):
+        line("NBA Real Value", "", [f'<a href="{R.HM}/real-value">See where he\'d rank among NBA players</a>'])
+    if lines:
+        parts.append(R.block("Elsewhere on HoopsMatic", f'<ul class="else">{"".join(lines)}</ul>'))
     body = "".join(parts)
     nb = R.name_block(ctx, p, L)
     gr_txt = f", Global Rating {p.gr:.2f}" if p.gr is not None else ""
@@ -988,7 +1048,8 @@ def page_player(site, L, p, grk):
             f"in {gp} game{'s' if gp != 1 else ''}{gr_txt}{rv_txt}. Game log and box scores.")
     attrs = f' data-pid="{esc(p.nba_id)}"' if p.nba_id and p.ext.get("tradehim") else ""
     html = R.page(ctx, title=f"{p.name} {season} {L.name} stats, Global Rating and Real Value | HoopsMatic", desc=desc,
-                  h1=None, body=nb + "<!--srch-->" + body, league=L.key, nav_key="players/", index=index, body_attrs=attrs)
+                  h1=None, body=nb + "<!--srch-->" + body, league=L.key, nav_key="players/", index=index, body_attrs=attrs,
+                  bottom_search=False)
     site.add(p.url, html, index)
 
 
@@ -1130,6 +1191,7 @@ def main():
     madrid_day = a.today or dt.datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat()
     src = Sources(f"{a.hm}/data/sources")
     site = Site(hub, src, a.hm, madrid_day)
+    R.EL_CLUBS.update(site.leagues["el"].teams.keys())  # EuroLeague names stay as they are
     site.side_files = {}
     # assets: css/js version from their own content
     css = open(f"{a.hm}/assets/leagues.css", encoding="utf-8").read()

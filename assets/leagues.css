@@ -154,7 +154,7 @@ table.sl td{font-size:.86rem}
 .tw[data-set=b] .ca{display:none}
 @container (min-width:720px){
   .tw[data-set] .cb,.tw[data-set] .ca{display:table-cell}
-  .more{display:none}
+  .more[data-more]{display:none}
 }
 table.sortable thead th button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:.2rem;min-height:24px;font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit}
 table.sortable thead th button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
@@ -253,3 +253,105 @@ table.sortable thead th[aria-sort=ascending] button::after{content:"↑";font-si
 /* 44px tap areas for links in lists, tables and the footer: vertical padding on an inline link grows the hit area, not the line */
 .rt a,th.l a,.ln-n a,.bt a,.more-links a,.fixtures a,.rm a,.pmeta a,.lead-meta a,.lead-name a,footer a,.crumbs a,.ldr a{padding-block:.72rem}
 table.st th.l>img.fl{float:left;margin:.3em .4rem 0 0}
+
+/* ---------- compact pass ---------- */
+.bh{border-bottom:0;padding-bottom:0;margin-bottom:.45rem}
+.block{margin-bottom:1.1rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.7rem .8rem;display:grid;gap:.55rem;min-width:0}
+.card .tw{border-radius:8px}
+/* three key numbers in one row, sub-label under each (no micro-labels above) */
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.vals div{display:grid;min-width:0}
+.vals b{font:700 1.1rem/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.vals span{font-size:.68rem;line-height:1.3;color:var(--text-secondary)}
+.line{font-size:.8rem}
+.line a{font-weight:600;text-decoration:underline;text-underline-offset:2px;padding-block:.72rem}
+details.calc{font-size:.8rem}
+details.calc summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;list-style-position:inside}
+details.calc summary::-webkit-details-marker{margin-right:.3rem}
+details.calc[open] summary{margin-bottom:.3rem}
+details.calc p{margin-top:.35rem;color:var(--text-secondary);max-width:42rem}
+table.st.mini{width:auto;min-width:16rem;border:1px solid var(--border);border-radius:8px}
+/* Elsewhere on HoopsMatic: label first, link last */
+.else{list-style:none;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.else li{display:flex;gap:.6rem;align-items:baseline;padding:.55rem .8rem;font-size:.82rem;min-width:0}
+.else li+li{border-top:1px solid var(--surface-hover)}
+.else .k{flex:0 0 6.2rem;font-weight:700}
+.else .v{min-width:0;overflow-wrap:anywhere;color:var(--text-secondary)}
+.else a{color:var(--text);font-weight:600;text-decoration:underline;text-underline-offset:2px;padding-block:.72rem}
+/* game log: date · opponent · result in one cell */
+table.st tbody th.l.gl{font-weight:500;white-space:nowrap;min-width:0;font-size:.76rem}
+table.st tbody th.l.gl a{font-weight:700}
+table.st .rk{width:1.8rem;text-align:right;color:var(--text-secondary);font-family:var(--mono)}
+table.st td.w{white-space:normal;text-align:left;min-width:7rem;font-family:'DM Sans',sans-serif}
+/* tight "Last night" lead */
+.lead{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem .8rem}
+.lead-face{width:56px;height:56px}
+.lead-main{display:grid;gap:.15rem;min-width:0}
+.lead-name{font-size:1.1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .4rem}
+.lead-name a{min-height:0}
+.lead-name .tag{margin-left:0}
+.lead-name .gs{font:600 .8rem var(--mono);color:var(--text-secondary)}
+.lead-name .gs abbr{text-decoration:none}
+.lead-text{font-size:.86rem}
+.lead-text>a{font-weight:700;text-decoration:underline;text-underline-offset:2px;padding-block:.72rem;white-space:nowrap}
+.ln-notes{margin-top:.4rem}
+.ln-notes li{padding:.45rem .8rem;font-size:.82rem}
+/* one line per game (tonight, latest results) */
+.lines{list-style:none;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.lines li{display:flex;align-items:center;gap:.6rem;padding:.25rem .8rem;min-height:44px;font-size:.84rem;min-width:0}
+.lines li+li{border-top:1px solid var(--surface-hover)}
+.lines .g{flex:1;min-width:0}
+.lines .g a{font-weight:600;padding-block:.72rem}
+.lines b a{font-weight:800}
+.lines .rec{font:500 .74rem var(--mono);color:var(--text-secondary)}
+.lines .at{font-size:.74rem;color:var(--text-secondary)}
+.lines .bx{margin-left:auto;font-size:.76rem;font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap;padding-block:.72rem}
+.lines .frm{display:none;align-items:center;gap:.3rem;white-space:nowrap}
+.lines .frm .form{margin-left:0}
+.day-h{font-size:.78rem;font-weight:600;color:var(--text-secondary);margin:.5rem 0 .3rem}
+.day-h:first-child{margin-top:0}
+.sn{display:none}
+@media(max-width:699px){.fn{display:none}.sn{display:inline}}
+@media(min-width:700px){.lines .frm{display:inline-flex}}
+.day-h{background:none;border:0;padding:0}
+.legend{display:flex;gap:1rem;font-size:.72rem;color:var(--text-secondary);margin-top:.35rem}
+.legend .lg{display:inline-flex;align-items:center;gap:.35rem}
+.legend .lg::before{content:"";width:3px;height:.9rem;border-radius:2px}
+.legend .z-po::before{background:#34c759}.legend .z-pi::before{background:#f59e0b}
+.lines li{min-height:38px;padding:.15rem .8rem}
+.ldr li{min-height:0;padding:.3rem .8rem}
+.ldr .ln-n small{line-height:1.25}
+table.st.wt tbody th.l small{line-height:1.25}
+.two>div{min-width:0}
+.lines .bx{margin-block:-.72rem}
+.lines .g a{margin-block:0}
+.ldr .ln-n{line-height:1.25}
+table.st.wt tbody th.l,table.st.wt tbody td{padding-top:.3rem;padding-bottom:.3rem}
+table.st.wt tbody th.l a{line-height:1.2}
+.tbtns{display:flex;border-top:1px solid var(--border)}
+.tbtns .more{flex:1;border-top:0}
+.tbtns .more+.more{border-left:1px solid var(--border)}
+.else li{padding:.4rem .8rem}
+.two>.block{min-width:0}
+table.st.glog tbody th,table.st.glog tbody td{padding-top:.36rem;padding-bottom:.36rem}
+.card{padding:.6rem .8rem;gap:.45rem}
+details.calc summary{list-style:none;gap:.35rem}
+details.calc summary::-webkit-details-marker{display:none}
+details.calc summary::after{content:"";width:.45rem;height:.45rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s ease-out}
+details.calc[open] summary::after{transform:rotate(225deg)}
+@media(prefers-reduced-motion:reduce){details.calc summary::after{transition:none}}
+.ph{width:72px;height:72px}
+.pname{margin:.2rem 0 .7rem}
+.foot{margin-top:1.6rem}
+.block{margin-bottom:.95rem}
+.gs{margin:.1rem 0 .75rem}
+.else li{padding:.34rem .8rem}
+table.st.wt tbody th.l a{white-space:nowrap}
+table.st.wt thead th{white-space:normal}
+@media(max-width:699px){
+  table.st.glog tbody th.l.gl{white-space:normal;min-width:9.5rem}
+}
+.tbtns:empty{display:none}
+table.st.wt tbody th.l{white-space:nowrap}
+table.st.wt tbody th.l>img.fl{float:none;margin:0 .4rem 0 0;vertical-align:-.12em}
