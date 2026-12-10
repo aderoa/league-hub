@@ -1412,7 +1412,8 @@ def career_years(y):
     return ", ".join(_career_part(x) for x in re.split(r"[,;]", y) if x.strip())
 
 
-_span_stats = {"offseason": [], "absorbed": 0, "bare": 0, "bare_fixed": 0, "merged": 0, "dated": 0, "merge_mixed": []}
+_AFF = {}
+_span_stats = {"contain": [], "offseason": [], "absorbed": 0, "bare": 0, "bare_fixed": 0, "merged": 0, "dated": 0, "merge_mixed": []}
 
 
 def _date_season(d):
@@ -1507,23 +1508,86 @@ def _covers(a, b):
     return a["s"] <= Y - 1 and (a["e"] == "now" or (a["e"] is not None and a["e"] >= Y))
 
 
+def _club_key(name):
+    n = norm_name(name)
+    return "los angeles " + n[3:] if n.startswith("la ") else n
+
+
+def _seasons(sp):
+    """(first, last) season start years a row covers for sure; a bare year Y is (Y, Y-1) style: see caller."""
+    if sp.get("raw2") or sp["raw"] is not None:
+        return None
+    if sp["s"] is not None:
+        return sp["s"], (int(CUR_SEASON[:4]) if sp["e"] == "now" else (sp["e"] if sp["e"] is not None else sp["s"]))
+    return None
+
+
+def _containment_check(out, who):
+    """Flag a row whose span strictly contains a different club's stint (an NBA team and its own
+    G League affiliate may overlap). A bare year Y counts as inside when both seasons it could mean are."""
+    aff = {_club_key(k): _club_key(v) for k, v in (_AFF or {}).items()}
+    for sa, ta, _ in out:
+        A = _seasons(sa)
+        if not A:
+            continue
+        for sb, tb, _ in out:
+            if tb == ta or aff.get(_club_key(tb)) == _club_key(ta) or aff.get(_club_key(ta)) == _club_key(tb):
+                continue
+            B = _seasons(sb)
+            if B:
+                lo, hi = B
+            elif sb["year"] is not None and not sb.get("raw2") and sb["raw"] is None:
+                lo, hi = sb["year"] - 1, sb.get("year2") or sb["year"]
+            else:
+                continue
+            if A[0] < lo and hi < A[1]:
+                _span_stats["contain"].append(f"{who}: {ta} {_span_text(sa)} contains {tb} {_span_text(sb)}")
+
+
+def _calendar_range(years):
+    """Calendar years a Career Map span covers: '2014–2016' -> (2014, 2016), '2024–25' -> (2024, 2025),
+    '2026–present' -> (2026, 9999), '2025' -> (2025, 2025). Unreadable -> nothing matches."""
+    ys = [int(x) for x in re.findall(r"\d{4}", years or "")]
+    if not ys:
+        return 1, 0
+    m = re.search(r"(\d{4})\s*[–-]\s*(\d{2})(?!\d)", years or "")
+    hi = max(ys + ([ys[0] // 100 * 100 + int(m.group(2))] if m else []))
+    if re.search(r"present|presesnt|now", years or "", re.I):
+        hi = 9999
+    return min(ys), hi
+
+
 def career_spans(stops, ledger, who=""):
     """Chronological [(text, team, country)]: ledger dates applied, back-to-back stops at one club merged."""
     used = set()
 
-    def take(pred):
-        for k, t in enumerate(ledger):
+    used_end, used_start = set(), set()  # a move ends the "from" stint and starts the "to" stint: one use each
+
+    def take(pred, used):
+        for k in range(len(ledger) - 1, -1, -1):  # newest move first
+            t = ledger[k]
             if k not in used and pred(t):
                 used.add(k)
                 return t[0]
         return None
-    out = []
-    for years, team, country in stops:
+    # dated moves go to the NEWEST stint at that club whose own years contain the date,
+    # so a 2026 move never lands on an earlier stint at the same club
+    dates = {}
+    for i in range(len(stops) - 1, -1, -1):
+        years, team = stops[i][0], stops[i][1]
         if not team:
             continue
         nt = norm_name(team)
-        sd = take(lambda t: norm_name(t[2]) == nt)
-        ed = take(lambda t: norm_name(t[1]) == nt and (sd is None or t[0] >= sd))
+        lo, hi = _calendar_range(years)
+        current = hi == 9999  # a stint the Career Map lists as current has no end date
+        ed = None if current else take(lambda t: norm_name(t[1]) == nt and lo <= int(t[0][:4]) <= hi, used_end)
+        sd = take(lambda t: norm_name(t[2]) == nt and lo <= int(t[0][:4]) <= hi and (ed is None or t[0] <= ed), used_start)
+        dates[i] = (sd, ed)
+    out = []
+    for i, (years, team, country) in enumerate(stops):
+        if not team:
+            continue
+        sd, ed = dates.get(i, (None, None))
         sp = _stop_span(years, sd, ed, f"{who} {team}")
         if out and out[-1][1] == team:
             pv = out[-1][0]
@@ -1542,6 +1606,7 @@ def career_spans(stops, ledger, who=""):
                 pv["raw2"] = (pv.get("raw2") or [_span_text(pv)]) + [_span_text(sp)]
             continue
         out.append([sp, team, country])
+    _containment_check(out, who)
     res = []
     for sp, team, country in out:
         res.append((", ".join(sp["raw2"]) if sp.get("raw2") else _span_text(sp), team, country))
@@ -1555,6 +1620,8 @@ def career_module(ctx, site, p):
         return ""
     iso = site.src.careermap.get("country_iso") or {}
     rows = []
+    global _AFF
+    _AFF = site.src.careermap.get("affiliates") or {}
     led = (site.src.careermap.get("ledger") or {}).get(norm_name(cm.get("n") or p.name)) or []
     for i, (years, team, country) in enumerate(reversed(career_spans(stops, led, p.name))):
         code = iso.get(country or "")
@@ -1905,6 +1972,9 @@ def main():
         f.write(page_404(site))
     cands = trade_candidates(site)
     total = len(site.pages)
+    print(f"Career check: {len(_span_stats['contain'])} rows contain another club's stint")
+    for x in _span_stats["contain"]:
+        print("  CONTAINS", x)
     print(f"Career stops: {_span_stats['bare']} bare years, {_span_stats['bare_fixed']} fixed by ledger dates, "
           f"{_span_stats['dated']} stops with a ledger date, {_span_stats['merged']} merged ({_span_stats['absorbed']} bare years absorbed); mixed merges: {_span_stats['merge_mixed']}; offseason-only: {_span_stats['offseason']}")
     print(f"Career clubs on player pages: {_resolve_stats['linked']} linked, {_resolve_stats['plain']} plain "
