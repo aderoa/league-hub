@@ -60,61 +60,43 @@ def lead_sentence(g, side, r, win):
     return pick(opts, g.id, r[0], "lead")
 
 
+def short_stats(r) -> str:
+    """'39 pts, 5 reb, 4 ast' (+ stl/blk when 3 or more)."""
+    out = [f"{r[PTS]} pts", f"{r[REB]} reb", f"{r[AST]} ast"]
+    if r[STL] >= 3:
+        out.append(f"{r[STL]} stl")
+    if r[BLK] >= 3:
+        out.append(f"{r[BLK]} blk")
+    return ", ".join(out)
+
+
+def _vs(side):
+    return " vs " if side == "h" else " at "
+
+
 def note_big_game(g, side, r, key):
     opp = g.side("h" if side == "a" else "a")["n"]
-    gs = game_score(r)
-    opts = [
-        [("p", key), f" put up {stat_line(r)} against ", ("t", opp), f" ({shooting(r)})."],
-        [("p", key), f" had {stat_line(r)} against ", ("t", opp), "."],
-        [("p", key), f" went for {stat_line(r)} in ", ("g", g.id, "the game against " + opp), "."],
-    ]
-    return pick(opts, g.id, r[0], "big", gs)
+    return [("p", key), f": {short_stats(r)}{_vs(side)}", ("t", opp)]
 
 
 def note_upset(g, before):
     w, l = g.winner, ("h" if g.winner == "a" else "a")
     W, Lo = g.side(w), g.side(l)
     wr, lr = before[(W["n"], g.d, g.id)], before[(Lo["n"], g.d, g.id)]
-    opts = [
-        ["Upset of the night: ", ("t", W["n"]), f" ({record(wr)}) beat ", ("t", Lo["n"]), f" ({record(lr)}), ",
-         ("g", g.id, f"{W['s']}-{Lo['s']}"), "."],
-        [("t", W["n"]), f" came in at {record(wr)} and still beat ", ("t", Lo["n"]), f" ({record(lr)}), ",
-         ("g", g.id, f"{W['s']}-{Lo['s']}"), "."],
-        ["The biggest surprise: ", ("t", W["n"]), f", {record(wr)} before the game, took down ", ("t", Lo["n"]),
-         f" ({record(lr)}) ", ("g", g.id, f"{W['s']}-{Lo['s']}"), "."],
-    ]
-    return pick(opts, g.id, "upset")
+    return ["Upset: ", ("ts", W["n"]), f" ({record(wr)}) ", ("g", g.id, f"{W['s']}-{Lo['s']}"), " over ", ("ts", Lo["n"]), f" ({record(lr)})"]
 
 
 def note_ot(g):
-    w, l = g.winner, ("h" if g.winner == "a" else "a")
-    W, Lo = g.side(w), g.side(l)
-    periods = "overtime" if g.ot_periods <= 1 else f"{g.ot_periods} overtimes"
-    opts = [
-        [("t", W["n"]), f" needed {periods} to beat ", ("t", Lo["n"]), ", ", ("g", g.id, f"{W['s']}-{Lo['s']}"), "."],
-        [("t", W["n"]), " and ", ("t", Lo["n"]), f" went to {periods}; ", ("t", W["n"]), " won it ",
-         ("g", g.id, f"{W['s']}-{Lo['s']}"), "."],
-    ]
-    return pick(opts, g.id, "ot")
+    tag = "OT" if g.ot_periods <= 1 else f"{g.ot_periods}OT"
+    return [("ts", g.a["n"]), f" {g.a['s']}, ", ("ts", g.h["n"]), f" {g.h['s']} (", ("g", g.id, tag), ")"]
 
 
 def note_season_high(g, side, r, key, prev_high, stat_name):
-    opts = [
-        [("p", key), f" scored a season-high {r[PTS]} points" if stat_name == "points" else
-         f" grabbed a season-high {r[REB]} rebounds" if stat_name == "rebounds" else
-         f" handed out a season-high {r[AST]} assists",
-         f" (his previous best this season was {prev_high}).", ],
-        ["Season high for ", ("p", key), ": " + (f"{r[PTS]} points" if stat_name == "points" else
-                                              f"{r[REB]} rebounds" if stat_name == "rebounds" else
-                                              f"{r[AST]} assists") + f", up from {prev_high}."],
-    ]
-    return pick(opts, g.id, r[0], "high", stat_name)
+    opp = g.side("h" if side == "a" else "a")["n"]
+    v = {"points": (r[PTS], "pts"), "rebounds": (r[REB], "reb"), "assists": (r[AST], "ast")}[stat_name]
+    return [("p", key), f": season-high {v[0]} {v[1]} (was {prev_high}){_vs(side)}", ("t", opp)]
 
 
 def note_debut(g, side, r, key):
-    team = g.side(side)["n"]
-    opts = [
-        [("p", key), f" played his first game of the season for ", ("t", team), f": {stat_line(r)}."],
-        ["First game of the season for ", ("p", key), f" with ", ("t", team), f", and {stat_line(r)}."],
-    ]
-    return pick(opts, g.id, r[0], "debut")
+    opp = g.side("h" if side == "a" else "a")["n"]
+    return [("p", key), f": {short_stats(r)} in his first game{_vs(side)}", ("t", opp)]

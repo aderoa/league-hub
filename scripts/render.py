@@ -79,12 +79,20 @@ class Ctx:
         return (f'<img class="{cls}" src="{esc(self.url("assets/flags/" + code + ".svg"))}" alt="" '
                 f'width="20" height="15" loading="lazy">')
 
-    def team(self, league, name, flag=True):
+    def team(self, league, name, flag=True, short=False, dual=False):
+        """short: nickname only. dual: full name on wide screens, nickname on phones (CSS)."""
         t = self.site.leagues[league].teams.get(name)
+        sn = short_team(name)
+        if short:
+            label = esc(sn)
+        elif dual and sn != name:
+            label = f'<span class="fn">{esc(name)}</span><span class="sn">{esc(sn)}</span>'
+        else:
+            label = esc(name)
         if not t:
-            return esc(name)
+            return label
         f = self.flag(t.flag) if flag else ""
-        return f'{f}<a href="{esc(self.url(t.url))}">{esc(name)}</a>'
+        return f'{f}<a href="{esc(self.url(t.url))}">{label}</a>'
 
     def player(self, league, key, name=None, flag=False):
         p = self.site.leagues[league].players.get(key)
@@ -106,6 +114,8 @@ class Ctx:
                 out.append(self.player(league, s[1]))
             elif s[0] == "t":
                 out.append(self.team(league, s[1], flag=False))
+            elif s[0] == "ts":
+                out.append(self.team(league, s[1], flag=False, short=True))
             elif s[0] == "g":
                 out.append(self.game(league, s[1], s[2]))
         return "".join(out)
@@ -113,12 +123,12 @@ class Ctx:
 
 # ------------------------------------------------------------------ page shell
 def page(ctx: Ctx, *, title, desc, h1, body, index=True, sub="", league=None, nav_key="", body_attrs="",
-         search=True, crumbs=None):
+         search=True, crumbs=None, bottom_search=True):
     canonical = SITE + ctx.path
     robots = "index,follow" if index else "noindex,follow"
     nav = league_nav(ctx, league, nav_key) if league else landing_nav(ctx)
     srch = f'<!--chrome-->{search_box(ctx, league, "top")}<!--/chrome-->' if search else ""
-    srch2 = search_box(ctx, league, "bottom") if search else ""
+    srch2 = search_box(ctx, league, "bottom") if search and bottom_search else ""
     cr = ""
     if crumbs:
         cr = '<nav class="crumbs" aria-label="Breadcrumb">' + '<span aria-hidden="true">/</span>'.join(crumbs) + "</nav>"
@@ -296,6 +306,54 @@ def upcoming_line(ctx, league, n, show_date=True, tag=""):
         parts.append(f'<span class="rt">{ctx.team(league, n[s])}{rec}{frm}</span>')
     dd = f'<span class="rm">{time_tag(n["d"], weekday=True)}{tag}</span>' if show_date else (f'<span class="rm">{tag}</span>' if tag else "")
     return f'<li class="res up">{parts[0]}<span class="at">at</span>{parts[1]}{dd}</li>'
+
+
+SHORT_NAMES = {"Capital City Go-Go": "Go-Go", "Capitanes de Ciudad de México": "CDMX", "Delaware Blue Coats": "Blue Coats",
+               "Oklahoma City Blue": "OKC Blue", "Raptors 905": "Raptors 905", "Philadelphia 76ers": "76ers",
+               "Portland Trail Blazers": "Trail Blazers", "Rio Grande Valley Vipers": "Vipers"}
+EL_CLUBS = set()  # filled by the build: EuroLeague club names stay as they are (already short)
+
+
+def short_team(name):
+    """Nickname for G League and NBA teams ("Iowa Wolves" -> "Wolves"); EuroLeague and other clubs unchanged."""
+    if not name:
+        return ""
+    if name in SHORT_NAMES:
+        return SHORT_NAMES[name]
+    if name in EL_CLUBS or " " not in name:
+        return name
+    return name.rsplit(" ", 1)[-1]
+
+
+def show_all(tid, n, what=""):
+    """Same-page "Show all" for a table whose extra rows are rendered hidden."""
+    return f'<button type="button" class="more" data-showall="{tid}">Show all {n}{(" " + what) if what else ""}</button>'
+
+
+def compact_result(ctx, g):
+    """One line per game: winner bold, OT tag, box score link at the right."""
+    L = ctx.site.leagues[g.league]
+    a, h = g.a, g.h
+
+    def side(t, s):
+        txt = f'{ctx.team(g.league, t["n"], flag=False, dual=True)} {t["s"]}'
+        return f"<b>{txt}</b>" if g.winner == s else txt
+    ot = f' <span class="ot">{"OT" if g.ot_periods <= 1 else str(g.ot_periods) + "OT"}</span>' if g.ot else ""
+    box = f'<a class="bx" href="{esc(ctx.url(f"{L.path}/game/{g.id}/"))}">Box score</a>'
+    return f'<li><span class="g">{side(a, "a")}, {side(h, "h")}{ot}</span>{box}</li>'
+
+
+def fixture_row(ctx, league, n, tag=""):
+    """Tonight: "A 3-7 at B 4-6" on one line, last-5 form at the right on wide screens."""
+    L = ctx.site.leagues[league]
+    out, forms = [], []
+    for s in ("a", "h"):
+        t = L.teams.get(n[s])
+        rec = f' <span class="rec">{t.stand["w"]}-{t.stand["l"]}</span>' if t and t.stand else ""
+        out.append(f'{ctx.team(league, n[s], flag=False, dual=True)}{rec}')
+        forms.append(form_html(L.form(t)) if t else "")
+    return (f'<li><span class="g">{out[0]} <span class="at">at</span> {out[1]}{tag}</span>'
+            f'<span class="frm">{forms[0]}<span class="at">·</span>{forms[1]}</span></li>')
 
 
 def fixture_line(ctx, league, n):
