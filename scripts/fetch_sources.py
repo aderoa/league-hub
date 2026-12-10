@@ -109,8 +109,26 @@ def src_careermap(hub: Hub):
         if best:
             clubs[team] = best
     players.sort(key=lambda x: x["n"])
+    # Career Map club pages (teams.html?club=) that exist for the clubs in our players' stops:
+    # its club index plus every club that is some player's current team (the page builds both)
+    ours = {s[1] for p in players for s in p["stops"] if s[1] and s[1] not in nba_names}
+    linkable = {r.get("current_team") for r in careers if r.get("current_team")}
+    try:
+        linkable |= set((get_json(f"{HM}/nba-career-map/data/club_pages.json").get("clubs") or {}).keys())
+    except Exception as ex:  # keep going without club links
+        print(f"::warning::club_pages: {ex}")
+    cm_clubs = sorted(c for c in ours if c in linkable)
+    # country name (as the Career Map stores it) -> flag code, from the Career Map's own flag helper
+    iso = {}
+    try:
+        js = get(f"{HM}/nba-career-map/flags.js").decode("utf-8", "replace")
+        iso = {k: v for k, v in re.findall(r'"([^"]+)":"([a-z]{2}(?:-[a-z]+)?)"', js)}
+    except Exception as ex:
+        print(f"::warning::flags.js: {ex}")
+    countries = {s[2] for p in players for s in p["stops"] if s[2]}
     return {"players": players, "nba_names": sorted(nba_names), "eras": idx.get("eras", {}),
-            "affiliates": idx.get("affiliates", {}), "clubs": clubs}
+            "affiliates": idx.get("affiliates", {}), "clubs": clubs, "cm_clubs": cm_clubs,
+            "country_iso": {c: iso[c] for c in sorted(countries) if c in iso}}
 
 
 def parse_gl_player(html_text: str) -> dict:

@@ -1308,6 +1308,153 @@ def calc_details(p):
     return f'<details class="calc"><summary>How it\'s calculated</summary>{"".join(out)}</details>'
 
 
+# =================================================================== player Career and Salary modules
+CITY_FULL = {"Atlanta": "Atlanta Hawks", "Boston": "Boston Celtics", "Brooklyn": "Brooklyn Nets", "Charlotte": "Charlotte Hornets",
+             "Chicago": "Chicago Bulls", "Cleveland": "Cleveland Cavaliers", "Dallas": "Dallas Mavericks", "Denver": "Denver Nuggets",
+             "Detroit": "Detroit Pistons", "Golden State": "Golden State Warriors", "Houston": "Houston Rockets", "Indiana": "Indiana Pacers",
+             "LA Clippers": "LA Clippers", "L.A. Clippers": "LA Clippers", "LA Lakers": "Los Angeles Lakers", "L.A. Lakers": "Los Angeles Lakers",
+             "Memphis": "Memphis Grizzlies", "Miami": "Miami Heat", "Milwaukee": "Milwaukee Bucks", "Minnesota": "Minnesota Timberwolves",
+             "New Orleans": "New Orleans Pelicans", "New York": "New York Knicks", "Oklahoma City": "Oklahoma City Thunder",
+             "Orlando": "Orlando Magic", "Philadelphia": "Philadelphia 76ers", "Phoenix": "Phoenix Suns", "Portland": "Portland Trail Blazers",
+             "Sacramento": "Sacramento Kings", "San Antonio": "San Antonio Spurs", "Toronto": "Toronto Raptors", "Utah": "Utah Jazz",
+             "Washington": "Washington Wizards"}
+ABBR = {"ATL": "Atlanta Hawks", "BKN": "Brooklyn Nets", "BOS": "Boston Celtics", "CHA": "Charlotte Hornets", "CHI": "Chicago Bulls",
+        "CLE": "Cleveland Cavaliers", "DAL": "Dallas Mavericks", "DEN": "Denver Nuggets", "DET": "Detroit Pistons",
+        "GSW": "Golden State Warriors", "HOU": "Houston Rockets", "IND": "Indiana Pacers", "LAC": "LA Clippers",
+        "LAL": "Los Angeles Lakers", "MEM": "Memphis Grizzlies", "MIA": "Miami Heat", "MIL": "Milwaukee Bucks",
+        "MIN": "Minnesota Timberwolves", "NOP": "New Orleans Pelicans", "NYK": "New York Knicks", "OKC": "Oklahoma City Thunder",
+        "ORL": "Orlando Magic", "PHI": "Philadelphia 76ers", "PHX": "Phoenix Suns", "POR": "Portland Trail Blazers",
+        "SAC": "Sacramento Kings", "SAS": "San Antonio Spurs", "TOR": "Toronto Raptors", "UTA": "Utah Jazz", "WAS": "Washington Wizards"}
+CUR_SEASON = "2026-27"
+CAREER_SHOW = 8
+_resolve_stats = {"linked": 0, "plain": 0, "plain_names": set()}
+
+
+def era_team(abbr, season):
+    """Salary-sheet abbreviation + season ("2007-08") -> the team's name in that season."""
+    y = int(season[:4])
+    if abbr == "OKC" and y < 2008:
+        return "Seattle SuperSonics"
+    if abbr == "BKN" and y < 2012:
+        return "New Jersey Nets"
+    if abbr == "NOP" and y < 2013:
+        return "New Orleans Hornets"
+    if abbr == "CHA" and 2004 <= y < 2014:
+        return "Charlotte Bobcats"
+    if abbr == "MEM" and y < 2001:
+        return "Vancouver Grizzlies"
+    if abbr == "WAS" and y < 1997:
+        return "Washington Bullets"
+    return ABBR.get(abbr, abbr)
+
+
+def nba_team_link(name):
+    return f'<a href="{esc(R.HM)}/nba-career-map/teams.html?team={esc(quote_q(name))}">{esc(name)}</a>'
+
+
+def club_link(ctx, site, name):
+    """League Hub team page, else the Career Map club page, else the Career Map NBA team page; plain text if none."""
+    cm = site.src.careermap
+    by_cm = getattr(site, "_cm_to_team", None)
+    if by_cm is None:
+        by_cm = {}
+        for L in site.leagues.values():
+            for t in L.teams.values():
+                by_cm[t.name] = t
+        for el_name, cm_name in (cm.get("clubs") or {}).items():
+            t = site.leagues["el"].teams.get(el_name)
+            if t:
+                by_cm.setdefault(cm_name, t)
+        site._cm_to_team = by_cm
+    t = by_cm.get(name)
+    if t:
+        _resolve_stats["linked"] += 1
+        return f'<a href="{esc(ctx.url(t.url))}">{esc(name)}</a>'
+    if name in site.src.nba_names:
+        _resolve_stats["linked"] += 1
+        return nba_team_link(name)
+    if name in set(cm.get("cm_clubs") or []):
+        _resolve_stats["linked"] += 1
+        return f'<a href="{esc(R.HM)}/nba-career-map/teams.html?club={esc(quote_q(name))}">{esc(name)}</a>'
+    _resolve_stats["plain"] += 1
+    _resolve_stats["plain_names"].add(name)
+    return esc(name)
+
+
+def career_years(y):
+    y = (y or "").strip()
+    m = re.fullmatch(r"(\d{4})[–-](\d{2})", y)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}"
+    return y.replace("–", " to ").replace("-", " to ").replace("present", "now")
+
+
+def career_module(ctx, site, p):
+    cm = p.ext.get("careermap")
+    stops = (cm or {}).get("stops") or []
+    if not stops:
+        return ""
+    iso = site.src.careermap.get("country_iso") or {}
+    rows = []
+    for i, (years, team, country) in enumerate(reversed(stops)):
+        if not team:
+            continue
+        code = iso.get(country or "")
+        flag = ""
+        if code and code in site.flags_avail:
+            site.flags_used.add(code)
+            flag = ctx.flag(code)
+        yrs = f'<span class="cy">{esc(career_years(years))}</span>' if years else '<span class="cy"></span>'
+        rows.append(f'<li{" hidden" if len(rows) >= CAREER_SHOW else ""}>{yrs}<span class="cc">{flag}{club_link(ctx, site, team)}</span></li>')
+    more = f'<div class="tbtns">{R.show_all("career", len(rows), "stops")}</div>' if len(rows) > CAREER_SHOW else ""
+    link = f'<p class="mod-l"><a href="{esc(R.HM)}/nba-career-map/player/{esc(cm_slug(cm["n"]))}.html">Full career map</a></p>'
+    return R.block("Career", f'<div class="mod" id="career"><ol class="tl">{"".join(rows)}</ol>{more}{link}</div>')
+
+
+DEAL_LINE = {"TWO-WAY": "Two-way", "GUARANTEED": "Standard contract", "PARTIAL G": "Partially guaranteed contract",
+             "NOT G": "Non-guaranteed contract", "10-DAY": "10-day contract"}
+
+
+def salary_module(ctx, site, p):
+    s_ = p.ext.get("salary") or {}
+    rows = [r for r in s_.get("rows") or [] if r[0] and r[2]]
+    if not rows:
+        return ""
+    past = [r for r in rows if r[0] <= CUR_SEASON]
+    total = sum(r[2] for r in past)
+    pr = past or rows[:1]
+    span = pr[0][0] if pr[0][0] == pr[-1][0] else f"{pr[0][0]} to {pr[-1][0]}"
+    top = max(r[2] for r in rows)
+    body = []
+    for season, teams, sal in reversed(rows):
+        names = [era_team(a.strip(), season) for a in (teams or "").split(",") if a.strip()]
+        tl = " / ".join(nba_team_link(n) for n in names)
+        fut = season > CUR_SEASON
+        body.append(f'<tr{" class=fut" if fut else ""}><th scope="row" class="l sy">{esc(season)}{"<small>future</small>" if fut else ""}</th>'
+                    f'<td class="l stm">{tl}</td><td class="sal"><span class="sbar" aria-hidden="true"><i style="width:{100 * sal / top:.1f}%"></i></span>{R.money(sal)}</td></tr>')
+    c = p.ext.get("contract") or {}
+    deal = ""
+    st = (c.get("st") or "").upper()
+    team = CITY_FULL.get(c.get("team") or "", c.get("team") or "")
+    if st in DEAL_LINE and team:
+        if st == "TWO-WAY":
+            deal = f"Two-way with the {nba_team_link(team)}"
+        else:
+            deal = f"{DEAL_LINE[st]} with the {nba_team_link(team)}" + (f", {R.money(c['sal'])}" if c.get("sal") else "")
+    head = (f'<div class="sal-top"><b>{R.money(total)}</b><span>career NBA earnings, {span}</span></div>'
+            + (f'<p class="deal">{CUR_SEASON}: {deal}</p>' if deal else ""))
+    links = []
+    if s_.get("slug"):
+        links.append(f'<a href="{esc(R.HM)}/salary-season-finder/player/{esc(s_["slug"])}/">Full salary history</a>')
+    if c.get("name"):
+        links.append(f'<a href="{esc(R.HM)}/contracts#{esc(quote_q(c["name"]))}">Contract</a>')
+    table = (f'<table class="st saltab"><caption class="sr">{esc(p.name)} NBA salary by season</caption><thead><tr><th scope="col" class="l">Season</th>'
+             f'<th scope="col" class="l">Team</th><th scope="col">Salary</th></tr></thead><tbody>{"".join(body)}</tbody></table>')
+    return R.block("NBA salary", f'<div class="mod">{head}{table}' + (f'<p class="mod-l">{"".join(links)}</p>' if links else "") + "</div>")
+
+
+
+
 def page_player(site, L, p, grk):
     ctx = R.Ctx(p.url, site)
     index = L.indexed(p, site.min_games)
@@ -1361,21 +1508,16 @@ def page_player(site, L, p, grk):
         parts.append(R.block(f"Game log ({gp})", f'<div class="tw" data-set="a" id="{tid}"><table class="st glog"><caption class="sr">{esc(p.name)} game log</caption>'
                              f'<thead><tr><th scope="col" class="l">Game</th>{R.stat_heads()}</tr></thead><tbody>{"".join(rows)}</tbody></table>'
                              f'<div class="tbtns">{extra}{R.more_button(tid)}</div></div>'))
-    # ---- Elsewhere on HoopsMatic: one line each, label first, link last; lines without data are skipped
+    # ---- Career and Salary modules (side by side on wide screens)
+    mods = [m for m in (career_module(ctx, site, p), salary_module(ctx, site, p)) if m]
+    if mods:
+        parts.append('<div class="two cs2">' + "".join(mods) + "</div>")
+    # ---- Elsewhere on HoopsMatic: call-ups, combine, compare; one line each, skipped without data
     lines = []
 
     def line(label, text, links):
         lk = " · ".join(links)
         lines.append(f'<li><span class="k">{esc(label)}</span><span class="v">{text}{(" · " + lk) if text and lk else lk}</span></li>')
-    cm = ext.get("careermap")
-    if cm and len(cm.get("stops", [])) > 1:
-        teams = []
-        for y, tname, c in cm["stops"]:
-            nm = R.short_team(tname) if (tname in site.src.nba_names or tname in site.leagues["gl"].teams) else tname
-            if nm and (not teams or teams[-1] != nm):
-                teams.append(nm)
-        txt = " → ".join((["…"] + teams[-5:]) if len(teams) > 5 else teams)
-        line("Career", esc(txt), [f'<a href="{esc(R.HM)}/nba-career-map/player/{esc(cm_slug(cm["n"]))}.html">Map</a>'])
     gl = ext.get("gleague")
     if gl and (gl.get("cu") or gl.get("asg")):
         allm = f'<a href="{esc(R.HM)}/g-league/{esc(gl["url"])}">All moves</a>'
@@ -1383,22 +1525,8 @@ def page_player(site, L, p, grk):
             c = gl["cu"][0]
             line("Call-ups", esc(f"{len(gl['cu'])} (latest {R.ddate(c[0], year=True)}, {R.short_team(c[2])}, {c[1].lower()})"), [allm])
         else:
-            a = gl["asg"][0]
-            line("Assignments", esc(f"{len(gl['asg'])} (latest {R.ddate(a[0], year=True)}, {R.short_team(a[2])})"), [allm])
-    sal = salary_now(p)
-    c = ext.get("contract") or {}
-    sl = []
-    s_ = ext.get("salary")
-    if s_ and s_.get("slug"):
-        sl.append(f'<a href="{esc(R.HM)}/salary-season-finder/player/{esc(s_["slug"])}/">History</a>')
-    if c:
-        sl.append(f'<a href="{esc(R.HM)}/contracts#{esc(quote_q(c["name"]))}">Contract</a>')
-    if sl or sal:
-        deal = DEAL_SHORT.get((c.get("st") or "").upper())
-        nt = nba_team_of(p)
-        bits = [x for x in (deal.lower() if deal else "", R.short_team(nt) if nt else "") if x]
-        txt = f"{R.money(sal)} in 2026-27" + (f" ({', '.join(bits)})" if bits else "") if sal else ""
-        line("Salary", esc(txt), sl)
+            a_ = gl["asg"][0]
+            line("Assignments", esc(f"{len(gl['asg'])} (latest {R.ddate(a_[0], year=True)}, {R.short_team(a_[2])})"), [allm])
     pr = ext.get("prospect")
     if pr:
         cl = combine_line(pr)
@@ -1410,8 +1538,6 @@ def page_player(site, L, p, grk):
         if cmpo.get("pair"):
             cl_.append(f'<a href="{esc(R.HM)}/head-to-head/{esc(cmpo["pair"])}/">Head to Head</a>')
         line("Compare", "", cl_)
-    if p.rvd and p.rvd.get("page") is not None and (p.nba_id or ext.get("careermap")):
-        line("NBA Real Value", "", [f'<a href="{R.HM}/real-value">See where he\'d rank among NBA players</a>'])
     if lines:
         parts.append(R.block("Elsewhere on HoopsMatic", f'<ul class="else">{"".join(lines)}</ul>'))
     body = "".join(parts)
@@ -1618,6 +1744,8 @@ def main():
         f.write(page_404(site))
     cands = trade_candidates(site)
     total = len(site.pages)
+    print(f"Career clubs on player pages: {_resolve_stats['linked']} linked, {_resolve_stats['plain']} plain "
+          f"({len(_resolve_stats['plain_names'])} names: {', '.join(sorted(_resolve_stats['plain_names'])[:40])})")
     print(f"Built {total} pages ({n} in the sitemap), {len(site.flags_used)} flags, {len(cands)} Trade him candidates; Madrid day {madrid_day}")
 
 
