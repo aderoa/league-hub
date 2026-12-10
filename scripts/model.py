@@ -37,6 +37,7 @@ class Sources:
         self.tradehim = g("tradehim")
         self.manifest = g("manifest")
         self.bio = g("bio")
+        self.nbaschedule = g("nbaschedule")
         # indexes
         self.cm_by_norm = defaultdict(list)
         for p in self.careermap.get("players", []):

@@ -344,6 +344,31 @@ def src_bio(hub: Hub, opponents: set[str]):
     return {"players": out}
 
 
+NBA_SCHEDULE = "https://jsierrahoopshype.github.io/nba-editorial-bots/data/schedule_{season}.csv"
+
+
+def src_nbaschedule(prev):
+    """NBA opening night per season: the first regular-season game in nba-editorial-bots' schedule
+    file (published on its GitHub Pages). Tries this season and next; keeps every season already saved,
+    so a missing file (next season not out yet) changes nothing."""
+    openers = dict((prev or {}).get("openers") or {})
+    now = time.gmtime()
+    y = now.tm_year if now.tm_mon >= 7 else now.tm_year - 1
+    for start in (y, y + 1):
+        season = f"{start}-{(start + 1) % 100:02d}"
+        try:
+            rows = list(csv.DictReader(io.StringIO(get(NBA_SCHEDULE.format(season=season)).decode("utf-8"))))
+        except Exception as ex:  # not published yet
+            print(f"schedule {season}: {ex}")
+            continue
+        days = [r["game_date_et"] for r in rows if r.get("season_type") == "Regular Season" and r.get("game_date_et")]
+        if days:
+            openers[season] = min(days)
+    if not openers:
+        raise RuntimeError("no NBA schedule found")
+    return {"openers": dict(sorted(openers.items()))}
+
+
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
@@ -370,6 +395,7 @@ def main():
     run("manifest", src_manifest, hub)
     opponents = set((read_json(f"{a.out}/manifest.json", {}) or {}).get("opponents") or [])
     run("careermap", src_careermap, hub)
+    run("nbaschedule", src_nbaschedule, read_json(f"{a.out}/nbaschedule.json"))
     run("prospect", src_prospect, hub)
     run("salary", src_salary, hub)
     run("contracts", src_contracts, hub)
