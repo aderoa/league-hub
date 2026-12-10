@@ -1412,7 +1412,7 @@ def career_years(y):
     return ", ".join(_career_part(x) for x in re.split(r"[,;]", y) if x.strip())
 
 
-_span_stats = {"absorbed": 0, "bare": 0, "bare_fixed": 0, "merged": 0, "dated": 0, "merge_mixed": []}
+_span_stats = {"offseason": [], "absorbed": 0, "bare": 0, "bare_fixed": 0, "merged": 0, "dated": 0, "merge_mixed": []}
 
 
 def _date_season(d):
@@ -1421,7 +1421,14 @@ def _date_season(d):
     return y if m >= 7 else y - 1
 
 
-def _stop_span(years, sd, ed):
+def _end_season(d):
+    """A stint that ends before October 15 of year Y last played season (Y-1)-Y (he left in the
+    offseason, before that season's games); on or after October 15 it reached Y-(Y+1)."""
+    y = int(d[:4])
+    return y if d[5:10] >= "10-15" else y - 1
+
+
+def _stop_span(years, sd, ed, who=""):
     """Career Map years (+ ledger start/end dates) -> {s, e ('now' allowed), year, raw}. s/e are season start years."""
     y = (years or "").strip()
     sp = {"s": None, "e": None, "year": None, "raw": None}
@@ -1450,16 +1457,18 @@ def _stop_span(years, sd, ed):
     if sd:
         sp["s"] = _date_season(sd)
     if ed and sp["e"] != "now":
-        sp["e"] = _date_season(ed)
+        sp["e"] = _end_season(ed)
     if sp["year"] is not None:
         Y = sp["year"]
         _span_stats["bare"] += 1
         # a stint inside calendar year Y: a start on/after July 1 Y puts all of it in Y-(Y+1);
         # an end before July 1 Y puts all of it in (Y-1)-Y. Anything else stays the bare year.
+        if sp["e"] is not None and sp["s"] is None:
+            sp["e"] = None
         if sp["s"] == Y and sp["e"] is None:
             sp["e"] = Y
-        if sp["e"] == Y - 1 and sp["s"] is None:
-            sp["s"] = Y - 1
+        if ed and ed < f"{Y}-07-01" and sp["s"] is None:  # left before July 1 of Y: all of it in (Y-1)-Y
+            sp["s"] = sp["e"] = Y - 1
         if sp["s"] is not None and sp["e"] is not None:
             sp["year"] = None
             _span_stats["bare_fixed"] += 1
@@ -1468,7 +1477,11 @@ def _stop_span(years, sd, ed):
     if sd or ed:
         _span_stats["dated"] += 1
     if sp["s"] is not None and sp["e"] not in (None, "now") and sp["e"] < sp["s"]:
-        sp["e"] = sp["s"]
+        if sd and ed:  # joined and left in the same offseason: no season played, keep the calendar year
+            sp.update(s=None, e=None, year=int(ed[:4]))
+            _span_stats["offseason"].append(f"{who}: {sd}..{ed}")
+        else:
+            sp["e"] = sp["s"]
     return sp
 
 
@@ -1511,7 +1524,7 @@ def career_spans(stops, ledger, who=""):
         nt = norm_name(team)
         sd = take(lambda t: norm_name(t[2]) == nt)
         ed = take(lambda t: norm_name(t[1]) == nt and (sd is None or t[0] >= sd))
-        sp = _stop_span(years, sd, ed)
+        sp = _stop_span(years, sd, ed, f"{who} {team}")
         if out and out[-1][1] == team:
             pv = out[-1][0]
             _span_stats["merged"] += 1
@@ -1893,7 +1906,7 @@ def main():
     cands = trade_candidates(site)
     total = len(site.pages)
     print(f"Career stops: {_span_stats['bare']} bare years, {_span_stats['bare_fixed']} fixed by ledger dates, "
-          f"{_span_stats['dated']} stops with a ledger date, {_span_stats['merged']} merged ({_span_stats['absorbed']} bare years absorbed); mixed merges: {_span_stats['merge_mixed']}")
+          f"{_span_stats['dated']} stops with a ledger date, {_span_stats['merged']} merged ({_span_stats['absorbed']} bare years absorbed); mixed merges: {_span_stats['merge_mixed']}; offseason-only: {_span_stats['offseason']}")
     print(f"Career clubs on player pages: {_resolve_stats['linked']} linked, {_resolve_stats['plain']} plain "
           f"({len(_resolve_stats['plain_names'])} names: {', '.join(sorted(_resolve_stats['plain_names'])[:40])})")
     print(f"Built {total} pages ({n} in the sitemap), {len(site.flags_used)} flags, {len(cands)} Trade him candidates; Madrid day {madrid_day}")
