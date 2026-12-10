@@ -481,6 +481,11 @@ def season_tiles(ctx, L):
         return ""
     # rank t: [min, pts, reb, oreb, ast, stl, blk, tov, pf, fgm, fga, ftm, fta, fg3m, fg3a]
     out = []
+    g = max(ps, key=lambda x: x.gr if x.gr is not None else -99)
+    if g.gr is not None:
+        out.append(f'<article class="stile">{R.face_img(g.ext.get("headshot"), 52)}<div class="st-b"><b>{g.gr:.2f}</b><span class="st-l">Global Rating</span>'
+                   f'<span class="st-n">{ctx.player(L.key, g.key)}</span>'
+                   f'<span class="st-t">{ctx.team(L.key, g.team, flag=False, dual=True)}</span></div></article>')
     for lab, idx in (("Points", 1), ("Rebounds", 2), ("Assists", 4), ("3-pointers made", 13)):
         p = max(ps, key=lambda x: (x.rank["t"][idx] / x.rank["gp"], x.gr or 0))
         v = p.rank["t"][idx] / p.rank["gp"]
@@ -548,14 +553,11 @@ def watch_teaser(ctx, L, site):
     for p in pick:
         face = R.face_img(p.ext.get("headshot"), 36) or f'<span class="nof">{ctx.flag(p.flag)}</span>'
         cls = ""
-        if p.rv is not None and p.iv is not None and p.rv != p.iv:
-            cls = " up" if p.rv > p.iv else " down"
         sub = f"GR {(p.gr or 0):.2f}" if kind == "free" else f"{int(p.age or 0)} years old · GR {(p.gr or 0):.2f}"
         rows.append(f'<li>{face}<span class="wt-n">{ctx.player(L.key, p.key)}<small>{ctx.team(L.key, p.team, flag=False, dual=True)} · {esc(sub)}</small></span>'
                     f'<span class="wt-v{cls}">{R.money_short(p.rv)}</span></li>')
-    legend = ('<p class="legend wt-leg"><span class="lgu">NBA value above FIBA value</span><span class="lgd">below it</span></p>')
     return R.block(f"NBA watch: {esc(title[0].lower() + title[1:])}",
-                   f'<ul class="wtl">{"".join(rows)}</ul>{legend}'
+                   f'<ul class="wtl">{"".join(rows)}</ul>'
                    f'<p class="more-links"><a href="{esc(ctx.url(L.path + "/nba-watch/"))}">NBA watch</a></p>')
 
 
@@ -1173,11 +1175,9 @@ def roster_numbers(ctx, site, L, t):
                 if c[0] >= SEASON_START:
                     cus.append((c[0], p, c[2]))
         cus.sort(key=lambda x: x[0], reverse=True)
-        if cus:
+        if cus:  # the line only appears once the team has a call-up this season
             txt = "; ".join(f"{ctx.player(L.key, p.key)} ({esc(R.ddate(d))}, {esc(R.short_team(nt))})" for d, p, nt in cus)
             items.append(("Call-ups this season", f"{len(cus)}: {txt}"))
-        else:
-            items.append(("Call-ups this season", "None yet"))
     dl = "".join(f'<div><dt>{esc(k)}</dt><dd>{v}</dd></div>' for k, v in items)
     return R.block("Roster in numbers", f'<dl class="rin">{dl}</dl>')
 

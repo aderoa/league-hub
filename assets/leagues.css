@@ -459,7 +459,7 @@ table.st.roster tbody th.l small a{color:var(--text-secondary)}
 .chips .ot{font-size:.56rem;flex-shrink:0}
 .dash .ln-notes{margin-top:.5rem;border-color:var(--card-b)}
 .stiles{display:grid;gap:.5rem;grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(min-width:900px){.stiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:900px){.stiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .stile{background:var(--surface);border:1px solid var(--card-b);border-radius:12px;padding:.55rem .7rem;display:flex;gap:.6rem;align-items:center;min-width:0}
 .stile .face{width:52px;height:52px}
 .st-b{display:grid;min-width:0}
@@ -494,10 +494,6 @@ table.st td.pctb{position:relative;min-width:4.6rem}
 .wt-n small a{color:var(--text-secondary)}
 .wt-v{font:700 .8rem var(--mono);padding:.15rem .45rem;border-radius:6px;background:var(--surface-hover)}
 .wt-v.up{background:var(--green-dim);color:var(--green)}.wt-v.down{background:var(--red-dim);color:var(--red)}
-.wt-leg .lgu::before,.wt-leg .lgd::before{content:"";width:.7rem;height:.7rem;border-radius:3px}
-.wt-leg .lgu,.wt-leg .lgd{display:inline-flex;align-items:center;gap:.35rem}
-.wt-leg .lgu::before{background:var(--green-dim);box-shadow:inset 0 0 0 1px var(--green)}
-.wt-leg .lgd::before{background:var(--red-dim);box-shadow:inset 0 0 0 1px var(--red)}
 .dash .tw{border-color:var(--card-b)}
 .dash .bh,.tm-top .bh{font-size:.95rem}
 table.st.roster tbody th.l,table.st.roster tbody td{padding-top:.32rem;padding-bottom:.32rem}
