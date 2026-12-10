@@ -509,3 +509,33 @@ table.st.roster tbody th.l small{line-height:1.25}
   .st-b b{grid-row:span 3;font-size:1.4rem;min-width:3.2rem}
 }
 @media(max-width:559px){.ltiles{grid-template-columns:minmax(0,1fr)}}
+/* player page: Career and NBA salary modules */
+.mod{background:var(--surface);border:1px solid var(--card-b);border-radius:12px;overflow:hidden;min-width:0}
+.tl{list-style:none;position:relative;padding:.35rem 0}
+.tl::before{content:"";position:absolute;left:calc(.8rem + 4px);top:.9rem;bottom:.9rem;width:2px;background:#d6d6dc}
+.tl li{position:relative;display:grid;grid-template-columns:7.4rem minmax(0,1fr);gap:.2rem .6rem;align-items:baseline;padding:.28rem .8rem .28rem 1.9rem;font-size:.82rem;min-width:0}
+.tl li::before{content:"";position:absolute;left:.8rem;top:.72rem;width:10px;height:10px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 2px #b8b8bf}
+.tl li:first-child::before{box-shadow:inset 0 0 0 5px var(--accent)}
+.cy{font:500 .72rem var(--mono);color:var(--text-secondary);white-space:nowrap}
+.cc{font-weight:600;overflow-wrap:anywhere;min-width:0}
+.cc a{padding-block:.6rem}
+.mod .tbtns{border-top:1px solid var(--border)}
+.mod-l{display:flex;flex-wrap:wrap;gap:0 1rem;padding:.15rem .8rem;border-top:1px solid var(--surface-hover);font-size:.8rem}
+.mod-l a{display:inline-flex;align-items:center;min-height:40px;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.sal-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .6rem;padding:.55rem .8rem .2rem}
+.sal-top b{font:700 1.6rem/1.1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.sal-top span{font-size:.72rem;color:var(--text-secondary)}
+.deal{padding:0 .8rem .45rem;font-size:.8rem}
+.deal a{font-weight:600;padding-block:.6rem}
+table.st.saltab{border-top:1px solid var(--surface-hover)}
+table.st.saltab tbody th.sy{font:500 .76rem var(--mono);min-width:0;white-space:nowrap}
+table.st.saltab tbody th.sy small{display:inline;margin-left:.35rem;font-family:'DM Sans',sans-serif}
+table.st.saltab td.stm{font-family:'DM Sans',sans-serif;white-space:normal;font-size:.78rem;overflow-wrap:anywhere}
+table.st.saltab td.stm a{font-weight:600;padding-block:.5rem}
+table.st.saltab td,table.st.saltab tbody th{padding-top:.3rem;padding-bottom:.3rem}
+table.st.saltab td.sal{position:relative;min-width:5.6rem}
+.sbar{position:absolute;left:.35rem;right:.35rem;bottom:.18rem;height:3px;border-radius:2px;background:var(--surface-hover);overflow:hidden}
+.sbar i{display:block;height:100%;background:var(--accent);opacity:.7}
+table.st.saltab tr.fut td,table.st.saltab tr.fut th{color:var(--text-secondary)}
+table.st.saltab tr.fut .sbar i{opacity:.3}
+@media(max-width:480px){.tl li{grid-template-columns:minmax(0,1fr);gap:0}}
