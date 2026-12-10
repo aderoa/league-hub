@@ -585,6 +585,8 @@ def page_players(site, L):
     ps = rank_list(L, "gr")
     rows = []
     data = []
+    rest = []  # players past the first SHOW: built in the browser from players.json, only when needed
+    SHOW = 50
     labels = ["MIN", "PTS", "REB", "AST", "STL", "BLK", "TOV", "PF"]
     best = {}
     vals = {p.key: player_row_values(p) for p in ps}
@@ -603,11 +605,17 @@ def page_players(site, L):
         cells.append(f'<td class="cb">{tp[0] / max(p.gp, 1):.1f}</td>')
         cells.append(f'<td class="cb">{tp[2]:.1f}</td>')
         grl = " top" if p.gr == best["GR"] else ""
+        data.append([round(x, 1) for x in tot] + [int(fg[0]), int(fg[1]), int(ft[0]), int(ft[1]), int(tp[0]), int(tp[1])])
+        if rk > SHOW:
+            t = L.teams.get(p.team)
+            rest.append([ctx.url(p.url), p.name, ctx.url("assets/flags/" + p.flag + ".svg") if p.flag in site.flags_used else "",
+                         p.team, ctx.url(t.url) if t else "", round(p.gr or 0, 2), p.gp, round(p.age or 0, 1), p.pos or "", p.nat or ""]
+                        + [round(x, 1) for x in per] + [round(fg[2], 1), round(ft[2], 1), round(tp[0] / max(p.gp, 1), 1), round(tp[2], 1)])
+            continue
         rows.append(
-            f'<tr data-k="{len(data)}" data-age="{p.age or 0:.1f}" data-pos="{esc(p.pos or "")}" data-nat="{esc(p.nat or "")}">'
+            f'<tr data-k="{len(data) - 1}" data-age="{p.age or 0:.1f}" data-pos="{esc(p.pos or "")}" data-nat="{esc(p.nat or "")}">'
             f'<td class="rk">{rk}</td><th scope="row" class="l">{ctx.player(L.key, p.key, flag=True)}<small>{ctx.team(L.key, p.team, flag=False)}</small></th>'
             f'<td class="ca{grl}">{(p.gr or 0):.2f}</td><td class="cb">{p.gp}</td>{"".join(cells)}</tr>')
-        data.append([round(x, 1) for x in tot] + [int(fg[0]), int(fg[1]), int(ft[0]), int(ft[1]), int(tp[0]), int(tp[1])])
     nats = sorted({p.nat for p in ps if p.nat})
     poss = [x for x in ("PG", "SG", "SF", "PF", "C") if any(p.pos == x for p in ps)]
     heads = ('<th scope="col" class="rk n" title="Global Rating rank">#</th><th scope="col" class="l">Player</th><th scope="col" class="ca" data-type="number">GR</th><th scope="col" class="cb" data-type="number">GP</th>'
@@ -627,10 +635,12 @@ def page_players(site, L):
         '<button type="button" data-mode="tot" aria-pressed="false">Totals</button></div></form>'
         '<p class="note" role="status" aria-live="polite" data-count></p>')
     tid = "players"
-    table = (f'<div class="tw" data-set="a" id="{tid}"><table class="st sortable" data-json="players.json" data-off="1">'
-             f'<thead><tr>{heads}</tr></thead><tbody>{"".join(rows)}</tbody></table>{R.more_button(tid)}</div>')
+    allb = (f'<button type="button" class="more" data-loadall>Show all {len(ps)} players</button>' if rest else "")
+    table = (f'<div class="tw" data-set="a" id="{tid}"><table class="st sortable" data-json="players.json" data-off="1" data-total="{len(ps)}">'
+             f'<thead><tr>{heads}</tr></thead><tbody>{"".join(rows)}</tbody></table><div class="tbtns">{allb}{R.more_button(tid)}</div></div>')
     body = filters + table + f'<p class="note">Players with at least {site.min_games} games. GR is Global Rating. Tap a column to sort; leaders are shaded.</p>'
-    write_side_json(site, L.path + "/players/players.json", data)
+    # t: season totals for every player (Totals view); r: the rows not in the page, in rank order
+    write_side_json(site, L.path + "/players/players.json", {"t": data, "r": rest})
     season = site.hub["season"]
     html = R.page(ctx, title=f"{L.name} player stats and Global Rating {season} | HoopsMatic",
                   desc=f"All {len(ps)} {L.name} {season} players ranked by Global Rating, with per-game and total stats, filters by age, position and nationality.",
