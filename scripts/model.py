@@ -183,12 +183,23 @@ class Game:
             g[s]["p"] = [[r[0]] + [(v or 0) for v in r[1:16]] + list(r[16:]) for r in g[s]["p"]]
         self.a, self.h = g["a"], g["h"]
         mins = max(sum((p[MIN] or 0) for p in g[s]["p"]) for s in "ah")
-        # Overtime from team minutes played, not the feed's flag (Dec 2026: the flag arrived set on
-        # every G League game). One OT adds 25 team minutes; more than 12 extra minutes counts as OT.
-        # More than four periods' worth of extra minutes is a feed error, never OT.
-        extra = mins - REG_MIN[league]
-        self.ot = 12 < extra <= 4 * 25 + 12
-        self.ot_periods = min(4, max(1, round(extra / 25))) if self.ot else 0
+        # Overtime from team minutes played, never the feed's flag. Both teams must show the same
+        # extra time (within 5 team minutes), and it must fit the league's overtime:
+        # EuroLeague: 5-minute periods, so the extra lands within 5 of 25, 50, 75 or 100.
+        # G League: one untimed period (first to the tied score + 7), so 12-40 extra minutes, always "OT".
+        # Anything else is a feed error: no tag (self.ot_suspect keeps it for the build report).
+        ex = [sum((p[MIN] or 0) for p in g[s]["p"]) - REG_MIN[league] for s in "ah"]
+        agree = abs(ex[0] - ex[1]) <= 5
+        avg = (ex[0] + ex[1]) / 2
+        self.ot, self.ot_periods = False, 0
+        if league == "gl":
+            if agree and 12 <= avg <= 40:
+                self.ot, self.ot_periods = True, 1
+        else:
+            k = round(avg / 25)
+            if agree and 1 <= k <= 4 and abs(avg - 25 * k) <= 5:
+                self.ot, self.ot_periods = True, k
+        self.ot_suspect = not self.ot and (max(ex) > 12 or bool(g.get("ot")))
         self.winner = "a" if g["a"]["s"] > g["h"]["s"] else "h"
         # Team minutes that can't be right (feed error): kept for the box score only,
         # never used for the "Last night" lead, its notes or season highs.
