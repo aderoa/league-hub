@@ -126,7 +126,20 @@ def src_careermap(hub: Hub):
     except Exception as ex:
         print(f"::warning::flags.js: {ex}")
     countries = {s[2] for p in players for s in p["stops"] if s[2]}
-    return {"players": players, "nba_names": sorted(nba_names), "eras": idx.get("eras", {}),
+    # the Career Map's transactions ledger (dated moves since July 11, 2026) for our players:
+    # norm name -> [[date, from_team, to_team]], oldest first
+    ledger: dict[str, list] = {}
+    try:
+        tx = get_json(f"{RAW}/nba-career-map/main/data/logs/transactions.json").get("transactions") or []
+        for t in tx:
+            k = norm_name(t.get("player"))
+            if k in hub.norms and t.get("date"):
+                ledger.setdefault(k, []).append([t["date"], t.get("from_team") or "", t.get("to_team") or ""])
+        for v in ledger.values():
+            v.sort()
+    except Exception as ex:  # keep going without dates
+        print(f"::warning::transactions: {ex}")
+    return {"players": players, "ledger": dict(sorted(ledger.items())), "nba_names": sorted(nba_names), "eras": idx.get("eras", {}),
             "affiliates": idx.get("affiliates", {}), "clubs": clubs, "cm_clubs": cm_clubs,
             "country_iso": {c: iso[c] for c in sorted(countries) if c in iso}}
 
