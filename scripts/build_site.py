@@ -1381,12 +1381,35 @@ def club_link(ctx, site, name):
     return esc(name)
 
 
+def _season(y):
+    return f"{y}-{(y + 1) % 100:02d}"
+
+
+def _career_part(part):
+    """One Career Map span -> seasons. A stint X-Y runs from season X-(X+1) to season (Y-1)-Y."""
+    part = part.strip()
+    m = re.fullmatch(r"(\d{4})\s*[–-]\s*(\d{4}|\d{2}|present|presesnt|now)", part, re.I)
+    if not m:
+        return part  # a single year ("2025") is ambiguous: keep the year
+    a, b = int(m.group(1)), m.group(2).lower()
+    if not b.isdigit():
+        return f"{_season(a)} to now"
+    end = int(b) if len(b) == 4 else (a // 100) * 100 + int(b)
+    if end < a:
+        end += 100
+    if end <= a:
+        return str(a)  # "2023-2023": ambiguous, keep the year
+    if len(b) == 2 and end == a + 1:
+        return _season(a)  # already a season ("2024-25")
+    first, last = _season(a), _season(end - 1)
+    return first if first == last else f"{first} to {last}"
+
+
 def career_years(y):
     y = (y or "").strip()
-    m = re.fullmatch(r"(\d{4})[–-](\d{2})", y)
-    if m:
-        return f"{m.group(1)}-{m.group(2)}"
-    return y.replace("–", " to ").replace("-", " to ").replace("present", "now")
+    if not y:
+        return ""
+    return ", ".join(_career_part(x) for x in re.split(r"[,;]", y) if x.strip())
 
 
 def career_module(ctx, site, p):
