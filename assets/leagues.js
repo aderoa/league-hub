@@ -224,7 +224,7 @@
   document.querySelectorAll('[data-showall]').forEach(function (b) {
     b.addEventListener('click', function () {
       var box = document.getElementById(b.getAttribute('data-showall'));
-      if (box) box.querySelectorAll('tr[hidden]').forEach(function (r) { r.hidden = false; });
+      if (box) box.querySelectorAll('tr[hidden], li[hidden]').forEach(function (r) { r.hidden = false; });
       b.remove();
     });
   });

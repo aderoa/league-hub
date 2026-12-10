@@ -393,3 +393,40 @@ def name_block(ctx, p, L):
 def pos_name(pos):
     return {"PG": "Point guard", "SG": "Shooting guard", "SF": "Small forward", "PF": "Power forward",
             "C": "Center", "FC": "Forward-center", "Sf": "Small forward"}.get(pos, pos)
+
+
+# ------------------------------------------------------------------ team pages and dashboards (2026-12 redesign)
+def ordinal(n):
+    n = int(n)
+    suf = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f"{n}{suf}"
+
+
+def form_dots(form, label="Last"):
+    """W/L as small dots (green win, red loss), oldest first. One accessible label for the row."""
+    if not form:
+        return ""
+    words = " ".join("W" if c == "W" else "L" for c in form)
+    return (f'<span class="dots" role="img" aria-label="{esc(label)} {len(form)}: {esc(words)}">'
+            + "".join(f'<i class="{"dw" if c == "W" else "dl"}"></i>' for c in form) + "</span>")
+
+
+def face_img(stem, size=48, cls="face", priority=False):
+    """Headshot on light grey; removed (not replaced) if the image fails."""
+    if not stem:
+        return ""
+    fp = ' fetchpriority="high"' if priority else ' loading="lazy"'
+    return (f'<img class="{cls}" src="{esc(HEADSHOT + stem)}.webp" alt="" width="{size}" height="{size}"{fp} '
+            f'onerror="this.onerror=null;this.remove()">')
+
+
+def money_short(v):
+    """$2.2M / $860K: for tiles and tight rows."""
+    if v is None:
+        return "—"
+    v = float(v)
+    if abs(v) >= 1e6:
+        return f"${v / 1e6:.1f}M"
+    if abs(v) >= 1e3:
+        return f"${v / 1e3:.0f}K"
+    return f"${v:,.0f}"
