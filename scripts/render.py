@@ -20,7 +20,7 @@ COPYRIGHT = ("<!-- HoopsMatic Leagues — © 2026 Jorge Sierra / HoopsMatic.com 
              f"     build-id: {BUILD_ID} -->")
 FOOTER = ('<footer class="foot"><p>Anything wrong? Email us at <a href="mailto:hoopsmatic@hoopsmatic.com">hoopsmatic@hoopsmatic.com</a></p>'
           '<p>For any other inquiry, contact us at <a href="mailto:ads@hoopsmatic.com">ads@hoopsmatic.com</a></p>'
-          '<p class="fine">Global Rating, Real Value and International Real Value: League Hub. <a href="https://hoopsmatic.com/terms">Terms</a></p></footer>')
+          '<p class="fine"><a href="https://hoopsmatic.com/terms">Terms</a></p></footer>')
 
 
 # ------------------------------------------------------------------ formatting
@@ -117,13 +117,17 @@ def page(ctx: Ctx, *, title, desc, h1, body, index=True, sub="", league=None, na
     canonical = SITE + ctx.path
     robots = "index,follow" if index else "noindex,follow"
     nav = league_nav(ctx, league, nav_key) if league else landing_nav(ctx)
-    srch = search_box(ctx, league, "top") if search else ""
+    srch = f'<!--chrome-->{search_box(ctx, league, "top")}<!--/chrome-->' if search else ""
     srch2 = search_box(ctx, league, "bottom") if search else ""
     cr = ""
     if crumbs:
         cr = '<nav class="crumbs" aria-label="Breadcrumb">' + '<span aria-hidden="true">/</span>'.join(crumbs) + "</nav>"
     head = f'<div class="hdr">{cr}<h1>{h1}</h1></div>' if h1 else (f'<div class="hdr">{cr}</div>' if cr else "")
-    main = head + (f'<p class="subtitle">{sub}</p>' if sub else "") + body
+    # search box sits below the H1 (and its subtitle), never above it
+    if "<!--srch-->" in body:
+        body = body.replace("<!--srch-->", srch, 1)
+        srch = ""
+    main = head + (f'<p class="subtitle">{sub}</p>' if sub else "") + srch + body
     html = f"""<!DOCTYPE html>
 {COPYRIGHT}
 <html lang="en">
@@ -157,7 +161,6 @@ def page(ctx: Ctx, *, title, desc, h1, body, index=True, sub="", league=None, na
 <a class="skip" href="#main">Skip to content</a>
 <div class="container">
 {nav}
-{srch}
 <main id="main" data-root="{esc(ctx.root)}">
 <!--content-->{main}<!--/content-->
 </main>
