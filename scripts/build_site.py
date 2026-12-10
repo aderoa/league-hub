@@ -1509,9 +1509,7 @@ def page_player(site, L, p, grk):
                              f'<thead><tr><th scope="col" class="l">Game</th>{R.stat_heads()}</tr></thead><tbody>{"".join(rows)}</tbody></table>'
                              f'<div class="tbtns">{extra}{R.more_button(tid)}</div></div>'))
     # ---- Career and Salary modules (side by side on wide screens)
-    mods = [m for m in (career_module(ctx, site, p), salary_module(ctx, site, p)) if m]
-    if mods:
-        parts.append('<div class="two cs2">' + "".join(mods) + "</div>")
+    car_m, sal_m = career_module(ctx, site, p), salary_module(ctx, site, p)
     # ---- Elsewhere on HoopsMatic: call-ups, combine, compare; one line each, skipped without data
     lines = []
 
@@ -1538,8 +1536,13 @@ def page_player(site, L, p, grk):
         if cmpo.get("pair"):
             cl_.append(f'<a href="{esc(R.HM)}/head-to-head/{esc(cmpo["pair"])}/">Head to Head</a>')
         line("Compare", "", cl_)
-    if lines:
-        parts.append(R.block("Elsewhere on HoopsMatic", f'<ul class="else">{"".join(lines)}</ul>'))
+    else_m = R.block("Elsewhere on HoopsMatic", f'<ul class="else">{"".join(lines)}</ul>') if lines else ""
+    # Career on the left; NBA salary then Elsewhere stacked on the right (phones: one column, same order)
+    right = sal_m + else_m
+    if car_m and right:
+        parts.append(f'<div class="two cs2">{car_m}<div class="cs2r">{right}</div></div>')
+    elif car_m or right:
+        parts.append(car_m + right)
     body = "".join(parts)
     nb = R.name_block(ctx, p, L)
     gr_txt = f", Global Rating {p.gr:.2f}" if p.gr is not None else ""
