@@ -21,7 +21,7 @@ import sys
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import esc, read_json, slugify, write_json  # noqa: E402
+from common import esc, norm_name, read_json, slugify, write_json  # noqa: E402
 from model import (AST, BLK, FGA, FGM, FTA, FTM, MIN, NAME, PF, PTS, REB, STL, TOV, TPA, TPM,  # noqa: E402
                    League, Sources, game_score, match_players)
 import render as R  # noqa: E402
@@ -1412,6 +1412,129 @@ def career_years(y):
     return ", ".join(_career_part(x) for x in re.split(r"[,;]", y) if x.strip())
 
 
+_span_stats = {"absorbed": 0, "bare": 0, "bare_fixed": 0, "merged": 0, "dated": 0, "merge_mixed": []}
+
+
+def _date_season(d):
+    """A date before July 1 of year Y falls in season (Y-1)-Y; July 1 or later in Y-(Y+1)."""
+    y, m = int(d[:4]), int(d[5:7])
+    return y if m >= 7 else y - 1
+
+
+def _stop_span(years, sd, ed):
+    """Career Map years (+ ledger start/end dates) -> {s, e ('now' allowed), year, raw}. s/e are season start years."""
+    y = (years or "").strip()
+    sp = {"s": None, "e": None, "year": None, "raw": None}
+    if re.search(r"[,;]", y):
+        sp["raw"] = y
+        return sp
+    m = re.fullmatch(r"(\d{4})\s*[–-]\s*(\d{4}|\d{2}|present|presesnt|now)", y, re.I)
+    if m:
+        a, b = int(m.group(1)), m.group(2).lower()
+        if not b.isdigit():
+            sp["s"], sp["e"] = a, "now"
+        else:
+            end = int(b) if len(b) == 4 else (a // 100) * 100 + int(b)
+            if end < a:
+                end += 100
+            if len(b) == 2 and end == a + 1:
+                sp["s"] = sp["e"] = a
+            elif end > a:
+                sp["s"], sp["e"] = a, end - 1
+            else:
+                sp["year"] = a
+    elif re.fullmatch(r"\d{4}", y):
+        sp["year"] = int(y)
+    elif y:
+        sp["raw"] = y
+    if sd:
+        sp["s"] = _date_season(sd)
+    if ed and sp["e"] != "now":
+        sp["e"] = _date_season(ed)
+    if sp["year"] is not None:
+        Y = sp["year"]
+        _span_stats["bare"] += 1
+        # a stint inside calendar year Y: a start on/after July 1 Y puts all of it in Y-(Y+1);
+        # an end before July 1 Y puts all of it in (Y-1)-Y. Anything else stays the bare year.
+        if sp["s"] == Y and sp["e"] is None:
+            sp["e"] = Y
+        if sp["e"] == Y - 1 and sp["s"] is None:
+            sp["s"] = Y - 1
+        if sp["s"] is not None and sp["e"] is not None:
+            sp["year"] = None
+            _span_stats["bare_fixed"] += 1
+        else:
+            sp["s"] = sp["e"] = None
+    if sd or ed:
+        _span_stats["dated"] += 1
+    if sp["s"] is not None and sp["e"] not in (None, "now") and sp["e"] < sp["s"]:
+        sp["e"] = sp["s"]
+    return sp
+
+
+def _span_text(sp):
+    if sp["raw"] is not None:
+        return career_years(sp["raw"])
+    if sp["year"] is not None:
+        y1, y2 = sp["year"], sp.get("year2") or sp["year"]
+        return str(y1) if y1 == y2 else f"{y1} to {y2}"
+    if sp["s"] is None:
+        return ""
+    if sp["e"] == "now":
+        return f"{_season(sp['s'])} to now"
+    a, b = _season(sp["s"]), _season(sp["e"] if sp["e"] is not None else sp["s"])
+    return a if a == b else f"{a} to {b}"
+
+
+def _covers(a, b):
+    """True when stint a's seasons include both seasons bare year b could mean ((Y-1)-Y and Y-(Y+1))."""
+    if a["s"] is None or b["year"] is None or a["raw"] is not None or b["raw"] is not None:
+        return False
+    Y = b["year"]
+    return a["s"] <= Y - 1 and (a["e"] == "now" or (a["e"] is not None and a["e"] >= Y))
+
+
+def career_spans(stops, ledger, who=""):
+    """Chronological [(text, team, country)]: ledger dates applied, back-to-back stops at one club merged."""
+    used = set()
+
+    def take(pred):
+        for k, t in enumerate(ledger):
+            if k not in used and pred(t):
+                used.add(k)
+                return t[0]
+        return None
+    out = []
+    for years, team, country in stops:
+        if not team:
+            continue
+        nt = norm_name(team)
+        sd = take(lambda t: norm_name(t[2]) == nt)
+        ed = take(lambda t: norm_name(t[1]) == nt and (sd is None or t[0] >= sd))
+        sp = _stop_span(years, sd, ed)
+        if out and out[-1][1] == team:
+            pv = out[-1][0]
+            _span_stats["merged"] += 1
+            if pv["s"] is not None and sp["s"] is not None:
+                pv["s"] = min(pv["s"], sp["s"])
+                pv["e"] = "now" if "now" in (pv["e"], sp["e"]) else max(pv["e"], sp["e"])
+            elif _covers(pv, sp) or _covers(sp, pv):
+                if pv["year"] is not None:  # the bare year sits inside the other stint either way
+                    pv.update(s=sp["s"], e=sp["e"], year=None)
+                _span_stats["absorbed"] += 1
+            elif pv["year"] is not None and sp["year"] is not None:
+                pv["year2"] = sp["year"]
+            else:  # mixed formats: keep both texts, oldest first
+                _span_stats["merge_mixed"].append(f"{who}: {team}")
+                pv["raw2"] = (pv.get("raw2") or [_span_text(pv)]) + [_span_text(sp)]
+            continue
+        out.append([sp, team, country])
+    res = []
+    for sp, team, country in out:
+        res.append((", ".join(sp["raw2"]) if sp.get("raw2") else _span_text(sp), team, country))
+    return res
+
+
 def career_module(ctx, site, p):
     cm = p.ext.get("careermap")
     stops = (cm or {}).get("stops") or []
@@ -1419,15 +1542,14 @@ def career_module(ctx, site, p):
         return ""
     iso = site.src.careermap.get("country_iso") or {}
     rows = []
-    for i, (years, team, country) in enumerate(reversed(stops)):
-        if not team:
-            continue
+    led = (site.src.careermap.get("ledger") or {}).get(norm_name(cm.get("n") or p.name)) or []
+    for i, (years, team, country) in enumerate(reversed(career_spans(stops, led, p.name))):
         code = iso.get(country or "")
         flag = ""
         if code and code in site.flags_avail:
             site.flags_used.add(code)
             flag = ctx.flag(code)
-        yrs = f'<span class="cy">{esc(career_years(years))}</span>' if years else '<span class="cy"></span>'
+        yrs = f'<span class="cy">{esc(years)}</span>'
         rows.append(f'<li{" hidden" if len(rows) >= CAREER_SHOW else ""}>{yrs}<span class="cc">{flag}{club_link(ctx, site, team)}</span></li>')
     more = f'<div class="tbtns">{R.show_all("career", len(rows), "stops")}</div>' if len(rows) > CAREER_SHOW else ""
     link = f'<p class="mod-l"><a href="{esc(R.HM)}/nba-career-map/player/{esc(cm_slug(cm["n"]))}.html">Full career map</a></p>'
@@ -1770,6 +1892,8 @@ def main():
         f.write(page_404(site))
     cands = trade_candidates(site)
     total = len(site.pages)
+    print(f"Career stops: {_span_stats['bare']} bare years, {_span_stats['bare_fixed']} fixed by ledger dates, "
+          f"{_span_stats['dated']} stops with a ledger date, {_span_stats['merged']} merged ({_span_stats['absorbed']} bare years absorbed); mixed merges: {_span_stats['merge_mixed']}")
     print(f"Career clubs on player pages: {_resolve_stats['linked']} linked, {_resolve_stats['plain']} plain "
           f"({len(_resolve_stats['plain_names'])} names: {', '.join(sorted(_resolve_stats['plain_names'])[:40])})")
     print(f"Built {total} pages ({n} in the sitemap), {len(site.flags_used)} flags, {len(cands)} Trade him candidates; Madrid day {madrid_day}")
