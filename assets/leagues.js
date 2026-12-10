@@ -53,7 +53,11 @@
       b.setAttribute('aria-description', 'Sortable');
       th.textContent = '';
       th.appendChild(b);
-      b.addEventListener('click', function () { sortBy(table, th); });
+      // a table can ask to finish loading its rows first (players page: the full list)
+      b.addEventListener('click', function () {
+        if (table._ready) table._ready().then(function () { sortBy(table, th); });
+        else sortBy(table, th);
+      });
     });
   });
   function setDV(c, v) { if (v === null) c.removeAttribute('data-value'); else c.setAttribute('data-value', v); }
@@ -101,6 +105,64 @@
         });
       });
     }
+    /* the page holds the top rows only; the rest come from the same small JSON, built here
+       with textContent and setAttribute only (names come from outside feeds) */
+    var total = +(table.getAttribute('data-total') || 0), loading = null;
+    var ALLB = document.querySelector('[data-loadall]');
+    var CLS = ['ca', 'cb', 'cb', 'ca', 'ca', 'ca', 'cb', 'cb', 'cb', 'cb', 'cb', 'cb', 'cb', 'cb'];
+    function safeHref(u) { return typeof u === 'string' && u && !/^[a-z][a-z0-9+.-]*:/i.test(u) && u.indexOf('//') !== 0 ? u : ''; }
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function link(href, text) {
+      var h = safeHref(href);
+      if (!h) return document.createTextNode(text);
+      var a = el('a', null, text); a.setAttribute('href', h); return a;
+    }
+    function buildRow(x, k) {
+      // x: url, name, flag, team, team url, GR, GP, age, pos, nat, 8 per-game, FG%, FT%, 3PM, 3P%
+      var tr = document.createElement('tr');
+      tr.setAttribute('data-k', k);
+      tr.setAttribute('data-age', (+x[7] || 0).toFixed(1));
+      tr.setAttribute('data-pos', String(x[8] || ''));
+      tr.setAttribute('data-nat', String(x[9] || ''));
+      tr.appendChild(el('td', 'rk', String(k + 1)));
+      var th = el('th', 'l'); th.setAttribute('scope', 'row');
+      var f = safeHref(x[2]);
+      if (f) {
+        var img = el('img', 'fl'); img.setAttribute('src', f); img.setAttribute('alt', '');
+        img.setAttribute('width', '20'); img.setAttribute('height', '15'); img.setAttribute('loading', 'lazy');
+        th.appendChild(img);
+      }
+      th.appendChild(link(x[0], String(x[1])));
+      var sm = el('small'); sm.appendChild(link(x[4], String(x[3]))); th.appendChild(sm);
+      tr.appendChild(th);
+      var v = [(+x[5]).toFixed(2), String(x[6])];
+      for (var i = 10; i < 22; i++) v.push((+x[i]).toFixed(1));
+      v.forEach(function (t, i) { tr.appendChild(el('td', CLS[i], t)); });
+      return tr;
+    }
+    function loaded() { return !total || tb.rows.length >= total; }
+    function ensureAll() {
+      if (loaded() && totals) return Promise.resolve();
+      if (!loading) {
+        if (count) count.textContent = 'Loading all ' + total + ' players…';
+        loading = fetch(table.getAttribute('data-json')).then(function (r) { return r.json(); }).then(function (d) {
+          totals = d.t;
+          var start = tb.rows.length, frag = document.createDocumentFragment();
+          d.r.forEach(function (x, i) { frag.appendChild(buildRow(x, start + i)); });
+          tb.appendChild(frag);
+          if (perVals) Array.prototype.forEach.call(tb.rows, function (r) {
+            var key = r.getAttribute('data-k');
+            if (!perVals[key]) perVals[key] = Array.prototype.map.call(r.cells, function (c) { return [c.textContent, c.getAttribute('data-value')]; });
+          });
+          if (ALLB) ALLB.remove();
+        }).catch(function () { loading = null; if (count) count.textContent = 'Could not load the full list. Try again.'; });
+      }
+      return loading;
+    }
+    if (ALLB) ALLB.addEventListener('click', function () { ensureAll().then(apply); });
+    function filtering() { return !!((form.name.value || '').trim() || form.age.value || form.pos.value || form.nat.value); }
+    function run() { if (filtering() && !loaded()) ensureAll().then(apply); else apply(); }
+    table._ready = function () { return loaded() ? Promise.resolve() : ensureAll(); };
     function apply() {
       var q = (form.name.value || '').trim().toLowerCase();
       var age = form.age.value, pos = form.pos.value, nat = form.nat.value, n = 0;
@@ -114,21 +176,21 @@
         r.hidden = !ok;
         if (ok) n++;
       });
-      count.textContent = n + ' player' + (n === 1 ? '' : 's') + ' shown';
+      count.textContent = loaded() ? n + ' player' + (n === 1 ? '' : 's') + ' shown'
+        : 'Top ' + n + ' of ' + total + ' players by Global Rating';
       shade();
     }
-    form.addEventListener('input', apply);
-    form.addEventListener('change', apply);
+    form.addEventListener('input', run);
+    form.addEventListener('change', run);
     // per game <-> totals: per-game values are in the page; totals come from the page's small JSON
     var modeBtns = form.querySelectorAll('[data-mode]');
     modeBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var mode = btn.getAttribute('data-mode');
         modeBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
-        if (mode === 'tot' && !totals) {
-          fetch(table.getAttribute('data-json')).then(function (r) { return r.json(); })
-            .then(function (d) { totals = d; setMode('tot'); }).catch(function () {});
-        } else setMode(mode);
+        // the totals live in the same JSON as the rest of the rows: load both, then switch
+        if (mode === 'per' && !totals) return;
+        ensureAll().then(function () { if (totals) { setMode(mode); apply(); } });
       });
     });
     function setMode(mode) {
