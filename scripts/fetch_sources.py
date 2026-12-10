@@ -91,7 +91,9 @@ def src_careermap(hub: Hub):
         players.append({
             "n": r["player"],
             "bd": parse_us_date(b.get("birth_date") or r.get("birth_date") or ""),
-            "stops": [[s.get("years", ""), s.get("team", ""), s.get("country", "")] for s in stops],
+            # a 4th element 1 marks a stint the Career Map flags as a loan
+            "stops": [[s.get("years", ""), s.get("team", ""), s.get("country", "")] + ([1] if s.get("loan") else [])
+                      for s in stops],
         })
     # EuroLeague club -> the Career Map's own club name (for teams.html?club=)
     clubs = {}

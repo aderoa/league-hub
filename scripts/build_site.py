@@ -1422,14 +1422,23 @@ def _date_season(d):
     return y if m >= 7 else y - 1
 
 
-def _end_season(d):
-    """A stint that ends before October 15 of year Y last played season (Y-1)-Y (he left in the
-    offseason, before that season's games); on or after October 15 it reached Y-(Y+1)."""
+# first game of each league's season, by the year it starts in. NBA 2026-27 opening night:
+# Oct 20, 2026 (schedule_2026-27.csv in nba-editorial-bots). The G League date comes from the
+# first game in hub-data.json at build time. Seasons not listed fall back to October 15.
+SEASON_OPENERS = {2026: {"nba": "2026-10-20"}}
+_KIND = {}  # club name -> "nba" | "gl"
+
+
+def _end_season(d, team=""):
+    """A stint that ends before its league's first game of the season starting in year Y last played
+    season (Y-1)-Y (he left in the offseason); on or after that date it reached Y-(Y+1).
+    NBA and G League clubs use their league's own opener; every other club uses October 15."""
     y = int(d[:4])
-    return y if d[5:10] >= "10-15" else y - 1
+    cut = SEASON_OPENERS.get(y, {}).get(_KIND.get(team, ""), f"{y}-10-15")
+    return y if d >= cut else y - 1
 
 
-def _stop_span(years, sd, ed, who=""):
+def _stop_span(years, sd, ed, who="", team=""):
     """Career Map years (+ ledger start/end dates) -> {s, e ('now' allowed), year, raw}. s/e are season start years."""
     y = (years or "").strip()
     sp = {"s": None, "e": None, "year": None, "raw": None}
@@ -1458,7 +1467,7 @@ def _stop_span(years, sd, ed, who=""):
     if sd:
         sp["s"] = _date_season(sd)
     if ed and sp["e"] != "now":
-        sp["e"] = _end_season(ed)
+        sp["e"] = _end_season(ed, team)
     if sp["year"] is not None:
         Y = sp["year"]
         _span_stats["bare"] += 1
@@ -1528,9 +1537,11 @@ def _containment_check(out, who):
     aff = {_club_key(k): _club_key(v) for k, v in (_AFF or {}).items()}
     for sa, ta, _ in out:
         A = _seasons(sa)
-        if not A:
+        if not A or sa.get("loan"):
             continue
         for sb, tb, _ in out:
+            if sb.get("loan"):  # the Career Map marks loans; they sit inside the parent club's stint by design
+                continue
             if tb == ta or aff.get(_club_key(tb)) == _club_key(ta) or aff.get(_club_key(ta)) == _club_key(tb):
                 continue
             B = _seasons(sb)
@@ -1584,11 +1595,13 @@ def career_spans(stops, ledger, who=""):
         sd = take(lambda t: norm_name(t[2]) == nt and lo <= int(t[0][:4]) <= hi and (ed is None or t[0] <= ed), used_start)
         dates[i] = (sd, ed)
     out = []
-    for i, (years, team, country) in enumerate(stops):
+    for i, st in enumerate(stops):
+        years, team, country = st[:3]
         if not team:
             continue
         sd, ed = dates.get(i, (None, None))
-        sp = _stop_span(years, sd, ed, f"{who} {team}")
+        sp = _stop_span(years, sd, ed, f"{who} {team}", team)
+        sp["loan"] = len(st) > 3 and bool(st[3])
         if out and out[-1][1] == team:
             pv = out[-1][0]
             _span_stats["merged"] += 1
@@ -1622,6 +1635,15 @@ def career_module(ctx, site, p):
     rows = []
     global _AFF
     _AFF = site.src.careermap.get("affiliates") or {}
+    if not _KIND:
+        for n in site.src.careermap.get("nba_names") or []:
+            _KIND[n] = "nba"
+        gl = site.leagues.get("gl")
+        for n in list(_AFF) + ([t.name for t in gl.teams.values()] if gl else []):
+            _KIND.setdefault(n, "gl")
+        if gl and gl.games:
+            first = min(g.d for g in gl.games)
+            SEASON_OPENERS.setdefault(int(first[:4]) if first[5:7] >= "07" else int(first[:4]) - 1, {})["gl"] = first
     led = (site.src.careermap.get("ledger") or {}).get(norm_name(cm.get("n") or p.name)) or []
     for i, (years, team, country) in enumerate(reversed(career_spans(stops, led, p.name))):
         code = iso.get(country or "")

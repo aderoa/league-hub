@@ -404,7 +404,8 @@ def match_one(L: League, p: Player, src: Sources):
     ext["nba_deal"] = bool(th) or bool(c and c.get("team") and (c.get("st") or "").upper() in NBA_DEAL)
     # 8. NBA stops (era names) from the Career Map
     stops = []
-    for years, team, country in (ext.get("careermap") or {}).get("stops", []):
+    for st in (ext.get("careermap") or {}).get("stops", []):
+        years, team, country = st[:3]
         if team in src.nba_names and (not stops or stops[-1][1] != team):
             stops.append((years, team))
     ext["nba_stops"] = stops
