@@ -426,7 +426,8 @@ def page_dashboard(site, L):
     if best:
         parts.append(R.block(esc(night_label(d, site.hub["today"])), lead_block(ctx, L), hid="lead"))
     parts.append(tonight_block(ctx, L))
-    parts.append(movers_block(ctx, L))
+    mv = movers_block(ctx, L)
+    parts.append(mv)
     g0 = L.cur_groups()
     stand_html = ""
     if g0:
@@ -449,7 +450,7 @@ def page_dashboard(site, L):
     season = site.hub["season"]
     lead_name = best[3][NAME] if best else ""
     html = R.page(ctx, title=f"{L.name} today: best game, standings and leaders {season} | HoopsMatic",
-                  desc=f"{L.name} {season} daily dashboard: {lead_name + ' had the best game of the latest night, ' if lead_name else ''}plus standings, Global Rating leaders, Real Value movers and NBA watch.",
+                  desc=f"{L.name} {season} daily dashboard: {lead_name + ' had the best game of the latest night, ' if lead_name else ''}plus standings, Global Rating leaders{', Real Value movers' if mv else ''} and NBA watch.",
                   h1=f"{esc(L.name)} today", body="".join(p for p in parts if p), league=L.key, nav_key="")
     site.add(L.path + "/", html, True)
 
