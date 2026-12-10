@@ -185,6 +185,10 @@ class Game:
         mins = max(sum((p[MIN] or 0) for p in g[s]["p"]) for s in "ah")
         # Alberto's flag; team minutes only as a sanity check (one OT adds 25 team minutes)
         self.ot = bool(g.get("ot"))
+        # an OT flag on a game whose team minutes show no extra period is a feed error
+        # (Dec 2026: every G League game arrived flagged OT); one OT adds 25 team minutes
+        if self.ot and mins <= REG_MIN[league] + 12:
+            self.ot = False
         self.ot_periods = max(0, round((mins - REG_MIN[league]) / 25)) if self.ot else 0
         # Minutes that don't add up (0 or more than 4 extra periods) get a plain "OT"
         if self.ot and not 1 <= self.ot_periods <= 4:
