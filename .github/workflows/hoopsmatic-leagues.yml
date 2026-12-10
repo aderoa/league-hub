@@ -147,6 +147,8 @@ jobs:
   # uploaded earlier in the same job.
   deploy:
     needs: build
+    # build's own dependency (fetch) is skipped on pushes; run whenever build succeeded
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     concurrency:
