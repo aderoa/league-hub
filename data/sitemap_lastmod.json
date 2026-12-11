@@ -1,14 +1,14 @@
 {
  "": [
-  "f72c5b9c78fdf208",
+  "b3231bb441bf4e1c",
   "2026-12-11"
  ],
  "euroleague/": [
-  "de4be7a35ef418c6",
+  "e4551aeb762086fb",
   "2026-12-11"
  ],
  "euroleague/nba-watch/": [
-  "367c838ea7bd854e",
+  "5a60840fcb645f0b",
   "2026-12-11"
  ],
  "euroleague/player/agustin-ubal/": [
@@ -16,7 +16,7 @@
   "2026-12-11"
  ],
  "euroleague/player/aj-lawson/": [
-  "ef563834e9666a99",
+  "bf8146993099ba28",
   "2026-12-11"
  ],
  "euroleague/player/alberto-abalde/": [
@@ -24,19 +24,19 @@
   "2026-12-11"
  ],
  "euroleague/player/alec-peters/": [
-  "cfe215a26843d8e5",
+  "8ba66faf11ee4072",
   "2026-12-11"
  ],
  "euroleague/player/alessandro-pajola/": [
-  "07e09f72e65fecc3",
+  "64f84a941af76881",
   "2026-12-11"
  ],
  "euroleague/player/aliou-diarra/": [
-  "8e86811c7cff62cc",
+  "ddbe101288abd3ad",
   "2026-12-11"
  ],
  "euroleague/player/alize-johnson/": [
-  "ae42c689b2a9feee",
+  "a5640f60c5addaa8",
   "2026-12-11"
  ],
  "euroleague/player/allan-dokosi/": [
@@ -44,7 +44,7 @@
   "2026-12-11"
  ],
  "euroleague/player/alvaro-cardenas/": [
-  "60c2ca999920c5f2",
+  "0469a979b8ca197e",
   "2026-12-11"
  ],
  "euroleague/player/amir-coffey/": [
@@ -56,15 +56,15 @@
   "2026-12-11"
  ],
  "euroleague/player/andres-feliz/": [
-  "c6dacdc2fda17ce3",
+  "10872781e374fbf1",
   "2026-12-11"
  ],
  "euroleague/player/ante-zizic/": [
-  "9a3ae602c33ab955",
+  "f265c9704adb6652",
   "2026-12-11"
  ],
  "euroleague/player/anthony-brown/": [
-  "7b655a99d7bc5764",
+  "669925007ff7e371",
   "2026-12-11"
  ],
  "euroleague/player/antonio-blakeney/": [
@@ -76,11 +76,11 @@
   "2026-12-11"
  ],
  "euroleague/player/arijan-lakic/": [
-  "5db1b47dd5ff3c2c",
+  "411871df5f9c0932",
   "2026-12-11"
  ],
  "euroleague/player/armando-bacot/": [
-  "58d6b13ec5fc3822",
+  "5fe3f0270418861e",
   "2026-12-11"
  ],
  "euroleague/player/armoni-brooks/": [
@@ -92,7 +92,11 @@
   "2026-12-11"
  ],
  "euroleague/player/austin-wiley/": [
-  "85bbc771c5f261f5",
+  "f161982429d745a7",
+  "2026-12-11"
+ ],
+ "euroleague/player/awudu-abass/": [
+  "648cb3af864dd513",
   "2026-12-11"
  ],
  "euroleague/player/azuolas-tubelis/": [
@@ -108,39 +112,39 @@
   "2026-12-11"
  ],
  "euroleague/player/bobi-klintman/": [
-  "e64b77ebcb67b302",
+  "ab3780c5ffdaaba7",
   "2026-12-11"
  ],
  "euroleague/player/bodian-massa/": [
-  "3fe2354338c58165",
+  "f853e357969b3e2d",
   "2026-12-11"
  ],
  "euroleague/player/bonzie-colson/": [
-  "3a44f0a982460eb4",
+  "3fb98b5eccc83884",
   "2026-12-11"
  ],
  "euroleague/player/both-gach/": [
-  "f050a2411db58e61",
+  "7ea45edfe5180cf2",
   "2026-12-11"
  ],
  "euroleague/player/brancou-badio/": [
-  "f6788af284d1e84b",
+  "a2bdf3a30c79729e",
   "2026-12-11"
  ],
  "euroleague/player/braxton-key/": [
-  "d90ceef59aaceb07",
+  "3d50d6688b9b68b0",
   "2026-12-11"
  ],
  "euroleague/player/bruno-caboclo/": [
-  "c29e12dc19018fa6",
+  "3c5186cca3f9c584",
   "2026-12-11"
  ],
  "euroleague/player/bruno-fernando/": [
-  "e2d2ffd562943f09",
+  "a9c49113d8e58e20",
   "2026-12-11"
  ],
  "euroleague/player/bryant-dunston/": [
-  "7ca60f450be62839",
+  "bb157e7da1d8252f",
   "2026-12-11"
  ],
  "euroleague/player/cameron-payne/": [
@@ -148,7 +152,7 @@
   "2026-12-11"
  ],
  "euroleague/player/carlik-jones/": [
-  "c0e2be3a88ce9725",
+  "807cc066aeb6af1c",
   "2026-12-11"
  ],
  "euroleague/player/carsen-edwards/": [
@@ -160,7 +164,7 @@
   "2026-12-11"
  ],
  "euroleague/player/chris-duarte/": [
-  "03c1a103f40a297c",
+  "3a018d1b076b3764",
   "2026-12-11"
  ],
  "euroleague/player/chris-jones/": [
@@ -168,59 +172,59 @@
   "2026-12-11"
  ],
  "euroleague/player/chris-silva/": [
-  "1a1c4da7351c8650",
+  "2045a547a58208e6",
   "2026-12-11"
  ],
  "euroleague/player/christian-koloko/": [
-  "6361406b760349fa",
+  "7f108360f338a858",
   "2026-12-11"
  ],
  "euroleague/player/chuma-okeke/": [
-  "1872467f7509ac64",
+  "4572a9c79345caa6",
   "2026-12-11"
  ],
  "euroleague/player/clement-frisch/": [
-  "3c7b13f445cd309c",
+  "fbf8f9a06adfec8d",
   "2026-12-11"
  ],
  "euroleague/player/codi-miller-mcintyre/": [
-  "4afe86b4cf00e011",
+  "68e7cf29f26eb85d",
   "2026-12-11"
  ],
  "euroleague/player/collin-malcolm/": [
-  "a7b8d74e54debcf1",
+  "0989763c74f6c478",
   "2026-12-11"
  ],
  "euroleague/player/conor-morgan/": [
-  "b0c44b6d04dd4074",
+  "3d169803df5c933e",
   "2026-12-11"
  ],
  "euroleague/player/cory-joseph/": [
-  "9bd1b3e331fab7d0",
+  "ad9e25ab3b8e214f",
   "2026-12-11"
  ],
  "euroleague/player/damian-jones/": [
-  "fb8394db136aefe0",
+  "cf39349a218f6b19",
   "2026-12-11"
  ],
  "euroleague/player/damion-baugh/": [
-  "0dea9a6fcb2a9893",
+  "489b05b07f72fe3e",
   "2026-12-11"
  ],
  "euroleague/player/daniel-hackett/": [
-  "163cacc815f8227e",
+  "5056780b03125aa9",
   "2026-12-11"
  ],
  "euroleague/player/daniel-oturu/": [
-  "54200d28b2074bc4",
+  "09e82d4ee23d3659",
   "2026-12-11"
  ],
  "euroleague/player/daniel-theis/": [
-  "28e6a233028852d4",
+  "f22e04e354db4a96",
   "2026-12-11"
  ],
  "euroleague/player/daquan-jeffries/": [
-  "6c8db80913dac59f",
+  "e3af00f2cd8653d3",
   "2026-12-11"
  ],
  "euroleague/player/dario-brizuela/": [
@@ -240,7 +244,7 @@
   "2026-12-11"
  ],
  "euroleague/player/david-dejulius/": [
-  "1fdaa66570f50e25",
+  "980d03177f0aed42",
   "2026-12-11"
  ],
  "euroleague/player/david-kramer/": [
@@ -248,7 +252,7 @@
   "2026-12-11"
  ],
  "euroleague/player/david-lighty/": [
-  "ba694259d288bf5f",
+  "7f951b4086e669ab",
   "2026-12-11"
  ],
  "euroleague/player/davion-mintz/": [
@@ -256,7 +260,7 @@
   "2026-12-11"
  ],
  "euroleague/player/davis-bertans/": [
-  "c4fc6f1aff7a8721",
+  "b7872cdaae64945f",
   "2026-12-11"
  ],
  "euroleague/player/deividas-sirvydis/": [
@@ -268,19 +272,19 @@
   "2026-12-11"
  ],
  "euroleague/player/derrick-alston-jr/": [
-  "6c505494842e6a77",
+  "563e0746a8ce7047",
   "2026-12-11"
  ],
  "euroleague/player/devin-booker/": [
-  "26eb137d61c2448f",
+  "b2eb442e1f77b1c6",
   "2026-12-11"
  ],
  "euroleague/player/devon-dotson/": [
-  "127fc6458ae5bc74",
+  "03c6e830b3740f55",
   "2026-12-11"
  ],
  "euroleague/player/devon-hall/": [
-  "58c6360c593e2569",
+  "3ee738a285cbfbf8",
   "2026-12-11"
  ],
  "euroleague/player/dimitris-moraitis/": [
@@ -288,11 +292,11 @@
   "2026-12-11"
  ],
  "euroleague/player/dj-stewart/": [
-  "5dc3d9b3328b506b",
+  "84b22ad8a946fbd7",
   "2026-12-11"
  ],
  "euroleague/player/donta-hall/": [
-  "cf45c763ec5309c3",
+  "8d2c7dc5b492b1ac",
   "2026-12-11"
  ],
  "euroleague/player/dovydas-giedraitis/": [
@@ -308,23 +312,23 @@
   "2026-12-11"
  ],
  "euroleague/player/dwayne-bacon/": [
-  "f2686288ad13ea60",
+  "c131b7cc026e86db",
   "2026-12-11"
  ],
  "euroleague/player/dwight-powell/": [
-  "2c5b5339f69137d8",
+  "cce5fdceb4244ca4",
   "2026-12-11"
  ],
  "euroleague/player/dylan-osetkowski/": [
-  "b756a12d1c141b7e",
+  "57e93ecf12f4dc07",
   "2026-12-11"
  ],
  "euroleague/player/dzanan-musa/": [
-  "8aae822adba6298b",
+  "b8b2254fba7539ac",
   "2026-12-11"
  ],
  "euroleague/player/ebuka-izundu/": [
-  "1a8823ad5383cf78",
+  "83bade615bf6c197",
   "2026-12-11"
  ],
  "euroleague/player/edgaras-ulanovas/": [
@@ -336,7 +340,7 @@
   "2026-12-11"
  ],
  "euroleague/player/elie-okobo/": [
-  "298bf4e43ae898ae",
+  "0a6068d15e7ec543",
   "2026-12-11"
  ],
  "euroleague/player/elijah-bryant/": [
@@ -348,11 +352,11 @@
   "2026-12-11"
  ],
  "euroleague/player/erxhan-osmani/": [
-  "c5d8fa02d6c612b9",
+  "eb883625d34249e0",
   "2026-12-11"
  ],
  "euroleague/player/ethan-thompson/": [
-  "f86d5a5fb16999ae",
+  "eceb0ae722d9775d",
   "2026-12-11"
  ],
  "euroleague/player/eugene-german/": [
@@ -360,11 +364,11 @@
   "2026-12-11"
  ],
  "euroleague/player/eugene-omoruyi/": [
-  "ad001ebc40403701",
+  "f505530849cd8288",
   "2026-12-11"
  ],
  "euroleague/player/evan-fournier/": [
-  "3668f849da78f4a7",
+  "37408378d21b0160",
   "2026-12-11"
  ],
  "euroleague/player/facundo-campazzo/": [
@@ -376,7 +380,7 @@
   "2026-12-11"
  ],
  "euroleague/player/filip-petrusev/": [
-  "b2f44e551f964b6f",
+  "b6498dae1b907a7b",
   "2026-12-11"
  ],
  "euroleague/player/francesco-ferrari/": [
@@ -384,11 +388,11 @@
   "2026-12-11"
  ],
  "euroleague/player/frank-ntilikina/": [
-  "727af01289809267",
+  "ae5a27e96cfb96c9",
   "2026-12-11"
  ],
  "euroleague/player/furkan-korkmaz/": [
-  "da7d32b91a234625",
+  "012e14b792b10eb4",
   "2026-12-11"
  ],
  "euroleague/player/gabriel-deck/": [
@@ -396,15 +400,15 @@
   "2026-12-11"
  ],
  "euroleague/player/gabriel-lundberg/": [
-  "251d5a6fd0db0409",
+  "d9909e2df225e093",
   "2026-12-11"
  ],
  "euroleague/player/gabriele-procida/": [
-  "3e7c1169d7a9d669",
+  "1ef2f4bb8f38f8a9",
   "2026-12-11"
  ],
  "euroleague/player/garrison-mathews/": [
-  "3e7c96e45aba3c29",
+  "8f54a634a5d3d20e",
   "2026-12-11"
  ],
  "euroleague/player/george-papagiannis/": [
@@ -412,19 +416,19 @@
   "2026-12-11"
  ],
  "euroleague/player/giampaolo-ricci/": [
-  "196ed86988bc6375",
+  "55133b4ba19655ca",
   "2026-12-11"
  ],
  "euroleague/player/gonzalo-corbalan/": [
-  "2a01c24e0b6df563",
+  "598014e193acfaa1",
   "2026-12-11"
  ],
  "euroleague/player/guerschon-yabusele/": [
-  "2ff480014ead97cb",
+  "731926f5f349f05f",
   "2026-12-11"
  ],
  "euroleague/player/hugo-besson/": [
-  "191930a131979cb7",
+  "4e96e85c101919a1",
   "2026-12-11"
  ],
  "euroleague/player/ignas-sargiunas/": [
@@ -432,11 +436,11 @@
   "2026-12-11"
  ],
  "euroleague/player/isaac-bonga/": [
-  "270e914f2312e1f0",
+  "41f1fd8a8b5ffb2f",
   "2026-12-11"
  ],
  "euroleague/player/ish-wainright/": [
-  "bae6dd57e0730f47",
+  "a729918bab56633a",
   "2026-12-11"
  ],
  "euroleague/player/jacob-toppin/": [
@@ -444,11 +448,11 @@
   "2026-12-11"
  ],
  "euroleague/player/jae-crowder/": [
-  "ff3a3e825e273a75",
+  "1229d34c82e37856",
   "2026-12-11"
  ],
  "euroleague/player/jaime-pradilla/": [
-  "c94808b845334dc0",
+  "652c6d69a2ea0d51",
   "2026-12-11"
  ],
  "euroleague/player/james-birsen/": [
@@ -464,51 +468,51 @@
   "2026-12-11"
  ],
  "euroleague/player/jaron-blossomgame/": [
-  "1289600b95792319",
+  "cffc0821d89ccd57",
   "2026-12-11"
  ],
  "euroleague/player/jasiel-rivero/": [
-  "53cb7b3276eb2fa9",
+  "a1ce35d44d1c5f3b",
   "2026-12-11"
  ],
  "euroleague/player/jason-burnell/": [
-  "644836ed1c5b21b7",
+  "a843a1671e1c07fe",
   "2026-12-11"
  ],
  "euroleague/player/jaylen-hoard/": [
-  "bb51f6a7a1aa0cc6",
+  "ab5e045f359e7aec",
   "2026-12-11"
  ],
  "euroleague/player/jaylen-nowell/": [
-  "77da783acf899014",
+  "f8a7343dada6fb33",
   "2026-12-11"
  ],
  "euroleague/player/jean-montero/": [
-  "215acf7ab64fd48a",
+  "e9fb0973b3a70c00",
   "2026-12-11"
  ],
  "euroleague/player/jeremy-morgan/": [
-  "a2e414f5ae4ea9fd",
+  "cd02f5549c913f0b",
   "2026-12-11"
  ],
  "euroleague/player/jerian-grant/": [
-  "ee563000620adc98",
+  "f025d9f838e24cd8",
   "2026-12-11"
  ],
  "euroleague/player/jimmy-clark/": [
-  "2cfa610f31fed043",
+  "fdc61e2c4adcbb8a",
   "2026-12-11"
  ],
  "euroleague/player/joel-ayayi/": [
-  "f28acec246707d52",
+  "babfe6bbb3c7fb02",
   "2026-12-11"
  ],
  "euroleague/player/joel-bolomboy/": [
-  "ae3f00a295ec844e",
+  "b617d2acbaff41ad",
   "2026-12-11"
  ],
  "euroleague/player/joel-parra/": [
-  "13e9f53f354efa60",
+  "3765ce9bb06ce31d",
   "2026-12-11"
  ],
  "euroleague/player/joffrey-lauvergne/": [
@@ -516,11 +520,11 @@
   "2026-12-11"
  ],
  "euroleague/player/johannes-thiemann/": [
-  "26a13d759df74eba",
+  "27d1d9dad6456429",
   "2026-12-11"
  ],
  "euroleague/player/johannes-voigtmann/": [
-  "21c29715469dda21",
+  "3d950fa7e023b638",
   "2026-12-11"
  ],
  "euroleague/player/john-dibartolomeo/": [
@@ -548,11 +552,11 @@
   "2026-12-11"
  ],
  "euroleague/player/josep-puerto/": [
-  "fc2f971857a48f18",
+  "609938751f14acd9",
   "2026-12-11"
  ],
  "euroleague/player/josh-nebo/": [
-  "4e7dffa425419d41",
+  "68d329ed53dfdae6",
   "2026-12-11"
  ],
  "euroleague/player/juan-nunez/": [
@@ -560,19 +564,19 @@
   "2026-12-11"
  ],
  "euroleague/player/juancho-hernangomez/": [
-  "27eec211e6a0f8f5",
+  "110cef6b055efaf4",
   "2026-12-11"
  ],
  "euroleague/player/justin-minaya/": [
-  "3a3f625a07b76701",
+  "2f9dec2e0abd2a4f",
   "2026-12-11"
  ],
  "euroleague/player/justin-robinson/": [
-  "51b4e13051e4da6c",
+  "5f7afab80d64d9cd",
   "2026-12-11"
  ],
  "euroleague/player/justinian-jessup/": [
-  "24ab0a0c9b08443b",
+  "5fa74f6db8011961",
   "2026-12-11"
  ],
  "euroleague/player/justus-hollatz/": [
@@ -580,15 +584,15 @@
   "2026-12-11"
  ],
  "euroleague/player/kai-jones/": [
-  "fd77a17df92f64f0",
+  "b6ac8cfe85113f6f",
   "2026-12-11"
  ],
  "euroleague/player/kamar-baldwin/": [
-  "69c5e17eeb564975",
+  "58d76c082565baed",
   "2026-12-11"
  ],
  "euroleague/player/kameron-taylor/": [
-  "c1c9e245bbe7dd43",
+  "bc0a5499587cf8ae",
   "2026-12-11"
  ],
  "euroleague/player/kaodirichi-akobundu-ehiogu/": [
@@ -596,35 +600,35 @@
   "2026-12-11"
  ],
  "euroleague/player/keaton-wallace/": [
-  "61d52f79f9738e3a",
+  "7115ac537256c742",
   "2026-12-11"
  ],
  "euroleague/player/keenan-evans/": [
-  "5e869789db54190c",
+  "4e25f7ff48dca806",
   "2026-12-11"
  ],
  "euroleague/player/kenan-kamenjas/": [
-  "328cff52341e9303",
+  "b0bd7eef58684070",
   "2026-12-11"
  ],
  "euroleague/player/kendrick-nunn/": [
-  "1456c8b3c49a9cac",
+  "258ede4994228109",
   "2026-12-11"
  ],
  "euroleague/player/kenneth-faried/": [
-  "b285a5e3048a8b50",
+  "a28667163e62c86a",
   "2026-12-11"
  ],
  "euroleague/player/kessler-edwards/": [
-  "5625cd1a52d73893",
+  "4aa94ad92a88825f",
   "2026-12-11"
  ],
  "euroleague/player/kevarrius-hayes/": [
-  "b3a52b890986598b",
+  "af0b87b2ae90c2d4",
   "2026-12-11"
  ],
  "euroleague/player/kevin-kokila/": [
-  "d71cc5500bbcc1f1",
+  "469281aa33b6f603",
   "2026-12-11"
  ],
  "euroleague/player/kevin-punter/": [
@@ -636,55 +640,55 @@
   "2026-12-11"
  ],
  "euroleague/player/kobi-simmons/": [
-  "e21c1f8ab52a13eb",
+  "1076e2796ac77208",
   "2026-12-11"
  ],
  "euroleague/player/kosta-kondic/": [
-  "76c246719ed086f5",
+  "383c7cf61cfd6e94",
   "2026-12-11"
  ],
  "euroleague/player/kostas-mitoglou/": [
-  "d69d54fc861b6453",
+  "5d6ec010a8caaa80",
   "2026-12-11"
  ],
  "euroleague/player/kostas-papanikolaou/": [
-  "8a014a334eb4e103",
+  "9f3fcc3cf0b112e3",
   "2026-12-11"
  ],
  "euroleague/player/kostas-sloukas/": [
-  "aaa58387df2057b4",
+  "3f5559d9a97d1208",
   "2026-12-11"
  ],
  "euroleague/player/kyle-allman/": [
-  "76169807b14231ea",
+  "e8c4cc1d08aeb5a4",
   "2026-12-11"
  ],
  "euroleague/player/lamar-stevens/": [
-  "dfbcf7812def5017",
+  "dcbdcafdc2facaf6",
   "2026-12-11"
  ],
  "euroleague/player/leandro-bolmaro/": [
-  "1175af49f727dc9d",
+  "1888f15d64a1a5fd",
   "2026-12-11"
  ],
  "euroleague/player/lefteris-mantzoukas/": [
-  "c584f3fb72c9cf6d",
+  "19cfc7e6615d4df0",
   "2026-12-11"
  ],
  "euroleague/player/leopold-cavaliere/": [
-  "8bc46618d65eb7ff",
+  "f91643ebfec55e8c",
   "2026-12-11"
  ],
  "euroleague/player/lonnie-walker-iv/": [
-  "555e78194533c28f",
+  "0572402435bcf8d1",
   "2026-12-11"
  ],
  "euroleague/player/luca-vildoza/": [
-  "eeed74a45aac11e1",
+  "40afb4cc7a9a9ec5",
   "2026-12-11"
  ],
  "euroleague/player/mamadi-diakite/": [
-  "757cf8126b3de953",
+  "b62767f7c500d577",
   "2026-12-11"
  ],
  "euroleague/player/maodo-lo/": [
@@ -696,11 +700,11 @@
   "2026-12-11"
  ],
  "euroleague/player/marc-owen-fodzo-dada/": [
-  "4e9d4b030edb4761",
+  "9c23cabf98ee2d01",
   "2026-12-11"
  ],
  "euroleague/player/marcelinho-huertas/": [
-  "cd237d94cebecb6b",
+  "4bc2d72a795a9084",
   "2026-12-11"
  ],
  "euroleague/player/marcio-santos/": [
@@ -708,7 +712,7 @@
   "2026-12-11"
  ],
  "euroleague/player/marcus-bingham/": [
-  "ec12c75ac6e06cc8",
+  "77bddafc0e7b2f85",
   "2026-12-11"
  ],
  "euroleague/player/marcus-carr/": [
@@ -720,7 +724,7 @@
   "2026-12-11"
  ],
  "euroleague/player/mario-nakic/": [
-  "999ebff7070d2759",
+  "d5ea80c3de185782",
   "2026-12-11"
  ],
  "euroleague/player/mario-saint-supery/": [
@@ -728,11 +732,11 @@
   "2026-12-11"
  ],
  "euroleague/player/marius-grigonis/": [
-  "7b235420ed834b2f",
+  "f27e8e684dd5c697",
   "2026-12-11"
  ],
  "euroleague/player/marjon-beauchamp/": [
-  "90ac63a9b77b6879",
+  "16c848b9d0aa76da",
   "2026-12-11"
  ],
  "euroleague/player/marko-guduric/": [
@@ -744,15 +748,15 @@
   "2026-12-11"
  ],
  "euroleague/player/mathias-lessort/": [
-  "23a1196103dcab58",
+  "e4bdfa069e3b0123",
   "2026-12-11"
  ],
  "euroleague/player/mathis-dossou-yovo/": [
-  "3de540904987e2ab",
+  "17b23abc88c0df13",
   "2026-12-11"
  ],
  "euroleague/player/matteo-spagnolo/": [
-  "297677231fcab89f",
+  "aff28b2138a61d86",
   "2026-12-11"
  ],
  "euroleague/player/matthew-strazel/": [
@@ -760,23 +764,23 @@
   "2026-12-11"
  ],
  "euroleague/player/max-shulga/": [
-  "4e14dfe73777eba3",
+  "9e09637620d8093c",
   "2026-12-11"
  ],
  "euroleague/player/mbaye-ndiaye/": [
-  "88706352e8466f63",
+  "d781e44fd18b675c",
   "2026-12-11"
  ],
  "euroleague/player/mckinley-wright/": [
-  "c26c6d66a00a8c6e",
+  "ef4044717785387c",
   "2026-12-11"
  ],
  "euroleague/player/mfiondu-kabengele/": [
-  "636495fa9ad6f3b9",
+  "5170859c69af909a",
   "2026-12-11"
  ],
  "euroleague/player/mikael-jantunen/": [
-  "168a1b9f450ae7a5",
+  "f64e2aac47e33270",
   "2026-12-11"
  ],
  "euroleague/player/mike-james/": [
@@ -784,11 +788,11 @@
   "2026-12-11"
  ],
  "euroleague/player/miles-norris/": [
-  "49961726ab308739",
+  "c96ad350e771f128",
   "2026-12-11"
  ],
  "euroleague/player/momo-diouf/": [
-  "703292c45e2c34f2",
+  "c3f463fc4cab1aea",
   "2026-12-11"
  ],
  "euroleague/player/moses-wright/": [
@@ -800,11 +804,11 @@
   "2026-12-11"
  ],
  "euroleague/player/mouhamed-faye/": [
-  "eaf94c30afee1ac0",
+  "b5fb4d00a3e0fa6d",
   "2026-12-11"
  ],
  "euroleague/player/moustapha-fall/": [
-  "14f68fbe91a50127",
+  "cb23d9e031ae0fd0",
   "2026-12-11"
  ],
  "euroleague/player/myles-cale/": [
@@ -816,11 +820,11 @@
   "2026-12-11"
  ],
  "euroleague/player/nate-reuvers/": [
-  "354d2845c2451a04",
+  "a24603aa81c38d94",
   "2026-12-11"
  ],
  "euroleague/player/nate-sestina/": [
-  "c4448e0c5ac832fc",
+  "1fe0c4dfb33aaee4",
   "2026-12-11"
  ],
  "euroleague/player/neal-sako/": [
@@ -832,15 +836,15 @@
   "2026-12-11"
  ],
  "euroleague/player/nick-smith/": [
-  "6064f15baa2f242f",
+  "ea0d4a9f946eb5d3",
   "2026-12-11"
  ],
  "euroleague/player/nick-weiler-babb/": [
-  "a6fc1272c77a205d",
+  "eb286cc4b68529de",
   "2026-12-11"
  ],
  "euroleague/player/nicolo-melli/": [
-  "6f13aa03d8cd3b64",
+  "8deebc5f9ede3f74",
   "2026-12-11"
  ],
  "euroleague/player/niels-giffey/": [
@@ -848,7 +852,7 @@
   "2026-12-11"
  ],
  "euroleague/player/nigel-hayes/": [
-  "a1e3188bfc98bb83",
+  "e3d908539e849d37",
   "2026-12-11"
  ],
  "euroleague/player/nigel-williams-goss/": [
@@ -860,7 +864,7 @@
   "2026-12-11"
  ],
  "euroleague/player/nikola-milutinov/": [
-  "fb5ccde284883abc",
+  "b5eedf61a898c5da",
   "2026-12-11"
  ],
  "euroleague/player/nikola-mirotic/": [
@@ -868,7 +872,7 @@
   "2026-12-11"
  ],
  "euroleague/player/nikola-tanaskovic/": [
-  "0d92fb077e79d06c",
+  "af8b70de2a56dc4f",
   "2026-12-11"
  ],
  "euroleague/player/nikolaos-plotas/": [
@@ -876,19 +880,19 @@
   "2026-12-11"
  ],
  "euroleague/player/nikos-rogkavopoulos/": [
-  "ce96f2352405c8a7",
+  "1e9572d445369488",
   "2026-12-11"
  ],
  "euroleague/player/ognjen-dobric/": [
-  "e672246b9229e439",
+  "46927d91cc57fc6b",
   "2026-12-11"
  ],
  "euroleague/player/olek-balcerowski/": [
-  "b55623372d98622c",
+  "89cb98fd02aa4c36",
   "2026-12-11"
  ],
  "euroleague/player/olivier-nkamhoua/": [
-  "5c447ee0882c2092",
+  "2428cea5f3e5622e",
   "2026-12-11"
  ],
  "euroleague/player/olivier-sarr/": [
@@ -896,23 +900,23 @@
   "2026-12-11"
  ],
  "euroleague/player/omari-moore/": [
-  "916ea1b71b124264",
+  "9dae697efe80d87c",
   "2026-12-11"
  ],
  "euroleague/player/omer-netzipoglou/": [
-  "2480dc71348d89e8",
+  "03069b61b3dc9d09",
   "2026-12-11"
  ],
  "euroleague/player/oscar-da-silva/": [
-  "d6c439f09e901553",
+  "4f53d45ae425d1cf",
   "2026-12-11"
  ],
  "euroleague/player/oshae-brissett/": [
-  "593bc30f1ce442d0",
+  "0b22fff263c829dd",
   "2026-12-11"
  ],
  "euroleague/player/ousmane-diop/": [
-  "6940c1f6ddbe85c0",
+  "f3b1f033e293b09e",
   "2026-12-11"
  ],
  "euroleague/player/panagiotis-kalaitzakis/": [
@@ -920,19 +924,19 @@
   "2026-12-11"
  ],
  "euroleague/player/patrick-baldwin/": [
-  "25ca7345e768a659",
+  "d0872feccd9ddd06",
   "2026-12-11"
  ],
  "euroleague/player/patty-mills/": [
-  "e1bd644b6cfcc6c0",
+  "f3da23dbc8209b17",
   "2026-12-11"
  ],
  "euroleague/player/pj-dozier/": [
-  "95a30c4348a38ac3",
+  "672393de7071ab62",
   "2026-12-11"
  ],
  "euroleague/player/rasheed-bello/": [
-  "12d58faf9f998315",
+  "237e023d1b0776ea",
   "2026-12-11"
  ],
  "euroleague/player/rj-cole/": [
@@ -940,7 +944,7 @@
   "2026-12-11"
  ],
  "euroleague/player/robert-franks/": [
-  "d1267e6d02a4578c",
+  "598ab5ce5a430dad",
   "2026-12-11"
  ],
  "euroleague/player/rodions-kurucs/": [
@@ -956,7 +960,7 @@
   "2026-12-11"
  ],
  "euroleague/player/roman-sorkin/": [
-  "fd21022085378aac",
+  "79450196158518b1",
   "2026-12-11"
  ],
  "euroleague/player/saben-lee/": [
@@ -972,27 +976,27 @@
   "2026-12-11"
  ],
  "euroleague/player/scottie-wilbekin/": [
-  "f09e97f364ba646c",
+  "5bc98119c086af93",
   "2026-12-11"
  ],
  "euroleague/player/sebastian-herrera/": [
-  "b209fdc0f3f96732",
+  "12f76fdaa302bb15",
   "2026-12-11"
  ],
  "euroleague/player/semi-ojeleye/": [
-  "fc1a0f67393d679d",
+  "e3aaa5f117e09dcb",
   "2026-12-11"
  ],
  "euroleague/player/sergio-llull/": [
-  "f778940202918873",
+  "2d4e558480fe5144",
   "2026-12-11"
  ],
  "euroleague/player/sertac-sanli/": [
-  "22172a10b1aa345b",
+  "2953e8fa73c4c552",
   "2026-12-11"
  ],
  "euroleague/player/shane-larkin/": [
-  "47c2e81fee18eeea",
+  "516cfb92f3fb900d",
   "2026-12-11"
  ],
  "euroleague/player/shavon-shields/": [
@@ -1000,7 +1004,7 @@
   "2026-12-11"
  ],
  "euroleague/player/stanley-umude/": [
-  "ad9afcbbe7bf7b5a",
+  "3a7da1a3f36418cb",
   "2026-12-11"
  ],
  "euroleague/player/stefan-joksimovic/": [
@@ -1012,15 +1016,15 @@
   "2026-12-11"
  ],
  "euroleague/player/stefano-tonut/": [
-  "c5b49ce45c55d991",
+  "17f1169987fa2525",
   "2026-12-11"
  ],
  "euroleague/player/sterling-brown/": [
-  "60728383ba3d724a",
+  "1bc0255db04ea332",
   "2026-12-11"
  ],
  "euroleague/player/sylvain-francisco/": [
-  "0aeb2ab8eabbda76",
+  "e643244fc4c3a608",
   "2026-12-11"
  ],
  "euroleague/player/tadas-sedekerskis/": [
@@ -1028,7 +1032,7 @@
   "2026-12-11"
  ],
  "euroleague/player/tai-odiase/": [
-  "09f226d19a080abe",
+  "517615f18bc8b2d2",
   "2026-12-11"
  ],
  "euroleague/player/talen-horton-tucker/": [
@@ -1044,23 +1048,23 @@
   "2026-12-11"
  ],
  "euroleague/player/thomas-walkup/": [
-  "e46bdc531d75f2ba",
+  "f41f2ae331bd5f93",
   "2026-12-11"
  ],
  "euroleague/player/timothe-luwawu/": [
-  "53be2fdfb9d28d4b",
+  "424d4075a7f5e138",
   "2026-12-11"
  ],
  "euroleague/player/tj-leaf/": [
-  "45d02b74feec1e3b",
+  "6c40372de368d03c",
   "2026-12-11"
  ],
  "euroleague/player/tj-shorts/": [
-  "a5849d3aaef2a833",
+  "51cde04f228d8c47",
   "2026-12-11"
  ],
  "euroleague/player/tj-warren/": [
-  "3516a6a2bb9f891d",
+  "340b28aa3f390f31",
   "2026-12-11"
  ],
  "euroleague/player/tobias-jensen/": [
@@ -1068,23 +1072,23 @@
   "2026-12-11"
  ],
  "euroleague/player/tomas-satoransky/": [
-  "4ada7992c61c7aaf",
+  "3aa2dd17ae35b8b8",
   "2026-12-11"
  ],
  "euroleague/player/tommaso-baldasso/": [
-  "195fbd451f9ab9c9",
+  "bd355612c88f6799",
   "2026-12-11"
  ],
  "euroleague/player/tonye-jekiri/": [
-  "047f38e6ce97db5a",
+  "9ffc19150c881771",
   "2026-12-11"
  ],
  "euroleague/player/tornike-shengelia/": [
-  "c9f884e2f9838400",
+  "910d54cf502fdd94",
   "2026-12-11"
  ],
  "euroleague/player/tosan-evbuomwan/": [
-  "95ee37b9c853e7dd",
+  "116de2e8fc60a516",
   "2026-12-11"
  ],
  "euroleague/player/tremont-waters/": [
@@ -1096,19 +1100,19 @@
   "2026-12-11"
  ],
  "euroleague/player/trent-frazier/": [
-  "43183e7812668046",
+  "6ece64f44feaa93c",
   "2026-12-11"
  ],
  "euroleague/player/tyler-dorsey/": [
-  "612812ef5fbeae68",
+  "44b45f7e66f5a6c9",
   "2026-12-11"
  ],
  "euroleague/player/tyrese-martin/": [
-  "9f6941e87b44446b",
+  "4ad9c805e10a2e3c",
   "2026-12-11"
  ],
  "euroleague/player/tyrique-jones/": [
-  "d84472ebe7c81916",
+  "5d5711bf4663d0ff",
   "2026-12-11"
  ],
  "euroleague/player/tyson-carter/": [
@@ -1116,23 +1120,23 @@
   "2026-12-11"
  ],
  "euroleague/player/tyson-etienne/": [
-  "3b0bf161d95ec115",
+  "23c0ad7f07479b74",
   "2026-12-11"
  ],
  "euroleague/player/tyson-ward/": [
-  "813f6c503dbd4ac2",
+  "7af0f91425a2bb5f",
   "2026-12-11"
  ],
  "euroleague/player/tyty-washington/": [
-  "a7c499e7adea6065",
+  "ead28290481f9e82",
   "2026-12-11"
  ],
  "euroleague/player/umoja-gibson/": [
-  "3712a711e77cf2e9",
+  "50923c3cc550b6e7",
   "2026-12-11"
  ],
  "euroleague/player/vanja-marinkovic/": [
-  "321f4f7a6f8d028e",
+  "ddfb0c258e5eeb59",
   "2026-12-11"
  ],
  "euroleague/player/vasilije-micic/": [
@@ -1140,7 +1144,7 @@
   "2026-12-11"
  ],
  "euroleague/player/vladimir-lucic/": [
-  "516977d59e317d57",
+  "a10b32bce5b83f94",
   "2026-12-11"
  ],
  "euroleague/player/wade-baldwin/": [
@@ -1152,11 +1156,11 @@
   "2026-12-11"
  ],
  "euroleague/player/wendell-moore/": [
-  "cea47373b84452a4",
+  "041197ded851ba8e",
   "2026-12-11"
  ],
  "euroleague/player/wenyen-gabriel/": [
-  "c817b1f153b1cdfd",
+  "0567bc275c60d338",
   "2026-12-11"
  ],
  "euroleague/player/will-clyburn/": [
@@ -1168,15 +1172,15 @@
   "2026-12-11"
  ],
  "euroleague/player/yam-madar/": [
-  "b8baaae7570d6312",
+  "d5a978cd3d3ae3a4",
   "2026-12-11"
  ],
  "euroleague/player/yohan-bassoumba/": [
-  "88e4a0148f1f5752",
+  "36a9fdcb630f3b3d",
   "2026-12-11"
  ],
  "euroleague/player/yves-pons/": [
-  "c669b75344176846",
+  "2d214a5cedbca83f",
   "2026-12-11"
  ],
  "euroleague/player/zach-leday/": [
@@ -1188,99 +1192,99 @@
   "2026-12-11"
  ],
  "euroleague/players/": [
-  "973c9fb1e2cae452",
+  "0328d50cbb6e338f",
   "2026-12-11"
  ],
  "euroleague/real-value/": [
-  "9502507adcdcaf56",
+  "11d39882ac8b7e07",
   "2026-12-11"
  ],
  "euroleague/schedule/": [
-  "34e47ed78d8e9e2a",
+  "ed1808bc6aa2cc40",
   "2026-12-11"
  ],
  "euroleague/standings/": [
-  "987da27579797ed3",
+  "e3473ee31b5ec154",
   "2026-12-11"
  ],
  "euroleague/team/anadolu-efes/": [
-  "d66886f94a580bfa",
+  "68a79a02ebfa0f90",
   "2026-12-11"
  ],
  "euroleague/team/asvel/": [
-  "bbf07596e708433c",
+  "8dac8c404b45bb1f",
   "2026-12-11"
  ],
  "euroleague/team/barcelona/": [
-  "af57e1effbec3e7c",
+  "cde7a8c7a029a727",
   "2026-12-11"
  ],
  "euroleague/team/baskonia/": [
-  "bb3fea10132c6dc2",
+  "8ac050b9c638f314",
   "2026-12-11"
  ],
  "euroleague/team/bayern-munich/": [
-  "3afeff0f96dda15e",
+  "7274632da7224b0a",
   "2026-12-11"
  ],
  "euroleague/team/besiktas/": [
-  "7bbf437925e7e364",
+  "11cd335ab050f0fe",
   "2026-12-11"
  ],
  "euroleague/team/crvena-zvezda/": [
-  "57dbd7cca4b16353",
+  "7182e97637327250",
   "2026-12-11"
  ],
  "euroleague/team/dubai/": [
-  "edd5c9fb2152681a",
+  "7e74d8f97927873b",
   "2026-12-11"
  ],
  "euroleague/team/fenerbahce/": [
-  "fbac961b80db4785",
+  "569cdd216bd7ee63",
   "2026-12-11"
  ],
  "euroleague/team/hapoel-tel-aviv/": [
-  "7dd9ddbeea5a7106",
+  "f9ae49abab8ff0de",
   "2026-12-11"
  ],
  "euroleague/team/maccabi-tel-aviv/": [
-  "b8a76e237a47b95d",
+  "16ce5fd6f8989dee",
   "2026-12-11"
  ],
  "euroleague/team/olimpia-milano/": [
-  "0f94ff6ee2157aba",
+  "86ecf234924630bd",
   "2026-12-11"
  ],
  "euroleague/team/olympiacos/": [
-  "cbda875d0c7f6a3f",
+  "bf6127e1cca71541",
   "2026-12-11"
  ],
  "euroleague/team/panathinaikos/": [
-  "c28e7ada300dfdf8",
+  "0899809e56d31f99",
   "2026-12-11"
  ],
  "euroleague/team/paris/": [
-  "ddf00af0e8d8c13c",
+  "cb8839d9f53940f9",
   "2026-12-11"
  ],
  "euroleague/team/partizan/": [
-  "ddb26ab7c3ad579e",
+  "1b6e60ddcc24b981",
   "2026-12-11"
  ],
  "euroleague/team/real-madrid/": [
-  "3909ee42319d26f8",
+  "a3f2bd5c60a5b635",
   "2026-12-11"
  ],
  "euroleague/team/valencia/": [
-  "24fe6dd2c16cb53c",
+  "825d0364780f779a",
   "2026-12-11"
  ],
  "euroleague/team/virtus-bologna/": [
-  "e79c96e43a7eb43e",
+  "e9a5b2fba7bd3198",
   "2026-12-11"
  ],
  "euroleague/team/zalgiris-kaunas/": [
-  "aa2032937978db2d",
+  "baa4af1bc052386d",
   "2026-12-11"
  ],
  "g-league/": [
