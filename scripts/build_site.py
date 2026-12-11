@@ -911,7 +911,9 @@ def watch_table(ctx, L, kind, ps, tid, limit=15):
                     f'<small>{ctx.team(L.key, p.team, flag=False)}</small></th>{"".join(cells)}</tr>')
     if not rows:
         return ""
-    hs = '<th scope="col" class="rk">#</th><th scope="col" class="l">Player</th>' + "".join(f'<th scope="col" class="c{st}">{esc(lab)}</th>' for lab, st in heads)
+    # a wrapping text column (team list, call-up) is left-aligned: its header too
+    hs = '<th scope="col" class="rk">#</th><th scope="col" class="l">Player</th>' + "".join(
+        f'<th scope="col" class="c{st}{" w" if lab in ("NBA teams", "Last call-up") else ""}">{esc(lab)}</th>' for lab, st in heads)
     has_b = any(st == "b" for _, st in heads)
     more = R.more_button(tid) if has_b else ""
     extra = R.show_all(tid, len(ps)) if len(ps) > limit else ""
