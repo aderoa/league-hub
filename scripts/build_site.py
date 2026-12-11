@@ -877,7 +877,7 @@ def watch_table(ctx, L, kind, ps, tid, limit=15):
     heads = {"free": [("GR", "a"), ("NBA seasons", "a"), ("Last call-up", "b")],
              "deal": [("GR", "b"), ("NBA team", "b"), ("Deal", "b"), ("Paid", "a"), ("Worth", "a")],
              "young": [("Age", "a"), ("GR", "b"), ("FIBA value", "a"), ("NBA value", "b")],
-             "former": [("GR", "a"), ("NBA teams", "b"), ("NBA seasons", "a")]}[kind]
+             "former": [("GR", "a"), ("No. of teams", "a"), ("NBA teams", "b"), ("NBA seasons", "a")]}[kind]
     rows = []
     for i, p in enumerate(ps, 1):
         cells = []
@@ -900,7 +900,8 @@ def watch_table(ctx, L, kind, ps, tid, limit=15):
         elif kind == "young":
             vals = [str(int(p.age or 0)), gr, R.money(p.iv), R.money(p.rv)]
         else:
-            vals = [gr, esc(", ".join(former_nba_teams(p))), str(p.nba_exp or 0)]
+            teams = former_nba_teams(p)
+            vals = [gr, str(len(teams)) if teams else "–", esc(", ".join(teams)), str(p.nba_exp or 0)]
         for (lab, st), v in zip(heads, vals):
             v, cls = (v if isinstance(v, tuple) else (v, ""))
             wrap = " w" if lab in ("NBA teams", "Last call-up") else ""
