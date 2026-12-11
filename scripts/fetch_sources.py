@@ -29,6 +29,18 @@ RAW = "https://raw.githubusercontent.com/jsierrahoopshype"
 PAUSE = 1.0  # seconds between G League page requests
 # League Hub club name -> Career Map club name, where a name match would pick another club
 CLUB_OVERRIDES = {"Paris": "Paris Basketball", "Monaco": "AS Monaco", "Dubai": "Dubai Basketball"}
+# Career Map name -> the League Hub's name for the same player, where the two differ.
+# A "Name (1990)" entry (two players with one name) is also offered as "Name"; the
+# birth date check in model.py then picks the right one.
+CM_ALIASES = {"Patrick Mills": "Patty Mills", "Juan Hernangomez": "Juancho Hernangómez",
+              "Marcelo Huertas": "Marcelinho Huertas", "Ishmail Wainright": "Ish Wainright"}
+
+
+def cm_alias(name: str) -> str | None:
+    if name in CM_ALIASES:
+        return CM_ALIASES[name]
+    m = re.fullmatch(r"(.+?)\s*\(\d{4}\)", name or "")
+    return m.group(1) if m else None
 
 
 def get(url: str, timeout=60) -> bytes:
@@ -85,11 +97,13 @@ def src_careermap(hub: Hub):
             t = s.get("team")
             if t and t not in nba_names:
                 club_count[t] = club_count.get(t, 0) + 1
-        if norm_name(r.get("player")) not in hub.norms:
+        alias = cm_alias(r.get("player") or "")
+        if norm_name(r.get("player")) not in hub.norms and not (alias and norm_name(alias) in hub.norms):
             continue
         b = bio.get(r["player"], {}) if isinstance(bio, dict) else {}
         players.append({
             "n": r["player"],
+            **({"a": alias} if alias else {}),  # the League Hub's name, when it differs
             "bd": parse_us_date(b.get("birth_date") or r.get("birth_date") or ""),
             # a 4th element 1 marks a stint the Career Map flags as a loan
             "stops": [[s.get("years", ""), s.get("team", ""), s.get("country", "")] + ([1] if s.get("loan") else [])
