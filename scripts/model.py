@@ -187,14 +187,15 @@ class Game:
         # Overtime from team minutes played, never the feed's flag. Both teams must show the same
         # extra time (within 5 team minutes), and it must fit the league's overtime:
         # EuroLeague: 5-minute periods, so the extra lands within 5 of 25, 50, 75 or 100.
-        # G League: one untimed period (first to the tied score + 7), so 12-40 extra minutes, always "OT".
+        # G League: one untimed period (first to the tied score + 7), so 5-40 extra minutes, always "OT"
+        # (a quick one is 1-2 minutes, 6-10 team minutes; regular games land within 2 of 240).
         # Anything else is a feed error: no tag (self.ot_suspect keeps it for the build report).
         ex = [sum((p[MIN] or 0) for p in g[s]["p"]) - REG_MIN[league] for s in "ah"]
         agree = abs(ex[0] - ex[1]) <= 5
         avg = (ex[0] + ex[1]) / 2
         self.ot, self.ot_periods = False, 0
         if league == "gl":
-            if agree and 12 <= avg <= 40:
+            if agree and 5 <= avg <= 40:
                 self.ot, self.ot_periods = True, 1
         else:
             k = round(avg / 25)

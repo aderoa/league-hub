@@ -852,6 +852,24 @@ def prospect_link(pr):
 DEAL_SHORT = {"GUARANTEED": "Standard", "TWO-WAY": "Two-way", "PARTIAL G": "Standard", "NOT G": "Standard", "10-DAY": "10-day"}
 
 
+def former_nba_teams(p):
+    """NBA teams a player has been with, as nicknames, oldest first: the Career Map's NBA
+    stops; when it has none (a player it doesn't list), his salary history's teams."""
+    teams = []
+    for y, t in p.ext.get("nba_stops") or []:
+        st = R.short_team(t)
+        if st not in teams:
+            teams.append(st)
+    if not teams:
+        for season, abbrs, sal in (p.ext.get("salary") or {}).get("rows", []):
+            for a in str(abbrs or "").split(","):
+                t = era_team(a.strip(), season) if a.strip() else None
+                st = R.short_team(t) if t else ""
+                if st and st not in teams:
+                    teams.append(st)
+    return teams
+
+
 def watch_table(ctx, L, kind, ps, tid, limit=15):
     """NBA watch list as a table: # and Player first, the list's own columns after.
     Rows past `limit` are rendered hidden behind a same-page "Show all"."""
@@ -882,13 +900,7 @@ def watch_table(ctx, L, kind, ps, tid, limit=15):
         elif kind == "young":
             vals = [str(int(p.age or 0)), gr, R.money(p.iv), R.money(p.rv)]
         else:
-            stops = p.ext.get("nba_stops") or []
-            teams = []
-            for y, t in stops:
-                st = R.short_team(t)
-                if st not in teams:
-                    teams.append(st)
-            vals = [gr, esc(", ".join(teams)), str(p.nba_exp or 0)]
+            vals = [gr, esc(", ".join(former_nba_teams(p))), str(p.nba_exp or 0)]
         for (lab, st), v in zip(heads, vals):
             v, cls = (v if isinstance(v, tuple) else (v, ""))
             wrap = " w" if lab in ("NBA teams", "Last call-up") else ""
