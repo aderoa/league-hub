@@ -18,6 +18,14 @@ NBA_DEAL = {"GUARANTEED", "TWO-WAY", "PARTIAL G", "10-DAY", "NOT G"}
 NAME, MIN, PTS, REB, OREB, AST, STL, BLK, TOV, PF, FGM, FGA, TPM, TPA, FTM, FTA, FLAG, NAT, GR = range(19)
 
 
+def game_gr(r):
+    """This game's Global Rating for one box-score row (index GR), or None
+    before the game is rated. The formula is never here: hub-data.json
+    carries the finished number."""
+    v = r[GR] if len(r) > GR else None
+    return None if v is None else float(v)
+
+
 def game_score(r) -> float:
     """Hollinger Game Score from one box-score row."""
     dreb = r[REB] - r[OREB]
@@ -145,6 +153,20 @@ class Player:
     @property
     def ivd(self):
         return (self.rank or {}).get("ivd")
+
+    @property
+    def draft(self):
+        """Draft prospect: "Draft" in Alberto's viewer ("dr" in hub-data.json,
+        typed or by age). Data without "dr" falls back to the viewer's age
+        rule: he turns 19 to 22 in the coming draft's year."""
+        r = self.rank or {}
+        if "dr" in r:
+            return bool(r["dr"])
+        if not self.birth:
+            return False
+        t = dt.date.today()
+        year = t.year if t.month < 7 else t.year + 1
+        return year - 22 <= int(str(self.birth)[:4]) <= year - 19
 
     @property
     def nba_exp(self):

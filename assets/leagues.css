@@ -144,7 +144,7 @@ table.st td.up{background:var(--green-dim);color:var(--green);font-weight:700}
 table.st td.down{background:var(--red-dim);color:var(--red);font-weight:700}
 table.std tr.z-po td.n{box-shadow:inset 3px 0 0 #34c759}
 table.std tr.z-pi td.n{box-shadow:inset 3px 0 0 #f59e0b}
-table.std tbody th.l small{color:var(--text-secondary)}
+table.std tbody th.l small{color:var(--text-secondary)}table.std tr.zl th{text-align:left;font:700 .66rem/1 'DM Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary);background:var(--surface-hover);padding:.42rem .7rem;border-top:2px solid var(--card-b)}table.std tr.zl.z-po th{box-shadow:inset 3px 0 0 #34c759}table.std tr.zl.z-pi th{box-shadow:inset 3px 0 0 #f59e0b}table.std tbody tr.zl:first-child th{border-top:0}
 table.sl{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:.5rem}
 table.sl td{font-size:.86rem}
 .more{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;font-weight:700;font-size:.8rem;
