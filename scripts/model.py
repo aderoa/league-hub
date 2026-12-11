@@ -42,6 +42,8 @@ class Sources:
         self.cm_by_norm = defaultdict(list)
         for p in self.careermap.get("players", []):
             self.cm_by_norm[norm_name(p["n"])].append(p)
+            if p.get("a"):  # the League Hub's name for him (fetch_sources.CM_ALIASES)
+                self.cm_by_norm[norm_name(p["a"])].append(p)
         self.nba_names = set(self.careermap.get("nba_names", []))
         self.eras = self.careermap.get("eras", {})
         self.h2h_by_id, self.h2h_by_norm = {}, defaultdict(list)
@@ -365,7 +367,7 @@ def match_one(L: League, p: Player, src: Sources):
             ext["headshot"] = stem
     # 2. Career Map: name + birth (±1 day; ±31 only with the exact same name)
     for c in src.cm_by_norm.get(n, []):
-        if _bd_ok(c.get("bd"), p.birth, c["n"] == p.name):
+        if _bd_ok(c.get("bd"), p.birth, p.name in (c["n"], c.get("a"))):
             ext["careermap"] = c
             break
     # 3. G League section page: NBA id only (it has no birth dates)
