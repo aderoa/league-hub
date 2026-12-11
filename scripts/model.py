@@ -244,6 +244,16 @@ class League:
         self.raw = raw
         self.today = today
         self.games = sorted((Game(self.key, g) for g in raw["games"]), key=lambda g: (g.d, g.id))
+        # NO BOX SCORE BEFORE ITS GLOBAL RATING (Alberto, Dec 2026): a game joins
+        # the site once a row of it carries its Global Rating (index GR), usually
+        # within half an hour. Only when the league has rated games at all, so
+        # data from before the per-game rating never empties the site.
+        rated = lambda g: any(game_gr(r) is not None for sd in "ah" for r in g.side(sd)["p"])  # noqa: E731
+        if any(rated(g) for g in self.games):
+            self.waiting = [g for g in self.games if not rated(g)]
+            self.games = [g for g in self.games if rated(g)]
+        else:
+            self.waiting = []
         self.next = sorted(raw["next"], key=lambda g: (g["d"], str(g["id"])))
         self.teams: dict[str, Team] = {}
         for n, t in raw["teams"].items():
