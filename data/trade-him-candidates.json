@@ -17,7 +17,7 @@
    "name": "Alex Karaban",
    "nba_player_id": "1642284",
    "nba_team": "Sacramento Kings",
-   "partner": "milwaukee",
+   "partner": "denver",
    "slug": "alex-karaban",
    "team": "sacramento",
    "url": "https://hoopsmatic.com/leagues/g-league/player/alex-karaban/"
@@ -72,7 +72,7 @@
    "name": "Ben Saraf",
    "nba_player_id": "1642879",
    "nba_team": "Brooklyn Nets",
-   "partner": "charlotte",
+   "partner": "cleveland",
    "slug": "ben-saraf",
    "team": "brooklyn",
    "url": "https://hoopsmatic.com/leagues/g-league/player/ben-saraf/"
@@ -138,7 +138,7 @@
    "name": "Bruce Thornton",
    "nba_player_id": "1643570",
    "nba_team": "Houston Rockets",
-   "partner": "chicago",
+   "partner": "cleveland",
    "slug": "bruce-thornton",
    "team": "houston",
    "url": "https://hoopsmatic.com/leagues/g-league/player/bruce-thornton/"
@@ -182,7 +182,7 @@
    "name": "Cam Whitmore",
    "nba_player_id": "1641715",
    "nba_team": "Denver Nuggets",
-   "partner": "washington",
+   "partner": "new-york",
    "slug": "cam-whitmore",
    "team": "denver",
    "url": "https://hoopsmatic.com/leagues/g-league/player/cam-whitmore/"
@@ -270,7 +270,7 @@
    "name": "Colin Castleton",
    "nba_player_id": "1630658",
    "nba_team": "Orlando Magic",
-   "partner": "cleveland",
+   "partner": "brooklyn",
    "slug": "colin-castleton",
    "team": "orlando",
    "url": "https://hoopsmatic.com/leagues/g-league/player/colin-castleton/"
@@ -369,7 +369,7 @@
    "name": "Drew Peterson",
    "nba_player_id": "1641809",
    "nba_team": "Chicago Bulls",
-   "partner": "atlanta",
+   "partner": "la-clippers",
    "slug": "drew-peterson",
    "team": "chicago",
    "url": "https://hoopsmatic.com/leagues/g-league/player/drew-peterson/"
@@ -446,7 +446,7 @@
    "name": "Hannes Steinbach",
    "nba_player_id": "1643419",
    "nba_team": "Charlotte Hornets",
-   "partner": "atlanta",
+   "partner": "phoenix",
    "slug": "hannes-steinbach",
    "team": "charlotte",
    "url": "https://hoopsmatic.com/leagues/g-league/player/hannes-steinbach/"
@@ -468,7 +468,7 @@
    "name": "Isaac Jones",
    "nba_player_id": "1642403",
    "nba_team": "Detroit Pistons",
-   "partner": "brooklyn",
+   "partner": "orlando",
    "slug": "isaac-jones",
    "team": "detroit",
    "url": "https://hoopsmatic.com/leagues/g-league/player/isaac-jones/"
@@ -512,7 +512,7 @@
    "name": "Jahmai Mashack",
    "nba_player_id": "1642942",
    "nba_team": "Memphis Grizzlies",
-   "partner": "golden-state",
+   "partner": "la-lakers",
    "slug": "jahmai-mashack",
    "team": "memphis",
    "url": "https://hoopsmatic.com/leagues/g-league/player/jahmai-mashack/"
@@ -618,9 +618,9 @@
   },
   {
    "league": "gl",
-   "matched_by": "name + birth date",
+   "matched_by": "nba id",
    "name": "John Ukomadu",
-   "nba_player_id": "john-ukomadu",
+   "nba_player_id": "1642578",
    "nba_team": "Washington Wizards",
    "partner": "atlanta",
    "slug": "john-ukomadu",
@@ -633,7 +633,7 @@
    "name": "Johni Broome",
    "nba_player_id": "1641780",
    "nba_team": "Minnesota Timberwolves",
-   "partner": "golden-state",
+   "partner": "oklahoma-city",
    "slug": "johni-broome",
    "team": "minnesota",
    "url": "https://hoopsmatic.com/leagues/g-league/player/johni-broome/"
@@ -787,7 +787,7 @@
    "name": "Khalifa Diop",
    "nba_player_id": "178770",
    "nba_team": "Cleveland Cavaliers",
-   "partner": "san-antonio",
+   "partner": "brooklyn",
    "slug": "khalifa-diop",
    "team": "cleveland",
    "url": "https://hoopsmatic.com/leagues/g-league/player/khalifa-diop/"
@@ -919,7 +919,7 @@
    "name": "Maliq Brown",
    "nba_player_id": "1643576",
    "nba_team": "San Antonio Spurs",
-   "partner": "sacramento",
+   "partner": "philadelphia",
    "slug": "maliq-brown",
    "team": "san-antonio",
    "url": "https://hoopsmatic.com/leagues/g-league/player/maliq-brown/"
@@ -1073,7 +1073,7 @@
    "name": "Rasheer Fleming",
    "nba_player_id": "1642853",
    "nba_team": "Phoenix Suns",
-   "partner": "new-orleans",
+   "partner": "chicago",
    "slug": "rasheer-fleming",
    "team": "phoenix",
    "url": "https://hoopsmatic.com/leagues/g-league/player/rasheer-fleming/"
@@ -1227,7 +1227,7 @@
    "name": "Yanic Konan Niederhauser",
    "nba_player_id": "1642949",
    "nba_team": "LA Clippers",
-   "partner": "charlotte",
+   "partner": "denver",
    "slug": "yanic-konan-niederhauser",
    "team": "la-clippers",
    "url": "https://hoopsmatic.com/leagues/g-league/player/yanic-konan-niederhauser/"
