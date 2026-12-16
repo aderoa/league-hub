@@ -4,8 +4,8 @@
   "2026-12-16"
  ],
  "euroleague/": [
-  "dd5ad82dbfd08529",
-  "2026-12-15"
+  "cf0232ef659ee8b8",
+  "2026-12-16"
  ],
  "euroleague/nba-watch/": [
   "87b0f87b73a2314d",
@@ -852,8 +852,8 @@
   "2026-12-15"
  ],
  "euroleague/player/nigel-hayes/": [
-  "1615fd126d1d0f06",
-  "2026-12-15"
+  "fe852eb0a72b6461",
+  "2026-12-16"
  ],
  "euroleague/player/nigel-williams-goss/": [
   "39665f7ecaa2a1ff",
@@ -1200,8 +1200,8 @@
   "2026-12-15"
  ],
  "euroleague/real-value/": [
-  "ab8645ab27d91e69",
-  "2026-12-15"
+  "e719349b7a5a5bb3",
+  "2026-12-16"
  ],
  "euroleague/schedule/": [
   "ee592161d7786fba",
@@ -1212,8 +1212,8 @@
   "2026-12-15"
  ],
  "euroleague/team/anadolu-efes/": [
-  "39c724bff334196f",
-  "2026-12-15"
+  "343db0729209411c",
+  "2026-12-16"
  ],
  "euroleague/team/asvel/": [
   "66129342b9194377",
@@ -1252,8 +1252,8 @@
   "2026-12-15"
  ],
  "euroleague/team/maccabi-tel-aviv/": [
-  "a0fc842133b99159",
-  "2026-12-15"
+  "db249791687936c7",
+  "2026-12-16"
  ],
  "euroleague/team/olimpia-milano/": [
   "0b155f8943e8a48d",
@@ -1280,8 +1280,8 @@
   "2026-12-15"
  ],
  "euroleague/team/valencia/": [
-  "7a584c3bfada4589",
-  "2026-12-15"
+  "249bef493ffb93ce",
+  "2026-12-16"
  ],
  "euroleague/team/virtus-bologna/": [
   "6cd6f75196b40476",
@@ -1292,11 +1292,11 @@
   "2026-12-15"
  ],
  "g-league/": [
-  "f1e44161ff369cc3",
+  "990db99accd88090",
   "2026-12-16"
  ],
  "g-league/nba-watch/": [
-  "de7ff356a02a7d13",
+  "8a8b5deeff1f4d5e",
   "2026-12-16"
  ],
  "g-league/player/aaron-nkrumah/": [
@@ -1336,7 +1336,7 @@
   "2026-12-16"
  ],
  "g-league/player/ak-okereke/": [
-  "6ad5ad2f58839bca",
+  "7ac53b9a42ad099a",
   "2026-12-16"
  ],
  "g-league/player/alejandro-rama/": [
@@ -1344,11 +1344,11 @@
   "2026-12-16"
  ],
  "g-league/player/alex-karaban/": [
-  "11fe3bec57132b44",
+  "9f078017686f7d2c",
   "2026-12-16"
  ],
  "g-league/player/alex-toohey/": [
-  "d61f4b5ee1b497dd",
+  "9569fcf2915528fb",
   "2026-12-16"
  ],
  "g-league/player/alondes-williams/": [
@@ -1360,7 +1360,7 @@
   "2026-12-16"
  ],
  "g-league/player/amari-williams/": [
-  "97d71b32280bce1d",
+  "6c8166db82839abb",
   "2026-12-16"
  ],
  "g-league/player/andre-jackson/": [
@@ -1368,7 +1368,7 @@
   "2026-12-16"
  ],
  "g-league/player/andrew-holifield/": [
-  "84372aa94ce67e1d",
+  "fc26c6a6960d6821",
   "2026-12-16"
  ],
  "g-league/player/aniwaniwa-tait-jones/": [
@@ -1436,7 +1436,7 @@
   "2026-12-16"
  ],
  "g-league/player/boopie-miller/": [
-  "270404cd01250ad1",
+  "fdd235a9d90e6d00",
   "2026-12-16"
  ],
  "g-league/player/brandon-muntu/": [
@@ -1460,15 +1460,15 @@
   "2026-12-16"
  ],
  "g-league/player/bryce-harris/": [
-  "caac540939dd4c18",
+  "c1b44216d2095b49",
   "2026-12-16"
  ],
  "g-league/player/bryce-hopkins/": [
-  "d7731bef4ca4667e",
+  "2b650df31bdc8c1e",
   "2026-12-16"
  ],
  "g-league/player/bryson-warren/": [
-  "ae3b7b9edd9e5a96",
+  "c4b3983715995d3e",
   "2026-12-16"
  ],
  "g-league/player/buddy-boeheim/": [
@@ -1504,7 +1504,7 @@
   "2026-12-16"
  ],
  "g-league/player/cam-whitmore/": [
-  "e7bb22e4b75b7583",
+  "43294b255c3fef2e",
   "2026-12-16"
  ],
  "g-league/player/cameron-carr/": [
@@ -1524,7 +1524,7 @@
   "2026-12-16"
  ],
  "g-league/player/cameron-parker/": [
-  "9525392e7250cbbf",
+  "f31b8820ae22d6c3",
   "2026-12-16"
  ],
  "g-league/player/carter-whitt/": [
@@ -1568,7 +1568,7 @@
   "2026-12-16"
  ],
  "g-league/player/chris-mantis/": [
-  "bca68f257dfdad21",
+  "ef1b17c21b4c693f",
   "2026-12-16"
  ],
  "g-league/player/chris-youngblood/": [
@@ -1580,7 +1580,7 @@
   "2026-12-16"
  ],
  "g-league/player/christoph-tilly/": [
-  "b246b651227aa562",
+  "a335ed7abc522832",
   "2026-12-16"
  ],
  "g-league/player/cj-huntley/": [
@@ -1620,7 +1620,7 @@
   "2026-12-16"
  ],
  "g-league/player/dailyn-swain/": [
-  "59756d0b7d50d6a4",
+  "87388a78aff1d35a",
   "2026-12-16"
  ],
  "g-league/player/daimion-collins/": [
@@ -1640,7 +1640,7 @@
   "2026-12-16"
  ],
  "g-league/player/dalano-banton/": [
-  "2577372939c80bb0",
+  "0bd8674734363700",
   "2026-12-16"
  ],
  "g-league/player/dalen-terry/": [
@@ -1660,7 +1660,7 @@
   "2026-12-16"
  ],
  "g-league/player/daniel-rivera/": [
-  "61cff140efdc51c3",
+  "e3fba01c95afcc43",
   "2026-12-16"
  ],
  "g-league/player/darin-green/": [
@@ -1692,7 +1692,7 @@
   "2026-12-16"
  ],
  "g-league/player/dawson-garcia/": [
-  "96b95a6189400a9f",
+  "273d4e7fc805cbf6",
   "2026-12-16"
  ],
  "g-league/player/deandre-williams/": [
@@ -1700,7 +1700,7 @@
   "2026-12-16"
  ],
  "g-league/player/deivon-smith/": [
-  "0278ee8a82d903a8",
+  "fada7d717975cbd1",
   "2026-12-16"
  ],
  "g-league/player/dennis-smith/": [
@@ -1712,7 +1712,7 @@
   "2026-12-16"
  ],
  "g-league/player/devon-higgs/": [
-  "e75d8bb02245561c",
+  "f52ef595e886f6bc",
   "2026-12-16"
  ],
  "g-league/player/dillon-jones/": [
@@ -1728,7 +1728,7 @@
   "2026-12-16"
  ],
  "g-league/player/dion-brown/": [
-  "c85d0cc7e6714ce0",
+  "de42000b23034cdb",
   "2026-12-16"
  ],
  "g-league/player/dj-armstrong/": [
@@ -1812,7 +1812,7 @@
   "2026-12-16"
  ],
  "g-league/player/fletcher-loyer/": [
-  "63ba004465aaadf2",
+  "3a35d95e8e3fc411",
   "2026-12-16"
  ],
  "g-league/player/gabe-levin/": [
@@ -1860,7 +1860,7 @@
   "2026-12-16"
  ],
  "g-league/player/harrison-ingram/": [
-  "ec3cb2d344848f45",
+  "9a9c0d81bb232074",
   "2026-12-16"
  ],
  "g-league/player/hayden-gray/": [
@@ -1892,7 +1892,7 @@
   "2026-12-16"
  ],
  "g-league/player/ibrahima-diallo/": [
-  "7741eb91d4fa4b6c",
+  "daa211b2802bdfd8",
   "2026-12-16"
  ],
  "g-league/player/igor-milicic-jr/": [
@@ -1900,7 +1900,7 @@
   "2026-12-16"
  ],
  "g-league/player/ileri-ayo-faleye/": [
-  "697069ae47e68655",
+  "743d366387a90c7f",
   "2026-12-16"
  ],
  "g-league/player/isaac-jones/": [
@@ -1928,7 +1928,7 @@
   "2026-12-16"
  ],
  "g-league/player/jacksen-moni/": [
-  "da77f9170273aa9f",
+  "9573ea5def84c6e7",
   "2026-12-16"
  ],
  "g-league/player/jaden-akins/": [
@@ -1948,7 +1948,7 @@
   "2026-12-16"
  ],
  "g-league/player/jaelen-house/": [
-  "3913fd1bb102228f",
+  "1d64c1de5f648605",
   "2026-12-16"
  ],
  "g-league/player/jahmai-mashack/": [
@@ -2016,19 +2016,19 @@
   "2026-12-16"
  ],
  "g-league/player/jasper-floyd/": [
-  "38e4c281f2828a3d",
+  "8b0f14b295ac96dc",
   "2026-12-16"
  ],
  "g-league/player/jax-robinson/": [
-  "70331781390113dc",
+  "d41cc251d2e262e7",
   "2026-12-16"
  ],
  "g-league/player/jayden-nunn/": [
-  "8e7818619e1261ab",
+  "4993768cc3bb0193",
   "2026-12-16"
  ],
  "g-league/player/jaylen-martin/": [
-  "0b668f983f942f1e",
+  "91155a78411a226e",
   "2026-12-16"
  ],
  "g-league/player/jaylin-sellers/": [
@@ -2056,7 +2056,7 @@
   "2026-12-16"
  ],
  "g-league/player/jett-howard/": [
-  "7de0620cba6721ec",
+  "596cd48b8a4e9722",
   "2026-12-16"
  ],
  "g-league/player/john-butler/": [
@@ -2096,15 +2096,15 @@
   "2026-12-16"
  ],
  "g-league/player/johnny-oneil/": [
-  "767737f5f6d431be",
+  "344e9cd7b3e1c57c",
   "2026-12-16"
  ],
  "g-league/player/jon-elmore/": [
-  "ccf77704659dfde3",
+  "755f5f7c981a9684",
   "2026-12-16"
  ],
  "g-league/player/jonas-aidoo/": [
-  "6bd1f0d35acad73e",
+  "af732f138d73fc0c",
   "2026-12-16"
  ],
  "g-league/player/jonathan-mogbo/": [
@@ -2140,11 +2140,11 @@
   "2026-12-16"
  ],
  "g-league/player/jorge-diaz-graham/": [
-  "77a2721cad51e37b",
+  "f938af642dce3b73",
   "2026-12-16"
  ],
  "g-league/player/josh-dix/": [
-  "7cb4ff75e91be261",
+  "1b17a4dde19bed70",
   "2026-12-16"
  ],
  "g-league/player/josh-roberts/": [
@@ -2172,11 +2172,11 @@
   "2026-12-16"
  ],
  "g-league/player/julian-reese/": [
-  "e3e3d4e0ad558abc",
+  "44503b2ab6e7909f",
   "2026-12-16"
  ],
  "g-league/player/justin-edwards/": [
-  "9f9fbe4c7bf4316f",
+  "40b4591bc303803e",
   "2026-12-16"
  ],
  "g-league/player/justin-harmon/": [
@@ -2256,7 +2256,7 @@
   "2026-12-16"
  ],
  "g-league/player/keyshawn-bryant/": [
-  "12d6a76c2a8c9022",
+  "3304629c4d91fa58",
   "2026-12-16"
  ],
  "g-league/player/khalifa-diop/": [
@@ -2280,7 +2280,7 @@
   "2026-12-16"
  ],
  "g-league/player/kobe-bufkin/": [
-  "cb31a7de85c4d64a",
+  "dd8ab38b39628993",
   "2026-12-16"
  ],
  "g-league/player/kobe-johnson/": [
@@ -2308,7 +2308,7 @@
   "2026-12-16"
  ],
  "g-league/player/kylor-kelley/": [
-  "045ede1d8c056f95",
+  "02808a62162db03e",
   "2026-12-16"
  ],
  "g-league/player/lacey-james/": [
@@ -2336,7 +2336,7 @@
   "2026-12-16"
  ],
  "g-league/player/lj-cryer/": [
-  "aad28dddb5d3a897",
+  "002002e76c26b3b6",
   "2026-12-16"
  ],
  "g-league/player/logan-johnson/": [
@@ -2376,11 +2376,11 @@
   "2026-12-16"
  ],
  "g-league/player/maliq-brown/": [
-  "515e71f466858cbf",
+  "5d072fe82fcaae47",
   "2026-12-16"
  ],
  "g-league/player/manny-obaseki/": [
-  "c5bbabfc4f5868ec",
+  "8fbd5c2306489a99",
   "2026-12-16"
  ],
  "g-league/player/marcus-bagley/": [
@@ -2388,7 +2388,7 @@
   "2026-12-16"
  ],
  "g-league/player/marcus-garrett/": [
-  "cff4b90dc3326721",
+  "7d56e4190ad1eecf",
   "2026-12-16"
  ],
  "g-league/player/mark-armstrong/": [
@@ -2416,7 +2416,7 @@
   "2026-12-16"
  ],
  "g-league/player/matt-cross/": [
-  "dbfb84cfea87140a",
+  "5b4c2c3371e992b0",
   "2026-12-16"
  ],
  "g-league/player/matthew-murrell/": [
@@ -2452,15 +2452,15 @@
   "2026-12-16"
  ],
  "g-league/player/mj-iraldi/": [
-  "c31f4bea4561a367",
+  "1f3e910b9cd964d0",
   "2026-12-16"
  ],
  "g-league/player/mohamed-wague/": [
-  "8d9bd254f5d7be8c",
+  "dc43e5c5cbac7fdc",
   "2026-12-16"
  ],
  "g-league/player/moussa-cisse/": [
-  "42cb1bf70fecb568",
+  "f0489a948aebcd17",
   "2026-12-16"
  ],
  "g-league/player/myron-amey/": [
@@ -2480,7 +2480,7 @@
   "2026-12-16"
  ],
  "g-league/player/nate-santos/": [
-  "547f7419527266e7",
+  "720c10284f9f46ed",
   "2026-12-16"
  ],
  "g-league/player/nathan-mensah/": [
@@ -2488,11 +2488,11 @@
   "2026-12-16"
  ],
  "g-league/player/nick-boyd/": [
-  "6a5ccbff467e1ff4",
+  "77d1869822a450a1",
   "2026-12-16"
  ],
  "g-league/player/nick-jourdain/": [
-  "412dae1a6b81b6f4",
+  "6dabbc6268583c9b",
   "2026-12-16"
  ],
  "g-league/player/nick-martinelli/": [
@@ -2504,7 +2504,7 @@
   "2026-12-16"
  ],
  "g-league/player/nimari-burnett/": [
-  "a3b96aaf425dfa0f",
+  "f21056113b0b5706",
   "2026-12-16"
  ],
  "g-league/player/noam-yaacov/": [
@@ -2556,11 +2556,11 @@
   "2026-12-16"
  ],
  "g-league/player/peter-suder/": [
-  "bb84bd18efe3f1c6",
+  "3a969d880067b32e",
   "2026-12-16"
  ],
  "g-league/player/phillip-wheeler/": [
-  "9c2e75f516df2030",
+  "dc9569d29df3a219",
   "2026-12-16"
  ],
  "g-league/player/pierre-brooks/": [
@@ -2584,7 +2584,7 @@
   "2026-12-16"
  ],
  "g-league/player/rafael-castro/": [
-  "a89fbffd90d328b8",
+  "ba6e9a5b1452a2b1",
   "2026-12-16"
  ],
  "g-league/player/rashaun-agee/": [
@@ -2600,7 +2600,7 @@
   "2026-12-16"
  ],
  "g-league/player/reece-beekman/": [
-  "748280df81f7a0a9",
+  "b95875df3fad2e06",
   "2026-12-16"
  ],
  "g-league/player/reese-dixon-waters/": [
@@ -2692,7 +2692,7 @@
   "2026-12-16"
  ],
  "g-league/player/steven-crowl/": [
-  "d992ecad66a17e00",
+  "398bcc0f640d4a0f",
   "2026-12-16"
  ],
  "g-league/player/steven-jamerson/": [
@@ -2700,7 +2700,7 @@
   "2026-12-16"
  ],
  "g-league/player/stevie-thompson/": [
-  "18eaba496a4beebe",
+  "ec9473a1dfcdcfc0",
   "2026-12-16"
  ],
  "g-league/player/tae-dozier/": [
@@ -2708,7 +2708,7 @@
   "2026-12-16"
  ],
  "g-league/player/tamar-bates/": [
-  "194e1cacb98b924d",
+  "3f63c4de2748e809",
   "2026-12-16"
  ],
  "g-league/player/tanner-holden/": [
@@ -2720,7 +2720,7 @@
   "2026-12-16"
  ],
  "g-league/player/taylor-funk/": [
-  "4e2478dab44aa74b",
+  "3cd58ae46a5936e4",
   "2026-12-16"
  ],
  "g-league/player/tayton-conerway/": [
@@ -2728,7 +2728,7 @@
   "2026-12-16"
  ],
  "g-league/player/terrell-brown/": [
-  "7aeaa946307a2e32",
+  "3c9b8638c7a44499",
   "2026-12-16"
  ],
  "g-league/player/terrence-hargrove/": [
@@ -2760,7 +2760,7 @@
   "2026-12-16"
  ],
  "g-league/player/tobi-lawal/": [
-  "9f7966dcd8136e14",
+  "c9a90cca026e9559",
   "2026-12-16"
  ],
  "g-league/player/toby-harris/": [
@@ -2776,7 +2776,7 @@
   "2026-12-16"
  ],
  "g-league/player/tony-carr/": [
-  "a74174a4372cc65e",
+  "a4c50d5e911f5ee1",
   "2026-12-16"
  ],
  "g-league/player/tre-carroll/": [
@@ -2836,7 +2836,7 @@
   "2026-12-16"
  ],
  "g-league/player/tyler-nickel/": [
-  "8c3ee1c382575545",
+  "c06ea30954b5101d",
   "2026-12-16"
  ],
  "g-league/player/tyler-smith/": [
@@ -2844,7 +2844,7 @@
   "2026-12-16"
  ],
  "g-league/player/tyon-grant-foster/": [
-  "c4b144cb66f6a0ef",
+  "9aa66235076a1cb8",
   "2026-12-16"
  ],
  "g-league/player/tyreke-key/": [
@@ -2860,7 +2860,7 @@
   "2026-12-16"
  ],
  "g-league/player/ugonna-onyenso/": [
-  "864dd9a756c4405f",
+  "c96ede150d25b563",
   "2026-12-16"
  ],
  "g-league/player/viktor-lakhin/": [
@@ -2916,7 +2916,7 @@
   "2026-12-16"
  ],
  "g-league/player/zhaire-smith/": [
-  "4db5406e4bd47280",
+  "29faf2edc1721fec",
   "2026-12-16"
  ],
  "g-league/player/zhuric-phelps/": [
@@ -2924,11 +2924,11 @@
   "2026-12-16"
  ],
  "g-league/players/": [
-  "8a7f393baf92064f",
+  "e167e9a230bded50",
   "2026-12-16"
  ],
  "g-league/real-value/": [
-  "cf00380910c21de6",
+  "f5207d437ac03a58",
   "2026-12-16"
  ],
  "g-league/schedule/": [
@@ -2968,7 +2968,7 @@
   "2026-12-16"
  ],
  "g-league/team/grand-rapids-gold/": [
-  "f62d507d6c316754",
+  "ab56733b5e118034",
   "2026-12-16"
  ],
  "g-league/team/greensboro-swarm/": [
@@ -3004,7 +3004,7 @@
   "2026-12-16"
  ],
  "g-league/team/oklahoma-city-blue/": [
-  "bc659416b6ec1afe",
+  "ac922c5bd52f7c78",
   "2026-12-16"
  ],
  "g-league/team/osceola-magic/": [
@@ -3024,7 +3024,7 @@
   "2026-12-16"
  ],
  "g-league/team/salt-lake-city-stars/": [
-  "a5911e27d97fd14e",
+  "0ee95ed35ed1e882",
   "2026-12-16"
  ],
  "g-league/team/san-diego-clippers/": [
@@ -3032,7 +3032,7 @@
   "2026-12-16"
  ],
  "g-league/team/santa-cruz-warriors/": [
-  "1aafc097a8a9430c",
+  "3a67ff7b524b38a0",
   "2026-12-16"
  ],
  "g-league/team/sioux-falls-skyforce/": [
@@ -3044,7 +3044,7 @@
   "2026-12-16"
  ],
  "g-league/team/texas-legends/": [
-  "aa9be544b2b619c3",
+  "83cc328eabb56694",
   "2026-12-16"
  ],
  "g-league/team/valley-suns/": [
@@ -3060,7 +3060,7 @@
   "2026-12-16"
  ],
  "g-league/team/wisconsin-herd/": [
-  "7a9e51356e9f4fc7",
+  "8e6a23e62f2ac813",
   "2026-12-16"
  ]
 }
