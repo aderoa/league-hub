@@ -28,7 +28,7 @@
    "name": "Alex Morales",
    "nba_player_id": "1631457",
    "nba_team": "Orlando Magic",
-   "partner": "boston",
+   "partner": "cleveland",
    "slug": "alex-morales",
    "team": "orlando",
    "url": "https://hoopsmatic.com/leagues/g-league/player/alex-morales/"
@@ -39,7 +39,7 @@
    "name": "Amari Williams",
    "nba_player_id": "1642873",
    "nba_team": "Boston Celtics",
-   "partner": "utah",
+   "partner": "charlotte",
    "slug": "amari-williams",
    "team": "boston",
    "url": "https://hoopsmatic.com/leagues/g-league/player/amari-williams/"
@@ -72,7 +72,7 @@
    "name": "Ben Saraf",
    "nba_player_id": "1642879",
    "nba_team": "Brooklyn Nets",
-   "partner": "cleveland",
+   "partner": "charlotte",
    "slug": "ben-saraf",
    "team": "brooklyn",
    "url": "https://hoopsmatic.com/leagues/g-league/player/ben-saraf/"
@@ -182,7 +182,7 @@
    "name": "Cam Whitmore",
    "nba_player_id": "1641715",
    "nba_team": "Denver Nuggets",
-   "partner": "portland",
+   "partner": "washington",
    "slug": "cam-whitmore",
    "team": "denver",
    "url": "https://hoopsmatic.com/leagues/g-league/player/cam-whitmore/"
@@ -193,7 +193,7 @@
    "name": "Cameron Carr",
    "nba_player_id": "1643418",
    "nba_team": "Los Angeles Lakers",
-   "partner": "chicago",
+   "partner": "la-clippers",
    "slug": "cameron-carr",
    "team": "la-lakers",
    "url": "https://hoopsmatic.com/leagues/g-league/player/cameron-carr/"
@@ -237,7 +237,7 @@
    "name": "Chris Cenac Jr.",
    "nba_player_id": "1643416",
    "nba_team": "Boston Celtics",
-   "partner": "charlotte",
+   "partner": "chicago",
    "slug": "chris-cenac-jr",
    "team": "boston",
    "url": "https://hoopsmatic.com/leagues/g-league/player/chris-cenac-jr/"
@@ -314,7 +314,7 @@
    "name": "DaRon Holmes",
    "nba_player_id": "1641747",
    "nba_team": "Denver Nuggets",
-   "partner": "new-orleans",
+   "partner": "washington",
    "slug": "daron-holmes",
    "team": "denver",
    "url": "https://hoopsmatic.com/leagues/g-league/player/daron-holmes/"
@@ -325,7 +325,7 @@
    "name": "David Jones",
    "nba_player_id": "1642357",
    "nba_team": "San Antonio Spurs",
-   "partner": "philadelphia",
+   "partner": "sacramento",
    "slug": "david-jones",
    "team": "san-antonio",
    "url": "https://hoopsmatic.com/leagues/g-league/player/david-jones/"
@@ -336,7 +336,7 @@
    "name": "Devin Carter",
    "nba_player_id": "1642269",
    "nba_team": "Boston Celtics",
-   "partner": "orlando",
+   "partner": "indiana",
    "slug": "devin-carter",
    "team": "boston",
    "url": "https://hoopsmatic.com/leagues/g-league/player/devin-carter/"
@@ -468,7 +468,7 @@
    "name": "Isaac Jones",
    "nba_player_id": "1642403",
    "nba_team": "Detroit Pistons",
-   "partner": "orlando",
+   "partner": "brooklyn",
    "slug": "isaac-jones",
    "team": "detroit",
    "url": "https://hoopsmatic.com/leagues/g-league/player/isaac-jones/"
@@ -754,7 +754,7 @@
    "name": "Kasparas Jakucionis",
    "nba_player_id": "1642857",
    "nba_team": "Milwaukee Bucks",
-   "partner": "golden-state",
+   "partner": "memphis",
    "slug": "kasparas-jakucionis",
    "team": "milwaukee",
    "url": "https://hoopsmatic.com/leagues/g-league/player/kasparas-jakucionis/"
@@ -776,7 +776,7 @@
    "name": "Kevin McCullar",
    "nba_player_id": "1641755",
    "nba_team": "Toronto Raptors",
-   "partner": "atlanta",
+   "partner": "sacramento",
    "slug": "kevin-mccullar",
    "team": "toronto",
    "url": "https://hoopsmatic.com/leagues/g-league/player/kevin-mccullar/"
@@ -787,7 +787,7 @@
    "name": "Khalifa Diop",
    "nba_player_id": "178770",
    "nba_team": "Cleveland Cavaliers",
-   "partner": "dallas",
+   "partner": "san-antonio",
    "slug": "khalifa-diop",
    "team": "cleveland",
    "url": "https://hoopsmatic.com/leagues/g-league/player/khalifa-diop/"
@@ -809,7 +809,7 @@
    "name": "Kobe Brown",
    "nba_player_id": "1641738",
    "nba_team": "Indiana Pacers",
-   "partner": "la-lakers",
+   "partner": "denver",
    "slug": "kobe-brown",
    "team": "indiana",
    "url": "https://hoopsmatic.com/leagues/g-league/player/kobe-brown/"
@@ -820,7 +820,7 @@
    "name": "Kobe Bufkin",
    "nba_player_id": "1641723",
    "nba_team": "Utah Jazz",
-   "partner": "atlanta",
+   "partner": "denver",
    "slug": "kobe-bufkin",
    "team": "utah",
    "url": "https://hoopsmatic.com/leagues/g-league/player/kobe-bufkin/"
@@ -864,7 +864,7 @@
    "name": "Liam McNeeley",
    "nba_player_id": "1642862",
    "nba_team": "Charlotte Hornets",
-   "partner": "la-clippers",
+   "partner": "la-lakers",
    "slug": "liam-mcneeley",
    "team": "charlotte",
    "url": "https://hoopsmatic.com/leagues/g-league/player/liam-mcneeley/"
@@ -875,7 +875,7 @@
    "name": "LJ Cryer",
    "nba_player_id": "1643018",
    "nba_team": "Golden State Warriors",
-   "partner": "new-orleans",
+   "partner": "denver",
    "slug": "lj-cryer",
    "team": "golden-state",
    "url": "https://hoopsmatic.com/leagues/g-league/player/lj-cryer/"
@@ -886,7 +886,7 @@
    "name": "Malachi Smith",
    "nba_player_id": "1641869",
    "nba_team": "Toronto Raptors",
-   "partner": "denver",
+   "partner": "indiana",
    "slug": "malachi-smith",
    "team": "toronto",
    "url": "https://hoopsmatic.com/leagues/g-league/player/malachi-smith/"
@@ -963,7 +963,7 @@
    "name": "Moussa Cisse",
    "nba_player_id": "1630619",
    "nba_team": "Dallas Mavericks",
-   "partner": "new-orleans",
+   "partner": "brooklyn",
    "slug": "moussa-cisse",
    "team": "dallas",
    "url": "https://hoopsmatic.com/leagues/g-league/player/moussa-cisse/"
@@ -1018,7 +1018,7 @@
    "name": "Norchad Omier",
    "nba_player_id": "1641807",
    "nba_team": "Cleveland Cavaliers",
-   "partner": "portland",
+   "partner": "indiana",
    "slug": "norchad-omier",
    "team": "cleveland",
    "url": "https://hoopsmatic.com/leagues/g-league/player/norchad-omier/"
@@ -1084,7 +1084,7 @@
    "name": "Rayan Rupert",
    "nba_player_id": "1641712",
    "nba_team": "Philadelphia 76ers",
-   "partner": "indiana",
+   "partner": "la-lakers",
    "slug": "rayan-rupert",
    "team": "philadelphia",
    "url": "https://hoopsmatic.com/leagues/g-league/player/rayan-rupert/"
@@ -1106,7 +1106,7 @@
    "name": "Rocco Zikarsky",
    "nba_player_id": "1642911",
    "nba_team": "Minnesota Timberwolves",
-   "partner": "brooklyn",
+   "partner": "milwaukee",
    "slug": "rocco-zikarsky",
    "team": "minnesota",
    "url": "https://hoopsmatic.com/leagues/g-league/player/rocco-zikarsky/"
@@ -1161,7 +1161,7 @@
    "name": "Tobi Lawal",
    "nba_player_id": "1643588",
    "nba_team": "Dallas Mavericks",
-   "partner": "golden-state",
+   "partner": "orlando",
    "slug": "tobi-lawal",
    "team": "dallas",
    "url": "https://hoopsmatic.com/leagues/g-league/player/tobi-lawal/"
