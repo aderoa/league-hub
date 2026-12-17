@@ -322,17 +322,6 @@
   {
    "league": "gl",
    "matched_by": "nba id",
-   "name": "David Jones",
-   "nba_player_id": "1642357",
-   "nba_team": "San Antonio Spurs",
-   "partner": "sacramento",
-   "slug": "david-jones",
-   "team": "san-antonio",
-   "url": "https://hoopsmatic.com/leagues/g-league/player/david-jones/"
-  },
-  {
-   "league": "gl",
-   "matched_by": "nba id",
    "name": "Devin Carter",
    "nba_player_id": "1642269",
    "nba_team": "Boston Celtics",
