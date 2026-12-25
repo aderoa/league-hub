@@ -1,0 +1,166 @@
+# HoopsMatic Leagues: deploys Alberto's files (untouched) plus the /leagues/ section.
+#
+# - main            Alberto's data (index.html, hub-data.json, README.md). Never written here.
+# - hoopsmatic      our code + saved data (build script, templates, data/sources, lastmod hashes,
+#                   Real Value snapshots). The only branch this workflow commits to.
+#
+# If the hoopsmatic branch does not exist, the site is main's files exactly as they are.
+name: hoopsmatic-leagues
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      fetch:
+        description: "Also refresh outside HoopsMatic data (normally once a day)"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "23 6 * * *" # daily, after 06:00 UTC: refresh outside data, then build
+
+permissions:
+  contents: read
+
+jobs:
+  # Daily: fetch outside HoopsMatic data, reduce it, commit data/sources/ on hoopsmatic when it changed.
+  # Own concurrency group, never cancelled: Alberto pushes every 15-30 min and must not kill it.
+  fetch:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.fetch)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    concurrency:
+      group: hoopsmatic-sources
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - name: Check out main (data)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: main
+          persist-credentials: false
+
+      - name: Does the hoopsmatic branch exist?
+        id: hm
+        run: |
+          if git ls-remote --exit-code --heads "https://github.com/${GITHUB_REPOSITORY}.git" hoopsmatic >/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "No hoopsmatic branch yet: nothing to fetch."
+          fi
+
+      - name: Check out hoopsmatic (code)
+        if: steps.hm.outputs.exists == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: hoopsmatic
+          path: hm
+
+      - name: Fetch outside data (keeps yesterday's copy on failure)
+        if: steps.hm.outputs.exists == 'true'
+        run: python3 hm/scripts/fetch_sources.py --hub main/hub-data.json --out hm/data/sources
+
+      - name: Commit data/sources if it changed
+        if: steps.hm.outputs.exists == 'true'
+        working-directory: hm
+        run: |
+          git add data/sources
+          if git diff --cached --quiet; then echo "Sources unchanged."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Sources $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin hoopsmatic && git push -q origin HEAD:hoopsmatic && exit 0
+            sleep $((i * 5))
+          done
+          echo "::error::Could not push data/sources" && exit 1
+
+  build:
+    needs: fetch
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    concurrency:
+      group: hoopsmatic-leagues
+      cancel-in-progress: true
+    permissions:
+      contents: write
+    steps:
+      - name: Check out main (Alberto's data)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: main
+          persist-credentials: false
+
+      - name: Does the hoopsmatic branch exist?
+        id: hm
+        run: |
+          if git ls-remote --exit-code --heads "https://github.com/${GITHUB_REPOSITORY}.git" hoopsmatic >/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out hoopsmatic (code)
+        if: steps.hm.outputs.exists == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: hoopsmatic
+          path: hm
+
+      - name: Build /leagues/
+        if: steps.hm.outputs.exists == 'true'
+        run: python3 hm/scripts/build_site.py --main main --hm hm --out _site
+
+      - name: Put main's files at the root, exactly as they are
+        run: |
+          mkdir -p _site
+          cd main
+          git ls-files -z | grep -zv '^\.github/' | xargs -0 cp --parents -t ../_site
+          # prove it: every root file byte-identical to main
+          git ls-files -z | grep -zv '^\.github/' | while IFS= read -r -d '' f; do cmp -s "$f" "../_site/$f" || { echo "::error::$f differs"; exit 1; }; done
+          echo "Root files identical to main $(git rev-parse --short HEAD)."
+
+      - name: Commit lastmod hashes / Real Value snapshot if they changed
+        if: steps.hm.outputs.exists == 'true'
+        working-directory: hm
+        run: |
+          git add data/sitemap_lastmod.json data/rv-snapshots data/slugs.json data/trade-him-candidates.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Nothing to commit."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Build state $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin hoopsmatic && git push -q origin HEAD:hoopsmatic && exit 0
+            sleep $((i * 5))
+          done
+          echo "::error::Could not push build state" && exit 1
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  # Separate job, as in GitHub's own Pages setup: deploy-pages cannot see an artifact
+  # uploaded earlier in the same job.
+  deploy:
+    needs: build
+    # build's own dependency (fetch) is skipped on pushes; run whenever build succeeded
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    concurrency:
+      group: hoopsmatic-leagues-deploy
+      cancel-in-progress: true
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
