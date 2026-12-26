@@ -33,7 +33,10 @@ leagues  [EuroLeague, G League], each:
           n3, t: [min, pts, reb, oreb, ast, stl, blk, tov, pf, fgm, fga,
           ftm, fta, fg3m, fg3a] (totals), gr (Global Rating), rv (Real Value,
           dollars), rvc (the games the Real Value counts), iv (International
-          Real Value: what a FIBA club would pay, gross, dollars)}
+          Real Value: what a FIBA club would pay, gross, dollars),
+          nba_exp (NBA seasons: those on record, or for a player on an NBA
+          contract now an estimate from his age; null with no Real Value),
+          nba_seasons (NBA seasons on record)}
   teams   {team: {flag, players: [same shape as rank, for that team]}}
 ```
 
