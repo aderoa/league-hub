@@ -171,7 +171,12 @@ class Player:
     def nba_seasons(self):
         """How many NBA seasons he has, or None if we do not know."""
         r = self.rank or {}
-        return r["nba_exp"] if r.get("nba_exp") is not None else NBA_EXP.get(str(r.get("id")))
+        n = r.get("nba_seasons")   # Alberto's "nba_exp" is an age estimate for some players: not this
+        if n is None:
+            n = NBA_EXP.get(str(r.get("id")))
+        if n and self.age and n > self.age - 18:
+            return None            # more seasons than his age allows: a father's record
+        return n
 
     @property
     def nba_exp(self):

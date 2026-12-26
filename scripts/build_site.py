@@ -324,7 +324,7 @@ def standings_table(ctx, L, group, limit=None, tid="st", compact=False, bar=Fals
 def leaders_table(ctx, L, n=10):
     ps = rank_list(L, "gr")[:n]
     rows = "".join(f'<li><span class="ln-r">{i}</span><span class="ln-n">{ctx.player(L.key, p.key, flag=True)}'
-                   f'<small>{ctx.team(L.key, p.team, flag=False)}</small></span><b>{p.gr:.2f}</b></li>'
+                   f'<small>{ctx.team(L.key, p.team)}</small></span><b>{p.gr:.2f}</b></li>'
                    for i, p in enumerate(ps, 1))
     return f'<ol class="ldr">{rows}</ol>'
 
@@ -492,14 +492,14 @@ def season_tiles(ctx, L):
     if g.gr is not None:
         out.append(f'<article class="stile">{R.face_img(g.ext.get("headshot"), 52)}<div class="st-b"><b>{g.gr:.2f}</b><span class="st-l">Global Rating</span>'
                    f'<span class="st-n">{ctx.player(L.key, g.key)}</span>'
-                   f'<span class="st-t">{ctx.team(L.key, g.team, flag=False, dual=True)}</span></div></article>')
+                   f'<span class="st-t">{ctx.team(L.key, g.team, dual=True)}</span></div></article>')
     for lab, idx in (("Points", 1), ("Rebounds", 2), ("Assists", 4), ("3-pointers made", 13)):
         p = max(ps, key=lambda x: (x.rank["t"][idx] / x.rank["gp"], x.gr or 0))
         v = p.rank["t"][idx] / p.rank["gp"]
         face = R.face_img(p.ext.get("headshot"), 52)
         out.append(f'<article class="stile">{face}<div class="st-b"><b>{v:.1f}</b><span class="st-l">{lab} per game</span>'
                    f'<span class="st-n">{ctx.player(L.key, p.key)}</span>'
-                   f'<span class="st-t">{ctx.team(L.key, p.team, flag=False, dual=True)}</span></div></article>')
+                   f'<span class="st-t">{ctx.team(L.key, p.team, dual=True)}</span></div></article>')
     return R.block(f"Season leaders <small>min. {mg} games</small>", '<div class="stiles">' + "".join(out) + "</div>")
 
 
@@ -563,7 +563,7 @@ def watch_teaser(ctx, L, site):
         face = R.face_img(p.ext.get("headshot"), 36) or f'<span class="nof">{ctx.flag(p.flag)}</span>'
         cls = ""
         sub = f"GR {(p.gr or 0):.2f}" if kind == "free" else f"{int(p.age or 0)} years old · GR {(p.gr or 0):.2f}"
-        rows.append(f'<li>{face}<span class="wt-n">{ctx.player(L.key, p.key)}<small>{ctx.team(L.key, p.team, flag=False, dual=True)} · {esc(sub)}</small></span>'
+        rows.append(f'<li>{face}<span class="wt-n">{ctx.player(L.key, p.key)}<small>{ctx.team(L.key, p.team, dual=True)} · {esc(sub)}</small></span>'
                     f'<span class="wt-v{cls}">{R.money_short(p.rv)}</span></li>')
     return R.block(f"NBA watch: {esc(title[0].lower() + title[1:])}",
                    f'<ul class="wtl">{"".join(rows)}</ul>'
@@ -749,7 +749,7 @@ def page_players(site, L):
             continue
         rows.append(
             f'<tr data-k="{len(data) - 1}" data-age="{p.age or 0:.1f}" data-pos="{esc(p.pos or "")}" data-nat="{esc(p.nat or "")}">'
-            f'<td class="rk">{rk}</td><th scope="row" class="l">{ctx.player(L.key, p.key, flag=True)}<small>{ctx.team(L.key, p.team, flag=False)}</small></th>'
+            f'<td class="rk">{rk}</td><th scope="row" class="l">{ctx.player(L.key, p.key, flag=True)}<small>{ctx.team(L.key, p.team)}</small></th>'
             f'<td class="ca{grl}">{(p.gr or 0):.2f}</td><td class="cb">{p.gp}</td>{"".join(cells)}</tr>')
     nats = sorted({p.nat for p in ps if p.nat})
     poss = [x for x in ("PG", "SG", "SF", "PF", "C") if any(p.pos == x for p in ps)]
@@ -795,7 +795,7 @@ def page_real_value(site, L):
     best = {"rv": max((p.rv or 0 for p in ps), default=0), "iv": max((p.iv or 0 for p in ps), default=0)}
     rows = []
     for i, p in enumerate(ps, 1):
-        rows.append(f'<tr><td class="n">{i}</td><th scope="row" class="l">{ctx.player(L.key, p.key, flag=True)}<small>{esc(p.team)}</small></th>'
+        rows.append(f'<tr><td class="n">{i}</td><th scope="row" class="l">{ctx.player(L.key, p.key, flag=True)}<small>{ctx.team(L.key, p.team)}</small></th>'
                     f'<td class="ca{" top" if p.iv == best["iv"] else ""}" data-value="{p.iv or 0}">{R.money(p.iv)}</td>'
                     f'<td class="ca{" top" if p.rv == best["rv"] else ""}" data-value="{p.rv or 0}">{R.money(p.rv)}</td>'
                     f'<td class="cb" data-value="{p.gr or 0}">{(p.gr or 0):.2f}</td><td class="cb" data-value="{p.age or 0}">{int(p.age or 0)}</td>'
@@ -918,7 +918,7 @@ def watch_table(ctx, L, kind, ps, tid, limit=15):
             cells.append(f'<td class="c{st}{cls}{wrap}">{v}</td>')
         hid = " hidden" if i > limit else ""
         rows.append(f'<tr{hid}><td class="rk">{i}</td><th scope="row" class="l">{ctx.player(L.key, p.key, flag=True)}'
-                    f'<small>{ctx.team(L.key, p.team, flag=False)}</small></th>{"".join(cells)}</tr>')
+                    f'<small>{ctx.team(L.key, p.team)}</small></th>{"".join(cells)}</tr>')
     if not rows:
         return ""
     # a wrapping text column (team list, call-up) is left-aligned: its header too

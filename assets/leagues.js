@@ -133,7 +133,14 @@
         th.appendChild(img);
       }
       th.appendChild(link(x[0], String(x[1])));
-      var sm = el('small'); sm.appendChild(link(x[4], String(x[3]))); th.appendChild(sm);
+      var sm = el('small'), logo = el('img'), club = /team\/([a-z0-9-]+)\/?$/.exec(String(x[4]));
+      if (club) {   // the club's logo, as in the rows above; taken out if it does not load
+        logo.className = 'lo'; logo.alt = ''; logo.width = logo.height = 22; logo.loading = 'lazy';
+        logo.onerror = function () { this.remove(); };
+        logo.src = 'https://hoopsmatic.com/market-value/logos/' + club[1] + '.webp';
+        sm.appendChild(logo);
+      }
+      sm.appendChild(link(x[4], String(x[3]))); th.appendChild(sm);
       tr.appendChild(th);
       var v = [(+x[5]).toFixed(2), String(x[6])];
       for (var i = 10; i < 22; i++) v.push((+x[i]).toFixed(1));

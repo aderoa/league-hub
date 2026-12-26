@@ -629,3 +629,4 @@ table.std tr.zl th{font-size:.72rem;letter-spacing:0;text-transform:none;padding
   .secbar input::-webkit-search-cancel-button{margin-left:0}
 }
 @media(max-width:345px){.secbar .tabs:not(:empty)+.gs{min-width:70px}.secbar .brand:has(+nav.tabs){display:none}}
+small .lo,.st-t .lo{width:16px;height:16px;margin-right:.3rem;vertical-align:-.2em}
