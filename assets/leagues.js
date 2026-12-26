@@ -229,6 +229,10 @@
     });
   });
 
+  /* phones: the section's pages open in place, under the bar */
+  var mb = document.querySelector('.mb'), more = document.getElementById('more');
+  if (mb) mb.addEventListener('click', function () { more.hidden = !more.hidden; mb.setAttribute('aria-expanded', !more.hidden); });
+
   /* search: inline results under the box (no overlay) */
   var indexes = {};
   function loadIndex(scope) {
@@ -241,7 +245,7 @@
   }
   function norm(s) { return String(s).normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
   document.querySelectorAll('form.gs').forEach(function (f) {
-    var input = f.querySelector('input'), ul = f.querySelector('.gs-res'), scope = f.getAttribute('data-scope');
+    var input = f.querySelector('input'), box = document.getElementById('hits'), ul = box.querySelector('ul'), scope = f.getAttribute('data-scope');
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var a = ul.querySelector('a');
@@ -250,7 +254,7 @@
     input.addEventListener('focus', function () { loadIndex(scope); }, { once: true });
     input.addEventListener('input', function () {
       var q = norm(input.value.trim());
-      if (q.length < 2) { ul.hidden = true; ul.textContent = ''; return; }
+      if (q.length < 2) { box.hidden = true; ul.textContent = ''; return; }
       loadIndex(scope).then(function (items) {
         var hits = items.filter(function (x) { return x[3].indexOf(q) >= 0; })
           .sort(function (a, b) { return (a[3].indexOf(q) === 0 ? 0 : 1) - (b[3].indexOf(q) === 0 ? 0 : 1); }).slice(0, 8);
@@ -266,12 +270,12 @@
         });
         if (!hits.length) {
           var li = document.createElement('li');
-          li.className = 'note';
-          li.style.padding = '.6rem .8rem';
+          li.className = 'none';
           li.textContent = 'No player or team matches "' + input.value.trim() + '".';
           ul.appendChild(li);
         }
-        ul.hidden = false;
+        if (norm(input.value.trim()) !== q) return;  // a newer search has started
+        box.hidden = false;
       });
     });
   });
