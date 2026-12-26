@@ -16,6 +16,7 @@ NBA_DEAL = {"GUARANTEED", "TWO-WAY", "PARTIAL G", "10-DAY", "NOT G"}
 
 # box row indexes (README)
 NAME, MIN, PTS, REB, OREB, AST, STL, BLK, TOV, PF, FGM, FGA, TPM, TPA, FTM, FTA, FLAG, NAT, GR = range(19)
+NBA_EXP = {}   # NBA seasons per player id, from data/sources/nba_exp.json (filled by Sources)
 
 
 def game_gr(r):
@@ -46,6 +47,7 @@ class Sources:
         self.manifest = g("manifest")
         self.bio = g("bio")
         self.nbaschedule = g("nbaschedule")
+        NBA_EXP.update((g("nba_exp").get("players") or {}))
         # indexes
         self.cm_by_norm = defaultdict(list)
         for p in self.careermap.get("players", []):
@@ -147,12 +149,9 @@ class Player:
         return (self.rank or {}).get("iv")
 
     @property
-    def rvd(self):
-        return (self.rank or {}).get("rvd")
-
-    @property
-    def ivd(self):
-        return (self.rank or {}).get("ivd")
+    def counted(self):
+        """The games his values count: {"window": [from, to], "comps": [[competition, games, min, pts, reb, ast, rating], ...]}."""
+        return (self.rank or {}).get("rvc")
 
     @property
     def draft(self):
@@ -169,9 +168,18 @@ class Player:
         return year - 22 <= int(str(self.birth)[:4]) <= year - 19
 
     @property
+    def nba_seasons(self):
+        """How many NBA seasons he has, or None if we do not know."""
+        r = self.rank or {}
+        return r["nba_exp"] if r.get("nba_exp") is not None else NBA_EXP.get(str(r.get("id")))
+
+    @property
     def nba_exp(self):
-        d = self.rvd or {}
-        return d.get("nba_exp") or 0
+        return self.nba_seasons or 0
+
+    @property
+    def nba_exp_text(self):
+        return "–" if self.nba_seasons is None else str(self.nba_seasons)
 
     def totals(self):
         """[min, pts, reb, oreb, ast, stl, blk, tov, pf, fgm, fga, tpm, tpa, ftm, fta] over his games."""

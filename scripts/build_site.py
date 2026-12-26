@@ -831,7 +831,7 @@ def page_real_value(site, L):
                     f'<td class="ca{" top" if p.iv == best["iv"] else ""}" data-value="{p.iv or 0}">{R.money(p.iv)}</td>'
                     f'<td class="ca{" top" if p.rv == best["rv"] else ""}" data-value="{p.rv or 0}">{R.money(p.rv)}</td>'
                     f'<td class="cb" data-value="{p.gr or 0}">{(p.gr or 0):.2f}</td><td class="cb" data-value="{p.age or 0}">{int(p.age or 0)}</td>'
-                    f'<td class="cb">{esc(p.pos or "")}</td><td class="cb" data-value="{p.nba_exp}">{p.nba_exp}</td></tr>')
+                    f'<td class="cb">{esc(p.pos or "")}</td><td class="cb" data-value="{p.nba_exp}">{p.nba_exp_text}</td></tr>')
     if L.key == "gl":  # NBA Real Value first in the G League
         heads = ['<th scope="col" class="n">#</th><th scope="col" class="l">Player</th>',
                  '<th scope="col" class="ca" data-type="number">FIBA value</th><th scope="col" class="ca" data-type="number">NBA value</th>']
@@ -928,7 +928,7 @@ def watch_table(ctx, L, kind, ps, tid, limit=15):
             gl = p.ext.get("gleague") or {}
             cu = gl.get("cu") or []
             last = f"{R.ddate(cu[0][0], year=True)} · {R.short_team(cu[0][2])}" if cu else ""
-            vals = [gr, str(p.nba_exp or 0), esc(last)]
+            vals = [gr, p.nba_exp_text, esc(last)]
         elif kind == "deal":
             c = p.ext.get("contract") or {}
             nt = nba_team_of(p)
@@ -943,7 +943,7 @@ def watch_table(ctx, L, kind, ps, tid, limit=15):
             vals = [str(int(p.age or 0)), gr, R.money(p.iv), R.money(p.rv)]
         else:
             teams = former_nba_teams(p)
-            vals = [gr, str(len(teams)) if teams else "–", esc(", ".join(teams)), str(p.nba_exp or 0)]
+            vals = [gr, str(len(teams)) if teams else "–", esc(", ".join(teams)), p.nba_exp_text]
         for (lab, st), v in zip(heads, vals):
             v, cls = (v if isinstance(v, tuple) else (v, ""))
             wrap = " w" if lab in ("NBA teams", "Last call-up") else ""
@@ -1291,27 +1291,22 @@ def calc_details(p):
 
     Words only: league factors, ratings, multipliers and the steps in between stay private.
     """
-    d = p.rvd
-    if not d and p.iv is None:
+    d = p.counted
+    if not d or not d.get("comps"):
         return ""
-    out = []
-    if d and d.get("comps"):
-        rows = "".join(f'<tr><th scope="row" class="l">{esc(c[0])}</th><td>{c[1]}</td></tr>' for c in d["comps"])
-        out.append(f'<table class="st mini"><thead><tr><th scope="col" class="l">Competition</th><th scope="col">GP</th>'
-                   f'</tr></thead><tbody>{rows}</tbody></table>')
-    sents = []
-    if d:
-        sents.append(f"His games from {R.ddate(d['window'][0], year=True)} to {R.ddate(d['window'][1], year=True)} count, "
-                     "adjusted for the level of each competition, how much he has played and his age.")
-        if d.get("page") is not None:
-            sents.append("His NBA games set the NBA value, and games elsewhere can only add to it.")
-        elif d.get("slot") is not None:
-            sents.append("The NBA value also weighs where he is projected to be drafted.")
-        else:
-            sents.append("The NBA value is what NBA teams pay for that production.")
-    if p.ivd and p.iv is not None:
+    rows = "".join(f'<tr><th scope="row" class="l">{esc(c[0])}</th><td>{int(c[1])}</td>'
+                   + "".join(f"<td>{v:.1f}</td>" for v in c[2:6]) + "</tr>" for c in d["comps"])
+    out = ['<table class="st mini"><thead><tr><th scope="col" class="l">Competition</th>'
+           + "".join(f'<th scope="col">{h}</th>' for h in ("GP", "MIN", "PTS", "REB", "AST"))
+           + f"</tr></thead><tbody>{rows}</tbody></table>"]
+    sents = [f"His games from {R.ddate(d['window'][0], year=True)} to {R.ddate(d['window'][1], year=True)} count, "
+             "adjusted for the level of each competition, how much he has played and his age."]
+    if p.rv is not None:
+        sents.append("The NBA value also weighs where he is projected to be drafted." if p.draft
+                     else "The NBA value is what NBA teams pay for that production.")
+    if p.iv is not None:
         sents.append("The FIBA value prices the same play for a FIBA club, in the role he would have there.")
-    out.append("".join(f"<p>{esc(x)}</p>" for x in sents[:3]))
+    out.append("".join(f"<p>{esc(x)}</p>" for x in sents))
     return f'<details class="calc"><summary>How it\'s calculated</summary>{"".join(out)}</details>'
 
 
