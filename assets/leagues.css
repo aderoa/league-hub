@@ -2,10 +2,9 @@
    Original work. Unauthorized copying, reproduction, redistribution or
    derivative use of this code, its text, or its design is prohibited.
    build-id: hm-leagues-2026-12 */
-/* Tokens and components follow Head to Head (src/styles.css) and Shot Charts (css/main.css):
-   #f5f5f7 page, #fff surface, #f0f0f2 header row, #d1d1d6 border, #1d1d1f text, #6e6e73 secondary,
-   DM Sans + JetBrains Mono, 12px boxes, table.lb headers, tinted leader cells, green/red diffs,
-   Shot Charts' "Last night" lead. Links are the text color, underlined on hover. Mobile first. */
+/* The look is Market Value's (hoopsmatic-market-value, mv.css), set in the last block of this file:
+   the section bar, big titles, ruled headings with their box joined on, figures in a strip.
+   Links are the text color, underlined on hover. Mobile first. */
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/dm-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/dm-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 600;font-display:swap;src:url(fonts/jetbrains-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -13,7 +12,7 @@
 
 :root{
   --bg:#f5f5f7;--surface:#fff;--surface-hover:#f0f0f2;--border:#d1d1d6;
-  --text:#1d1d1f;--text-secondary:#6e6e73;
+  --text:#1d1d1f;--text-secondary:#62626a;
   --green:#1d8a40;--green-dim:rgba(52,199,89,.16);--red:#d12c2c;--red-dim:rgba(239,68,68,.13);
   --lead:#e2ebfc;--po:rgba(52,199,89,.16);--pi:rgba(245,158,11,.16);
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -21,7 +20,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{font-size:115%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size-adjust:from-font;background:var(--bg);
-  color:var(--text);min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;touch-action:manipulation}
+  color:var(--text);min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip;touch-action:manipulation}
 ::selection{background:#1d1d1f;color:#fff}
 .container{max-width:1240px;margin:0 auto;padding:.75rem 1rem 3rem}
 a{color:var(--text);text-decoration:none}
@@ -32,27 +31,6 @@ a:hover{text-decoration:underline;text-underline-offset:2px}
 .skip{position:absolute;left:-999px;top:0;background:var(--text);color:#fff;padding:.5rem .8rem;z-index:9}
 .skip:focus{left:.5rem}
 b,strong{font-weight:700}
-
-/* top navigation: wraps, never scrolls sideways */
-.topnav{display:flex;flex-wrap:wrap;align-items:center;gap:0 1rem;margin-bottom:.25rem}
-.topnav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.86rem}
-.topnav .brand{font-weight:700;margin-right:auto}
-.topnav .lg2{color:var(--text-secondary)}
-.subnav{display:flex;flex-wrap:wrap;gap:.35rem;margin:.1rem 0 .8rem}
-.subnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .75rem;border:1px solid var(--border);border-radius:8px;
-  background:var(--surface);font-size:.8rem;font-weight:600}
-.subnav a[aria-current=page]{background:var(--text);color:#fff;border-color:var(--text)}
-.subnav a:hover{text-decoration:none;border-color:var(--text)}
-
-/* search (inline results, no overlay) */
-.gs{margin:.2rem 0 1rem}
-.gsearch{width:100%;font-family:'DM Sans',sans-serif;font-size:16px;padding:.6rem .8rem;min-height:44px;border:1px solid var(--border);
-  border-radius:10px;background:var(--surface);color:var(--text);outline:none}
-.gsearch:focus{border-color:var(--text);box-shadow:0 0 0 3px rgba(29,29,31,.12)}
-.gs-res{list-style:none;background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-top:.35rem;overflow:hidden}
-.gs-res li+li{border-top:1px solid var(--surface-hover)}
-.gs-res a{display:flex;justify-content:space-between;gap:.5rem;align-items:center;min-height:44px;padding:.3rem .8rem;font-weight:600;font-size:.86rem}
-.gs-res small{color:var(--text-secondary);font-weight:500;font-size:.72rem;text-align:right}
 
 .hdr{margin:.2rem 0 .35rem}
 .hdr h1{font-size:1.4rem;font-weight:700;letter-spacing:-.03em;line-height:1.2;overflow-wrap:anywhere;text-wrap:balance}
@@ -83,19 +61,6 @@ h3{font-size:.76rem;font-weight:700;padding:.5rem .8rem;background:var(--surface
 .fl{width:20px;height:15px;border-radius:2px;margin-right:.4rem;vertical-align:-.12em;box-shadow:0 0 0 1px rgba(0,0,0,.08);object-fit:cover}
 .flb{width:32px;height:24px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.08);object-fit:cover;flex-shrink:0}
 
-/* the "Last night" lead (Shot Charts) */
-.lead{display:grid;gap:.55rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem}
-.lead-who{display:flex;align-items:center;gap:.75rem}
-.lead-face{width:72px;height:72px;border-radius:50%;background:#f0f0f2;object-fit:contain;flex-shrink:0}
-.lead-name{font-size:1.35rem;font-weight:700;letter-spacing:-.02em;line-height:1.2;padding:0;background:none;border:0}
-.lead-name a{display:inline-flex;align-items:center;min-height:44px}
-.lead-meta{font:500 .78rem/1.6 var(--mono);color:var(--text-secondary)}
-.lead-meta a{color:var(--text);font-family:'DM Sans',sans-serif;font-weight:600}
-.lead-meta .fl{margin-left:0}
-.lead-stat{font-size:1rem;font-weight:600}
-.lead-stat strong{display:block;font-size:2.4rem;line-height:1.05;font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.lead-text{max-width:38rem}
-.lead-act{display:flex;flex-wrap:wrap;gap:.5rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1rem;border-radius:10px;border:1px solid var(--text);
   font-weight:700;font-size:.84rem;background:var(--text);color:#fff}
 .btn:hover{text-decoration:none;opacity:.9}
@@ -237,8 +202,6 @@ table.sortable thead th[aria-sort=ascending] button::after{content:"↑";font-si
 .score b{font-family:var(--mono)}
 .score .at{font-size:.8rem;color:var(--text-secondary);font-weight:500}
 
-/* landing */
-.half .lead{margin-bottom:.3rem}
 
 .foot{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.82rem;color:var(--text-secondary)}
 .foot p+p{margin-top:.2rem}
@@ -251,7 +214,7 @@ table.sortable thead th[aria-sort=ascending] button::after{content:"↑";font-si
 .fixtures .at{color:var(--text-secondary);font-size:.85em;padding:0 .2rem}
 @media(min-width:700px){.fixtures{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.5rem}.fixtures li:nth-child(2){border-top:0}}
 /* 44px tap areas for links in lists, tables and the footer: vertical padding on an inline link grows the hit area, not the line */
-.rt a,th.l a,.ln-n a,.bt a,.more-links a,.fixtures a,.rm a,.pmeta a,.lead-meta a,.lead-name a,footer a,.crumbs a,.ldr a{padding-block:.72rem}
+.rt a,th.l a,.ln-n a,.bt a,.more-links a,.fixtures a,.rm a,.pmeta a,footer a,.crumbs a,.ldr a{padding-block:.72rem}
 table.st th.l>img.fl{float:left;margin:.3em .4rem 0 0}
 
 /* ---------- compact pass ---------- */
@@ -284,17 +247,6 @@ table.st tbody th.l.gl{font-weight:500;white-space:nowrap;min-width:0;font-size:
 table.st tbody th.l.gl a{font-weight:700}
 table.st .rk{width:1.8rem;text-align:right;color:var(--text-secondary);font-family:var(--mono)}
 table.st td.w{white-space:normal;text-align:left;min-width:7rem;font-family:'DM Sans',sans-serif}table.st th.w{text-align:left}
-/* tight "Last night" lead */
-.lead{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem .8rem}
-.lead-face{width:56px;height:56px}
-.lead-main{display:grid;gap:.15rem;min-width:0}
-.lead-name{font-size:1.1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .4rem}
-.lead-name a{min-height:0}
-.lead-name .tag{margin-left:0}
-.lead-name .gs{font:600 .8rem var(--mono);color:var(--text-secondary)}
-.lead-name .gs abbr{text-decoration:none}
-.lead-text{font-size:.86rem}
-.lead-text>a{font-weight:700;text-decoration:underline;text-underline-offset:2px;padding-block:.72rem;white-space:nowrap}
 .ln-notes{margin-top:.4rem}
 .ln-notes li{padding:.45rem .8rem;font-size:.82rem}
 /* one line per game (tonight, latest results) */
@@ -345,7 +297,6 @@ details.calc[open] summary::after{transform:rotate(225deg)}
 .pname{margin:.2rem 0 .7rem}
 .foot{margin-top:1.6rem}
 .block{margin-bottom:.95rem}
-.gs{margin:.1rem 0 .75rem}
 .else li{padding:.34rem .8rem}
 table.st.wt tbody th.l a{white-space:nowrap}
 table.st.wt thead th{white-space:normal}
@@ -360,7 +311,7 @@ table.st.wt tbody th.l>img.fl{float:none;margin:0 .4rem 0 0;vertical-align:-.12e
 .lines li{min-height:34px;padding:.1rem .8rem}
 
 /* ---------- 2026-12 redesign: team pages and dashboards ---------- */
-:root{--accent:#2557d6;--accent-dim:#e6edfc;--card-b:#e3e3e8}
+:root{--accent:#2563eb;--accent-dim:#e6edfc;--card-b:#d1d1d6}
 .pill{display:inline-flex;align-items:center;font:700 .62rem/1 'DM Sans',sans-serif;padding:.28rem .5rem;border-radius:999px;
   background:var(--accent-dim);color:var(--accent);white-space:nowrap;letter-spacing:.01em}
 .bh small{font-size:.7rem;font-weight:500;color:var(--text-secondary);margin-left:.35rem}
@@ -452,8 +403,6 @@ table.st.roster tbody th.l small a{color:var(--text-secondary)}
 .chips{list-style:none;display:grid;gap:.4rem;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));margin-top:.5rem}
 .chips li{background:var(--surface);border:1px solid var(--card-b);border-radius:10px;padding:.25rem .6rem;display:grid;min-width:0;position:relative}
 .chips .ct{display:flex;align-items:center;gap:.4rem;font-size:.8rem;min-height:26px;min-width:0;color:var(--text-secondary)}
-.chips .ct>a:first-child,.chips .ct>.fn,.chips .ct>.sn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-secondary);font-weight:500}
-.chips .ct.w>a:first-child{color:var(--text);font-weight:700}
 .chips .cs{font:500 .8rem var(--mono);font-variant-numeric:tabular-nums;color:var(--text-secondary);padding-block:.5rem;margin-block:-.5rem}
 .chips .ct.w .cs{color:var(--text);font-weight:700}
 .chips .ot{font-size:.56rem;flex-shrink:0}
@@ -554,3 +503,129 @@ table.st.saltab tr.fut .sbar i{opacity:.3}
 .tl li::before{top:.5rem}
 @media(max-width:480px){.tl li{padding-top:.16rem;padding-bottom:.16rem}.tl li::before{top:.42rem}.cc{line-height:1.25}}
 @media(min-width:481px){.tl li{grid-template-columns:8.8rem minmax(0,1fr)}}
+
+/* ---------- Market Value look (December 26, 2026) ---------- */
+.container{padding:26px 20px 3rem}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+/* the section bar: name, pages, search, league switch */
+.secbar{position:sticky;top:57px;z-index:20;background:var(--surface);border-bottom:1px solid var(--border);font-size:15.2px;line-height:1.45}
+.secbar a:hover{text-decoration:none}
+.secbar>.wrap:first-child{display:flex;align-items:center;gap:0 20px;min-height:56px}
+.secbar .brand{font-weight:800;font-size:18px;letter-spacing:-.02em;white-space:nowrap;padding:9px 0}
+.tabs{flex:1 1 auto;display:flex;align-items:center}
+.t1{display:flex;gap:0 20px}
+.t1 a{white-space:nowrap;padding:16px 0 13px;font-weight:600;color:var(--text-secondary);border-bottom:3px solid transparent}
+.t1 a:hover{color:var(--text)}.t1 a[aria-current]{color:var(--text);border-color:var(--text)}
+.mb{all:unset;display:none;cursor:pointer;min-height:44px;font-weight:600;color:var(--text-secondary);white-space:nowrap;align-items:center}
+.mb::after{content:"";width:7px;height:7px;margin:-3px 2px 0 8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.mb[aria-expanded=true]{color:var(--text)}.mb[aria-expanded=true]::after{transform:rotate(225deg);margin-top:4px}
+.mb:focus-visible{outline:2px solid var(--text);outline-offset:2px;border-radius:4px}
+.secbar .gs{flex:0 1 270px;min-width:0}
+.secbar input{width:100%;height:40px;padding:0 12px;font:16px 'DM Sans',sans-serif;color:var(--text);background:var(--surface);border:1px solid #a9a9b2;border-radius:8px;text-overflow:ellipsis}
+.secbar input::placeholder{color:#6b6b73}
+.sw{display:flex;flex:none;border:1px solid #a9a9b2;border-radius:8px;overflow:hidden}
+.sw a{display:grid;place-items:center;height:38px;padding:0 13px;font-weight:700;font-size:14px;white-space:nowrap}
+.sw a+a{border-left:1px solid #a9a9b2}.sw a:hover{background:var(--surface-hover)}.sw a[aria-current]{background:var(--text);color:#fff}
+.sw a:focus-visible{outline-offset:-4px}
+.sw .slim{display:none;width:26px;height:26px;object-fit:contain}
+.moretabs{border-top:1px solid var(--surface-hover)}
+.moretabs .wrap{display:grid;grid-template-columns:1fr 1fr;padding-block:4px 8px}
+.moretabs a{padding:12px 0;font-weight:600;color:var(--text-secondary)}
+.moretabs a[aria-current]{color:var(--text);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+/* search results open under the bar and push the page down */
+.hits{border-top:1px solid var(--surface-hover);max-height:70vh;overflow-y:auto}
+.hits ul{list-style:none;columns:2;column-gap:36px}
+.hits li{break-inside:avoid;border-bottom:1px solid var(--surface-hover)}
+.hits a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;font-weight:600}
+.hits small{color:var(--text-secondary);font-weight:500;font-size:13.5px;text-align:right}
+.hits .none{padding:13px 0;column-span:all;border:0}
+@media(max-width:1000px){.t1{gap:0 15px}.secbar>.wrap:first-child{gap:0 15px}.sw a{padding:0 10px}.sw .wide{display:none}.sw .slim{display:block}}
+@media(max-width:820px){
+  .wrap{padding:0 14px}.container{padding:20px 14px 3rem}.secbar{top:0}
+  .secbar>.wrap:first-child{gap:0 12px;min-height:56px}.t1{display:none}.mb{display:inline-flex}.tabs{flex:none}
+  .secbar .gs{flex:1 1 0}.sw a{width:44px;padding:0}.hits ul{columns:1}
+}
+@media(min-width:821px){.moretabs{display:none}}
+/* logos and flags */
+.lo{width:22px;height:22px;object-fit:contain;margin-right:.4rem;vertical-align:-.36em;flex:none}
+.lob{width:1.15em;height:1.15em;object-fit:contain;margin-right:.35em;vertical-align:-.22em}
+/* titles */
+.hdr{margin:0 0 1rem}
+.hdr h1,.pname h1{font-size:clamp(1.43rem,1.05rem + 1.65vw,2.08rem);line-height:1.08;letter-spacing:-.03em;font-weight:800}
+.hdr:has(+.subtitle){margin-bottom:.4rem}
+.subtitle{font-size:.88rem;margin-bottom:.4rem}
+.bh,.dash .bh,.tm-top .bh{font-size:1.04rem;line-height:1.25;letter-spacing:-.015em;padding-bottom:7px;border-bottom:2px solid var(--text);margin-bottom:0}
+.bh small{font-size:.74rem;letter-spacing:0}
+.bh>a{padding-block:.5rem}
+.block{margin:1.9rem 0 0}.two,.dtop,.tm-top{column-gap:36px}.cs2r .block{margin-bottom:0}
+.note,.legend,.mc-cap{font-size:.74rem}
+.more-links a{text-decoration-color:#a9a9b2;text-underline-offset:3px}
+/* a box right under a heading is joined to its rule; loose tiles keep a gap */
+.bh+:is(.box,.tw,.card,.glist,.ldr,.wl,.wtl,.mod,.else,.rin,.mc,.hero,.lines,.links,.fixtures,.ln-notes,.mvl,.stiles,.ltiles,.pad),.legend+.tw{border-top:0;border-radius:0 0 10px 10px}
+.bh+:is(.mus,.chips,.brk,.seg,.legend,.filters,.note,.results){margin-top:.75rem}
+.box,.tw,.card,.glist,.ldr,.wl,.wtl,.mod,.else,.rin,.mc,.hero,.lines,.links,.fixtures,.ln-notes,.mu,.pad{border-radius:10px}
+.chips li,.mus li{border-radius:8px}
+.mus li.gotn{border-color:var(--text);box-shadow:none}
+.pill,.tag{border-radius:6px}
+/* two lists in one box */
+.box .mvl{border:0;border-radius:0}.box .mv{gap:0}
+@media(max-width:699px){.box .mvl+.mvl{border-top:1px solid var(--border)}}
+@media(min-width:700px){.box .mvl+.mvl{border-left:1px solid var(--border)}}
+.box h3{font-size:.76rem;color:var(--text-secondary);font-weight:600}.box .mv+h3{border-top:1px solid var(--border)}
+/* tables */
+table.st{font-size:.79rem}
+table.st thead th{font-size:.72rem;letter-spacing:0;text-transform:none;padding-block:.5rem}
+table.st tbody th.l,table.st tfoot th.l{font-weight:600;font-size:.84rem}table.st tbody th.l small{font-size:.73rem}
+table.st tbody tr:hover>*{background-color:#fafafc}table.st tbody tr:hover>.top{background-color:var(--lead)}
+table.st th:first-child,table.st td:first-child{padding-left:.7rem}table.st th:last-child,table.st td:last-child{padding-right:.7rem}
+.wbar i{background:var(--text);opacity:1}
+/* figures in a strip: team pages, player season, season leaders, team leaders */
+.tiles,.vals{display:grid;gap:.9rem 1.5rem;margin:1.1rem 0 0;padding:.9rem 0;border-block:1px solid var(--border)}
+.tile{background:none;border:0;border-radius:0;padding:0}
+.tile span,.vals span{order:-1;font-size:.76rem}
+.tile b,.vals b{font-size:1.22rem;line-height:1.3;letter-spacing:-.03em}
+.card>.vals{margin:0;padding:.1rem 0 .7rem;border-top:0}
+.stiles,.ltiles{gap:0;background:var(--surface);border:1px solid var(--border);overflow:hidden}
+.stile,.ltile{background:none;border:0;border-radius:0;padding:.8rem .8rem}
+@media(min-width:900px){.stile+.stile{border-left:1px solid var(--surface-hover)}}
+@media(max-width:899px){.stile+.stile{border-top:1px solid var(--surface-hover)}.stiles{grid-template-columns:minmax(0,1fr)}
+  .stile{padding:.5rem .8rem}.st-b{grid-template-columns:auto minmax(0,1fr);column-gap:.8rem;align-items:baseline}.st-b b{grid-row:span 3;font-size:1.4rem;min-width:4.2rem}}
+.ltile:nth-child(n+3){border-top:1px solid var(--surface-hover)}.ltile:nth-child(even){border-left:1px solid var(--surface-hover)}
+@media(max-width:559px){.ltile:nth-child(n+2){border-top:1px solid var(--surface-hover)}.ltile:nth-child(even){border-left:0}}
+.st-l,.lt-l,.st-t{font-size:.73rem}.st-n,.lt-n{font-weight:600}
+/* player header */
+.pname{gap:1.3rem;margin:0}
+.ph{width:124px;height:124px;background:#e9e9ed}
+.pmeta{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;margin-top:.5rem;font-size:.87rem;color:var(--text)}
+.pmeta span{display:inline-flex;align-items:center;min-height:28px}
+.pmeta a{font-weight:400;text-decoration:underline;text-decoration-color:#a9a9b2;text-underline-offset:3px}
+.pmeta .fl{margin-right:.4rem}
+@media(max-width:820px){.ph{width:84px;height:84px}.pname{gap:.9rem}}
+/* filters and switches */
+.filters{gap:.6rem;margin:0 0 .7rem}.filters label{font-size:.76rem;color:var(--text)}
+.filters input,.filters select,.seg{border-color:#a9a9b2}
+.seg button+button{border-color:#a9a9b2}
+.hero-name{font-weight:800}
+.foot{margin-top:2.4rem;padding-top:1.2rem}
+/* score boxes: logo, name, score */
+.chips .ct>a:not(.cs){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-secondary);font-weight:500}
+.chips .ct.w>a:not(.cs){color:var(--text);font-weight:700}
+.ct .lo,.mt .lo,.bt .lo,.rt .lo{margin-right:0;width:20px;height:20px}
+.bh+.hero+.chips{margin-top:.6rem}
+/* the season line runs the full width of its box */
+.card>.vals{padding-bottom:.8rem;border-bottom:0}
+.card>.tw{margin-inline:-.8rem;border-width:1px 0;border-radius:0}
+.card>.tw table.sl{border:0;border-radius:0;margin:0}
+.subtitle{margin-bottom:1rem}.subtitle+.two>.block{margin-top:.6rem}
+table.std tr.zl th{font-size:.72rem;letter-spacing:0;text-transform:none;padding-block:.35rem}
+.seg button{white-space:nowrap}
+@media(max-width:559px){
+  .filters .seg{display:flex}.filters .seg button{flex:1;padding:0 .3rem;justify-content:center;font-size:.74rem}
+  .vals{grid-template-columns:minmax(0,1fr);gap:.3rem}.vals div{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem}
+  table.st.wt tbody th.l,table.st.wt tbody th.l a{white-space:normal}
+}
+@media(max-width:480px){
+  .secbar>.wrap:first-child{gap:0 9px}.secbar .brand{font-size:17px}.secbar input{padding:0 7px}.sw a{width:40px}.mb::after{margin-left:6px}
+  .secbar input::-webkit-search-cancel-button{margin-left:0}
+}
+@media(max-width:345px){.secbar .tabs:not(:empty)+.gs{min-width:70px}.secbar .brand:has(+nav.tabs){display:none}}

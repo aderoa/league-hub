@@ -189,38 +189,6 @@ def notes_for_night(L, d, games, best):
     return notes[:5]
 
 
-def lead_block(ctx, L, short=False):
-    d, games, best = last_night(L)
-    if not best:
-        return ""
-    gs, g, s, r = best
-    key = L.key_for(r[NAME])
-    p = L.players.get(key)
-    win = g.winner == s
-    face = ""
-    if p and p.ext.get("headshot"):
-        face = (f'<img class="lead-face" src="{esc(R.HEADSHOT + p.ext["headshot"])}.webp" alt="" width="56" height="56" '
-                f'onerror="this.onerror=null;this.remove()">')
-    elif p:
-        face = ctx.flag(p.flag, "flb")
-    a, h = g.a, g.h
-    sent = T.lead_sentence(g, s, r, win)
-    notes = notes_for_night(L, d, games, best)
-    notes_html = "".join(f"<li>{ctx.segs(L.key, n)}</li>" for n in notes)
-    ot = f' ({"OT" if g.ot_periods <= 1 else str(g.ot_periods) + "OT"})' if g.ot else ""
-    inner = (
-        f'<div class="lead">{face}<div class="lead-main">'
-        f'<h3 class="lead-name">{ctx.player(L.key, key, r[NAME])} <span class="tag">Best game</span>'
-        + (f'<span class="gs">{gr_tag(gs)}</span>' if gs is not None else "") + '</h3>'
-        f'<p class="lead-meta">{ctx.team(L.key, a["n"], flag=False, dual=True)} {a["s"]} <span class="at">at</span> '
-        f'{ctx.team(L.key, h["n"], flag=False, dual=True)} {h["s"]}{ot}</p>'
-        f'<p class="lead-text">{ctx.segs(L.key, sent)} <a href="{esc(ctx.url(f"{L.path}/game/{g.id}/"))}">Box score</a></p>'
-        f'</div></div>'
-        + (f'<ul class="ln-notes">{notes_html}</ul>' if notes_html and not short else "")
-    )
-    return inner
-
-
 def tonight_block(ctx, L):
     if not L.next:
         return ""
@@ -455,7 +423,7 @@ def page_landing(site):
     cards = []
     for L in site.leagues.values():
         cards.append(f'<section class="block half" aria-labelledby="h-{L.key}"><h2 class="bh" id="h-{L.key}">'
-                     f'<a href="{esc(ctx.url(L.path + "/"))}">{esc(L.name)}</a></h2>{lead_block(ctx, L, short=True)}'
+                     f'<a href="{esc(ctx.url(L.path + "/"))}">{esc(L.name)}</a></h2>{hero_block(ctx, L)}{night_strip(ctx, L)}'
                      f'<p class="more-links"><a href="{esc(ctx.url(L.path + "/"))}">{esc(L.name)} today</a>'
                      f'<a href="{esc(ctx.url(L.path + "/standings/"))}">Standings</a>'
                      f'<a href="{esc(ctx.url(L.path + "/players/"))}">Players</a>'
@@ -506,7 +474,7 @@ def night_strip(ctx, L):
         for sx in "ah":
             x = g.side(sx)
             wcls = " w" if g.winner == sx else ""
-            rows.append(f'<span class="ct{wcls}">{ctx.team(L.key, x["n"], flag=False, dual=True)}{ot if sx == "a" else ""}'
+            rows.append(f'<span class="ct{wcls}">{ctx.team(L.key, x["n"], short=True)}{ot if sx == "a" else ""}'
                         f'<a class="cs" href="{esc(ctx.url(f"{L.path}/game/{g.id}/"))}" aria-label="{x["s"]}, box score">{x["s"]}</a></span>')
         chips.append(f'<li>{"".join(rows)}</li>')
     return f'<ul class="chips" aria-label="{esc(night_label(d, ctx.site.hub["today"]))}: every game">{"".join(chips)}</ul>'
@@ -572,7 +540,7 @@ def tonight_cards(ctx, L):
             t = L.teams.get(n[sx])
             rec = f'<span class="rec">{t.stand["w"]}-{t.stand["l"]}</span>' if t and t.stand else ""
             dots = R.form_dots(L.form(t)) if t else ""
-            lines.append(f'<span class="mt">{pre}{ctx.team(L.key, n[sx], flag=False)}{rec}{dots}</span>')
+            lines.append(f'<span class="mt">{pre}{ctx.team(L.key, n[sx])}{rec}{dots}</span>')
         pill = '<span class="pill">Game of the night</span>' if n["id"] == gotn else ""
         items.append(f'<li{" class=gotn" if pill else ""}>{"".join(lines)}{pill}</li>')
     if gotn:  # the game of the night goes first
@@ -631,7 +599,7 @@ def page_dashboard(site, L):
     lead_name = best[3][NAME] if best else ""
     html = R.page(ctx, title=f"{L.name} today: best game, standings and leaders {season} | HoopsMatic",
                   desc=f"{L.name} {season} daily dashboard: {lead_name + ' had the best game of the latest night, ' if lead_name else ''}plus every score, season leaders, standings and NBA watch.",
-                  h1=f"{esc(L.name)} today", body="".join(p for p in parts if p), league=L.key, nav_key="", body_attrs=' class="dash"')
+                  h1=f"{ctx.logo('league-' + L.path, 52, 'lob')}{esc(L.name)} today", body="".join(p for p in parts if p), league=L.key, nav_key="", body_attrs=' class="dash"')
     site.add(L.path + "/", html, True)
 
 
@@ -1274,7 +1242,7 @@ def page_team(site, L, t):
             + team_games(ctx, L, t)
             + '<div class="two">' + roster_numbers(ctx, site, L, t) + team_elsewhere(ctx, site, L, t) + "</div>")
     season = site.hub["season"]
-    h1 = f'{ctx.flag(t.flag, "flb")}{esc(t.name)}'
+    h1 = f'{ctx.mark(L.key, t, 52, "lob")}{esc(t.name)}'
     html = R.page(ctx, title=f"{t.name} {season} {L.name} record, roster and results | HoopsMatic",
                   desc=f"{t.name} in the {L.name} {season}: {w}-{gp - w}, {pg[0]:.1f} points per game, roster with Global Rating, NBA value and FIBA value, every result and the games still to play.",
                   h1=h1, body=body, league=L.key, nav_key="standings/")
@@ -1802,8 +1770,7 @@ def page_player(site, L, p, grk):
             f"in {gp} game{'s' if gp != 1 else ''}{gr_txt}{rv_txt}. Game log and box scores.")
     attrs = f' data-pid="{esc(p.nba_id)}"' if p.nba_id and p.ext.get("tradehim") else ""
     html = R.page(ctx, title=f"{p.name} {season} {L.name} stats, Global Rating and Real Value | HoopsMatic", desc=desc,
-                  h1=None, body=nb + "<!--srch-->" + body, league=L.key, nav_key="players/", index=index, body_attrs=attrs,
-                  bottom_search=False)
+                  h1=None, body=nb + body, league=L.key, nav_key="players/", index=index, body_attrs=attrs)
     site.add(p.url, html, index)
 
 
@@ -1942,6 +1909,7 @@ def main():
     site = Site(hub, src, a.hm, madrid_day)
     R.EL_CLUBS.update(site.leagues["el"].teams.keys())  # EuroLeague names stay as they are
     site.side_files = {}
+    site.club_logos = read_json(f"{a.hm}/data/club-logos.json") or {}
     # assets: css/js version from their own content
     css = open(f"{a.hm}/assets/leagues.css", encoding="utf-8").read()
     js = open(f"{a.hm}/assets/leagues.js", encoding="utf-8").read()

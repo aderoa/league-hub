@@ -13,6 +13,7 @@ SITE = "https://hoopsmatic.com/leagues/"
 HM = "https://hoopsmatic.com"
 OG_IMAGE = "https://hoopsmatic.com/og-images/hoopsmatic.jpg"
 HEADSHOT = "https://hoopsmatic.com/img/nba-headshots/players/headshots/face-tight/"
+LOGOS = "https://hoopsmatic.com/market-value/logos/"  # Market Value's club and league logos: one copy, one place to take one down
 BUILD_ID = "hm-leagues-2026-12"
 COPYRIGHT = ("<!-- HoopsMatic Leagues — © 2026 Jorge Sierra / HoopsMatic.com — https://hoopsmatic.com\n"
              "     Original work. Unauthorized copying, reproduction, redistribution or\n"
@@ -79,6 +80,16 @@ class Ctx:
         return (f'<img class="{cls}" src="{esc(self.url("assets/flags/" + code + ".svg"))}" alt="" '
                 f'width="20" height="15" loading="lazy">')
 
+    def logo(self, slug, size=22, cls="lo"):
+        """Logo at the start of a line; removed (not replaced) if the image fails."""
+        return (f'<img class="{cls}" src="{esc(LOGOS + slug)}.webp" alt="" width="{size}" height="{size}" '
+                f'loading="lazy" onerror="this.onerror=null;this.remove()">')
+
+    def mark(self, league, t, size=22, cls="lo"):
+        """A club's logo, or its country's flag when we have no logo."""
+        slug = t.url.rstrip("/").rsplit("/", 1)[-1]
+        return self.logo(slug, size, cls) if slug in self.site.club_logos.get(league, ()) else self.flag(t.flag)
+
     def team(self, league, name, flag=True, short=False, dual=False):
         """short: nickname only. dual: full name on wide screens, nickname on phones (CSS)."""
         t = self.site.leagues[league].teams.get(name)
@@ -91,7 +102,7 @@ class Ctx:
             label = esc(name)
         if not t:
             return label
-        f = self.flag(t.flag) if flag else ""
+        f = self.mark(league, t) if flag else ""
         return f'{f}<a href="{esc(self.url(t.url))}">{label}</a>'
 
     def player(self, league, key, name=None, flag=False):
@@ -122,22 +133,15 @@ class Ctx:
 
 
 # ------------------------------------------------------------------ page shell
-def page(ctx: Ctx, *, title, desc, h1, body, index=True, sub="", league=None, nav_key="", body_attrs="",
-         search=True, crumbs=None, bottom_search=True):
+def page(ctx: Ctx, *, title, desc, h1, body, index=True, sub="", league=None, nav_key="", body_attrs="", crumbs=None):
     canonical = SITE + ctx.path
     robots = "index,follow" if index else "noindex,follow"
-    nav = league_nav(ctx, league, nav_key) if league else landing_nav(ctx)
-    srch = f'<!--chrome-->{search_box(ctx, league, "top")}<!--/chrome-->' if search else ""
-    srch2 = search_box(ctx, league, "bottom") if search and bottom_search else ""
+    top = section_bar(ctx, league, nav_key)
     cr = ""
     if crumbs:
         cr = '<nav class="crumbs" aria-label="Breadcrumb">' + '<span aria-hidden="true">/</span>'.join(crumbs) + "</nav>"
     head = f'<div class="hdr">{cr}<h1>{h1}</h1></div>' if h1 else (f'<div class="hdr">{cr}</div>' if cr else "")
-    # search box sits below the H1 (and its subtitle), never above it
-    if "<!--srch-->" in body:
-        body = body.replace("<!--srch-->", srch, 1)
-        srch = ""
-    main = head + (f'<p class="subtitle">{sub}</p>' if sub else "") + srch + body
+    main = head + (f'<p class="subtitle">{sub}</p>' if sub else "") + body
     html = f"""<!DOCTYPE html>
 {COPYRIGHT}
 <html lang="en">
@@ -169,12 +173,11 @@ def page(ctx: Ctx, *, title, desc, h1, body, index=True, sub="", league=None, na
 </head>
 <body{body_attrs}>
 <a class="skip" href="#main">Skip to content</a>
+{top}
 <div class="container">
-{nav}
 <main id="main" data-root="{esc(ctx.root)}">
 <!--content-->{main}<!--/content-->
 </main>
-{srch2}
 {FOOTER}
 </div>
 <script src="{esc(ctx.asset('leagues.js'))}" defer></script>
@@ -184,38 +187,35 @@ def page(ctx: Ctx, *, title, desc, h1, body, index=True, sub="", league=None, na
     return html
 
 
-def landing_nav(ctx):
-    return (f'<nav class="topnav" aria-label="Leagues"><a class="brand" href="{esc(ctx.url(""))}">HoopsMatic Leagues</a>'
-            f'<a href="{esc(ctx.url("euroleague/"))}">EuroLeague</a><a href="{esc(ctx.url("g-league/"))}">G League</a></nav>')
-
-
 NAV = [("", "Today"), ("standings/", "Standings"), ("schedule/", "Schedule"), ("players/", "Players"),
        ("real-value/", "Real Value"), ("nba-watch/", "NBA watch")]
 
 
-def league_nav(ctx, league, nav_key):
-    L = ctx.site.leagues[league]
-    other = "g-league/" if league == "el" else "euroleague/"
-    other_name = "G League" if league == "el" else "EuroLeague"
-    items = []
-    for k, label in NAV:
-        cur = ' aria-current="page"' if k == nav_key else ""
-        items.append(f'<a href="{esc(ctx.url(L.path + "/" + k))}"{cur}>{label}</a>')
-    return (f'<nav class="topnav" aria-label="{esc(L.name)}"><a class="brand" href="{esc(ctx.url(""))}">HoopsMatic Leagues</a>'
-            f'<a class="lg" href="{esc(ctx.url(L.path + "/"))}">{esc(L.name)}</a>'
-            f'<a class="lg2" href="{esc(ctx.url(other))}">{other_name}</a></nav>'
-            f'<nav class="subnav" aria-label="{esc(L.name)} sections">{"".join(items)}</nav>')
-
-
-def search_box(ctx, league, where):
-    scope = league or "all"
+def section_bar(ctx, league, nav_key):
+    """The section's own bar, same as Market Value's: name, pages, search, and the
+    league switch where Market Value has its currency switch. On phones the pages
+    open in place under the bar (Menu), and the switch shows the league logos."""
+    L = ctx.site.leagues[league] if league else None
+    links = ""
+    if L:
+        links = "".join(f'<a href="{esc(ctx.url(L.path + "/" + k))}"{" aria-current=page" if k == nav_key else ""}>{label}</a>' for k, label in NAV)
+    sw = ""
+    for x in ctx.site.leagues.values():
+        # same page of the other league (Standings to Standings)
+        to = x.path + "/" + (nav_key if L else "")
+        cur = ' aria-current="true"' if x.key == league else ""
+        sw += (f'<a href="{esc(ctx.url(to))}"{cur} aria-label="{esc(x.name)}">'
+               f'<span class="wide">{esc(x.name)}</span>{ctx.logo("league-" + x.path, 26, "slim")}</a>')
     label = f"Search {LEAGUE_NAME[league]} players and teams" if league else "Search EuroLeague and G League players and teams"
-    sid = f"q-{where}"
-    return (f'<form class="gs" role="search" action="#" data-scope="{scope}">'
-            f'<label class="sr" for="{sid}">{esc(label)}</label>'
-            f'<input class="gsearch" id="{sid}" type="search" name="q" autocomplete="off" spellcheck="false" '
-            f'placeholder="{esc(label)}…" enterkeyhint="go">'
-            f'<ul class="gs-res" hidden></ul></form>')
+    tabs = (f'<nav class="tabs" aria-label="{esc(L.name)} pages"><div class="t1">{links}</div>'
+            f'<button type="button" class="mb" aria-expanded="false" aria-controls="more">Menu</button></nav>') if L else '<span class="tabs"></span>'
+    more = (f'<div class="moretabs" id="more" hidden><div class="wrap">{links}</div></div>'
+            '<noscript><style>.moretabs[hidden]{display:block!important}.mb{display:none!important}</style></noscript>') if L else ""
+    return (f'<header class="secbar"><div class="wrap"><a class="brand" href="{esc(ctx.url(""))}">Leagues</a>{tabs}'
+            f'<form class="gs" role="search" action="#" data-scope="{league or "all"}"><input id="q" type="search" name="q" autocomplete="off" '
+            f'spellcheck="false" maxlength="60" placeholder="Search" aria-label="{esc(label)}" enterkeyhint="go"></form>'
+            f'<nav class="sw" aria-label="League">{sw}</nav></div>{more}'
+            f'<div class="hits" id="hits" hidden><ul class="wrap" aria-live="polite"></ul></div></header>')
 
 
 # ------------------------------------------------------------------ tables
@@ -374,20 +374,17 @@ def name_block(ctx, p, L):
     pic = ""
     stem = p.ext.get("headshot")
     if stem:
-        fl = ctx.url("assets/flags/" + p.flag + ".svg") if p.flag in ctx.site.flags_used else ""
-        pic = (f'<span class="ph"><img src="{esc(HEADSHOT + stem)}.webp" alt="" width="88" height="88" '
-               f'fetchpriority="high" data-f="{esc(fl)}" onerror="this.onerror=null;if(this.dataset.f){{this.src=this.dataset.f;this.parentNode.className=\'phf\'}}else{{this.parentNode.remove()}}"></span>')
-    elif p.flag in ctx.site.flags_used:
-        pic = f'<span class="phf">{ctx.flag(p.flag, "flb")}</span>'
-    meta = [ctx.team(L.key, p.team, flag=False)]
-    if p.ages:
-        meta.append(f"{int(p.age)} years old" if p.age else "")
+        pic = (f'<span class="ph"><img src="{esc(HEADSHOT + stem)}.webp" alt="" width="124" height="124" '
+               f'fetchpriority="high" onerror="this.onerror=null;this.parentNode.remove()"></span>')
+    meta = [ctx.team(L.key, p.team)]
     if p.pos:
         meta.append(esc(pos_name(p.pos)))
+    if p.age:
+        meta.append(f"{int(p.age)} years old")
     if p.nat:
-        meta.append(esc(p.nat))
+        meta.append(ctx.flag(p.flag) + esc(p.nat))
     return (f'<div class="pname">{pic}<div class="pn"><div class="hm-th-row"><h1>{esc(p.name)}</h1></div>'
-            f'<p class="pmeta">{" · ".join(m for m in meta if m)}</p></div></div>')
+            f'<p class="pmeta">{"".join(f"<span>{m}</span>" for m in meta if m)}</p></div></div>')
 
 
 def pos_name(pos):
