@@ -154,11 +154,26 @@ class Player:
         return (self.rank or {}).get("rvc")
 
     @property
+    def had_his_draft(self):
+        """No longer a prospect, whatever his age: he was drafted, has been in the NBA, or plays in the G League
+        after going undrafted (at the combine of a past draft: nobody goes back to college from there)."""
+        if self.nba_seasons or self.ext.get("nba_stops") or self.ext.get("nba_deal"):
+            return True
+        pr = self.ext.get("prospect") or {}
+        if (pr.get("draft") or {}).get("status") == "drafted":
+            return True
+        t = dt.date.today()
+        coming = t.year if t.month < 7 else t.year + 1
+        return self.league == "gl" and bool(pr.get("season")) and int(pr["season"]) < coming
+
+    @property
     def draft(self):
         """Draft prospect: "Draft" in Alberto's viewer ("dr" in hub-data.json,
         typed or by age). Data without "dr" falls back to the viewer's age
         rule: he turns 19 to 22 in the coming draft's year."""
         r = self.rank or {}
+        if self.had_his_draft:
+            return False
         if "dr" in r:
             return bool(r["dr"])
         if not self.birth:

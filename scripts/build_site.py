@@ -216,6 +216,24 @@ def snapshots(site):
     return [(os.path.basename(f)[:-5], f) for f in files]
 
 
+RECALC = 0.03  # half of all players moving more than this in one day is a recalculation, not basketball
+
+
+def recalculated(site, since):
+    """True if the way values are worked out changed between the snapshot of `since` and now. The data carries no
+    formula version, so it is read from the values: on game days half the players move well under 3%, and a new
+    formula moves nearly everybody at once. Movers across such a day would not be about games."""
+    days = [read_json(f, {}).get("players", []) for d, f in snapshots(site) if since <= d < site.today]
+    days.append([[p.rank["id"], L.key, p.rv, p.iv] for L in site.leagues.values() for p in L.players.values() if p.rank])
+    for a, b in zip(days, days[1:]):
+        for col in (2, 3):
+            old = {(r[1], str(r[0])): r[col] for r in a}
+            ch = sorted(abs(r[col] - old[k]) / old[k] for r in b for k in [(r[1], str(r[0]))] if r[col] is not None and (old.get(k) or 0) > 0)
+            if len(ch) >= 50 and ch[len(ch) // 2] > RECALC:
+                return True
+    return False
+
+
 def movers_block(ctx, L):
     snaps = snapshots(ctx.site)
     if len(snaps) < 2:
@@ -241,7 +259,7 @@ def movers_block(ctx, L):
     out = []
     for title, snap in (("Since yesterday", prev[-1]),
                         ("Since a week ago", next((s for s in prev if s[0] == (dt.date.fromisoformat(today) - dt.timedelta(days=7)).isoformat()), None))):
-        if not snap:
+        if not snap or recalculated(ctx.site, snap[0]):
             continue
         ch = [c for c in compare(snap[1]) if c[0]]
         if not ch:
@@ -337,7 +355,7 @@ def nba_watch_lists(L, site):
     ps = [p for p in L.players.values() if p.rank]
     # DRAFT PROSPECTS apart (Alberto, Dec 2026): "Draft" in his viewer -- typed,
     # or by age as the viewer decides it -- published as "dr" in hub-data.json.
-    draft = sorted([p for p in ps if p.draft and not p.ext.get("nba_deal")], key=lambda p: -(p.rv or 0))
+    draft = sorted([p for p in ps if p.draft], key=lambda p: -(p.rv or 0))
     if L.key == "gl":
         free = sorted([p for p in ps if not p.ext.get("nba_deal") and not p.draft], key=lambda p: -(p.gr or 0))
         deal = sorted([p for p in ps if p.ext.get("nba_deal")], key=lambda p: -(p.gr or 0))
